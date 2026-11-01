@@ -1,22 +1,29 @@
 using System;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 
 public class PlayerMovement : Movement
 {
     [Header("Reference")]
     public InputReader reader;
+    [SerializeField] Transform headPivot;
+    [SerializeField] SteamContainer steam;
 
     [Header("Stats")]
     [SerializeField] Vector2 mouseSensitivity = new Vector2(1, 1);
     [SerializeField] Vector2 controllerSensitivity = new Vector2(150, 150);
     [SerializeField] float maxY = 85f;
     [SerializeField] float minY = -85f;
-    [SerializeField] Transform headPivot;
+    [SerializeField] float jumpStrength = 10;
+    [SerializeField] float airMultiplier = 0.4f;
 
     Vector2 lookStash = Vector2.zero;
     Vector2 controllerLook = Vector2.zero;
     [SerializeField] Transform yawPivot;   // new: the Yaw child; headPivot lives under it
     float yaw, pitch;
+    public static PlayerMovement Instance;
+    bool grounded = false;
 
     //public Vector2 currentLookRot { get { return new Vector2(headPivot.rotation.z, bodyPivot.localEulerAngles.y); } }
 
@@ -26,6 +33,7 @@ public class PlayerMovement : Movement
         reader.LookEvent += LookInput;
         reader.PauseEvent += FreeController;
         reader.FireEvent += FocusMouse;
+        reader.JumpEvent += PlayerJump;
     }
 
     private void OnDisable()
@@ -34,15 +42,42 @@ public class PlayerMovement : Movement
         reader.LookEvent -= LookInput;
         reader.PauseEvent -= FreeController;
         reader.FireEvent -= FocusMouse;
+        reader.JumpEvent -= PlayerJump;
     }
 
     private void Start()
     {
+        Instance = this;
+
         bodyPivot = yawPivot;              // Movement reads move direction from this (was `transform`)
         yaw = yawPivot.localEulerAngles.y;
         pitch = Mathf.DeltaAngle(0f, headPivot.localEulerAngles.x);
         CameraManager.Instance.AssignCamera(headPivot);
+        steam.Depleted += Die;
         //Application.targetFrameRate = 60;
+    }
+
+    public void Die()
+    {
+        SceneManager.LoadScene("Death Scene");
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        grounded = true;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        grounded = false;
+    }
+
+    public void PlayerJump()
+    {
+        if (CheckGrounded())
+        {
+            rb.linearVelocity += new Vector3(0, jumpStrength, 0);
+        }
     }
 
     public void FocusMouse()
@@ -59,12 +94,24 @@ public class PlayerMovement : Movement
 
     private void FixedUpdate()
     {
-        UpdateMovement(Time.fixedDeltaTime);
+        float mult = 1;
+
+        if (!CheckGrounded())
+        {
+            mult = airMultiplier;
+        }
+
+        UpdateMovement(Time.fixedDeltaTime * mult);
     }
 
     private void Update()
     {
         UpdateLook();
+    }
+
+    private bool CheckGrounded()
+    {
+        return grounded;
     }
 
     private void MoveInput(Vector2 input, bool controller)

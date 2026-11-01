@@ -15,6 +15,8 @@ public class Projectile_Cast : ProjectileBehavior
 
     override protected void ProcessFire(Transform source, int damage)
     {
+        if (source == null) return;
+
         RaycastHit hit;
 
         if (!Physics.Raycast(source.position, source.forward, out hit, max_distance, mask)) return;
@@ -33,6 +35,6 @@ public class Projectile_Cast : ProjectileBehavior
         // //Vector3 newRot = ;
 
         firingObject.ShowImpact(hit.point, rot);
-        Debug.Log(hit.normal);
+        //Debug.Log(hit.normal);
     }
 }

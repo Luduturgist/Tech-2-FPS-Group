@@ -12,6 +12,7 @@ public class InputReader : ScriptableObject, IPlayerActions
     
     public event Action<Vector2, bool> MoveEvent;
     public event Action<Vector2, bool> LookEvent;
+    public event Action JumpEvent;
     public event Action<bool> InteractEvent;
     public event Action<bool> PauseEvent;
     public event Action FireEvent;
@@ -87,5 +88,13 @@ public class InputReader : ScriptableObject, IPlayerActions
     {
         if(context.performed) PauseEvent?.Invoke(true);
         else if(context.canceled) PauseEvent?.Invoke(false);
+    }
+
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            JumpEvent?.Invoke();
+        }
     }
 }

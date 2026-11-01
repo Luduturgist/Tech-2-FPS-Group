@@ -6,7 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/UI/Main Menu/Main Menu.unity
+    guid: 7c605a47df484c34f92bf2d77f9f756e
+  - enabled: 1
+    path: Assets/Debug/Prototype 1.unity
+    guid: f0174c6e73c5ebc47a82e9b1c99562a5
+  - enabled: 1
+    path: Assets/Debug/Walking Scene.unity
+    guid: 28fb3925b42f32f4f8fcc8a7a7608d39
+  - enabled: 1
+    path: Assets/UI/Death Screen/Death Scene.unity
+    guid: 1cfd5e02e06a2ea4ebdb48ab270a59fc
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

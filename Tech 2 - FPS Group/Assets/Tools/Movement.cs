@@ -9,7 +9,7 @@ public class Movement : MonoBehaviour
 {
     protected Vector2 direction;
 
-    [SerializeField] private Rigidbody rb;
+    [SerializeField] protected Rigidbody rb;
     [SerializeField] protected float maxSpeed = 100;
     [SerializeField] protected float accelSpeed = 65;
     [SerializeField] protected float decelSpeed = 65;

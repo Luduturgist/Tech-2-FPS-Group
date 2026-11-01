@@ -43,7 +43,6 @@ GameObject:
   - component: {fileID: 4032764845038167938}
   - component: {fileID: 8434093721800399947}
   - component: {fileID: 8046656082906288019}
-  - component: {fileID: 2423036613710670605}
   m_Layer: 6
   m_Name: Debug Gun
   m_TagString: Untagged
@@ -100,7 +99,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: f726fe2f29e644e4994871dd309ae0c5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -124,27 +123,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &2423036613710670605
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3560910481532124689}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3790734705437705660
 GameObject:
   m_ObjectHideFlags: 0
@@ -237,7 +215,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5820787101208913150}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 4da0e26bf6be71c4aaa25244212299e0, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -325,7 +303,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6358100366968535779}
-  m_Material: {fileID: 13400000, guid: c79e82037fe58d84e910e23c0a26fe4c, type: 2}
+  m_Material: {fileID: 13400000, guid: 4da0e26bf6be71c4aaa25244212299e0, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -385,6 +363,8 @@ GameObject:
   - component: {fileID: 6708977058722716354}
   - component: {fileID: 2838743305069744880}
   - component: {fileID: 7097021418892571917}
+  - component: {fileID: 7118160946973718590}
+  - component: {fileID: 9065806770121724886}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -417,8 +397,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8970353843954766747}
   serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 4
+  m_Mass: 5
+  m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -431,7 +411,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 112
@@ -449,16 +429,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   rb: {fileID: 6794802960480606739}
-  maxSpeed: 100
-  accelSpeed: 50
-  decelSpeed: 0.8
+  maxSpeed: 5
+  accelSpeed: 40
+  decelSpeed: 60
   reader: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
+  headPivot: {fileID: 5057839370613638081}
+  steam: {fileID: 7118160946973718590}
   mouseSensitivity: {x: 0.1, y: 0.1}
   controllerSensitivity: {x: 200, y: 150}
   maxY: 85
   minY: -85
-  headPivot: {fileID: 5057839370613638081}
-  cameraFollow: {fileID: 5057839370613638081}
+  jumpStrength: 5
+  airMultiplier: 0.4
   yawPivot: {fileID: 7908575208667038316}
 --- !u!114 &2838743305069744880
 MonoBehaviour:
@@ -475,6 +457,8 @@ MonoBehaviour:
   projectile: {fileID: 11400000, guid: 60e5c1c1a74bd2f4b8058803a7920242, type: 2}
   firingSource: {fileID: 5057839370613638081}
   muzzlePos: {fileID: 3262905407057401993}
+  maxAmmo: 5
+  ammoText: {fileID: 0}
   reader: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
 --- !u!114 &7097021418892571917
 MonoBehaviour:
@@ -491,3 +475,37 @@ MonoBehaviour:
   DamageEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7118160946973718590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8970353843954766747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46d1445b8c5e4dc48901b879f717ac98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SteamContainter
+  maxSteam: 5
+  startingSteam: -1
+  drainSpeed: 0.5
+--- !u!114 &9065806770121724886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8970353843954766747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76f19776db96fa84f990b803514712e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractCast
+  distance: 2.2
+  mask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  input: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
+  interactPrompt: {fileID: 0}
+  castSource: {fileID: 5057839370613638081}

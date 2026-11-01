@@ -1,0 +1,84 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class InteractCast : MonoBehaviour
+{
+    [SerializeField] float distance = 2.2f;
+    [SerializeField] LayerMask mask;
+    [SerializeField] InputReader input;
+
+    [Space]
+
+    [SerializeField] TMP_Text interactPrompt;
+    [SerializeField] Transform castSource;
+
+    Interactable focus;
+
+    private void OnEnable()
+    {
+        input.InteractEvent += TryInteract;
+    }
+
+    private void OnDisable()
+    {
+        input.InteractEvent -= TryInteract;
+    }
+
+    void Update()
+    {
+        RaycastHit hit;
+        Interactable interact;
+
+        if (!Physics.Raycast(castSource.position, castSource.forward, out hit, distance, mask))
+        {
+            CastFeedback(null);
+            //Debug.Log("no hit");
+            return;
+        }
+
+        if (!hit.collider.TryGetComponent<Interactable>(out interact))
+        {
+            //Debug.Log("no interact");
+            CastFeedback(null);
+            return;
+        }
+
+        CastFeedback(interact);
+    }
+
+    private void CastFeedback(Interactable inter)
+    {
+        focus = inter;
+
+        if (inter != null)
+        {
+            inter.Focus(this);
+            if (inter.available)
+            {
+                interactPrompt.gameObject.SetActive(true);
+            }
+            else
+            {
+                interactPrompt.gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            interactPrompt.gameObject.SetActive(false);
+        }
+    }
+
+    public void TryInteract(bool value)
+    {
+        if (value && focus != null)
+        {
+            focus.Interact();
+        }
+    }
+
+    public void Unfocus()
+    {
+        CastFeedback(null);
+    }
+}

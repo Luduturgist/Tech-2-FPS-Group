@@ -3,17 +3,52 @@ using UnityEngine;
 
 public class SteamContainer : MonoBehaviour
 {
-    [SerializeField] public float maxSteam;
+    public event Action Depleted;
 
-    [NonSerialized] public float steamAmount;
+    [SerializeField] public float maxSteam;
+    [SerializeField] float startingSteam = -1;
+    [SerializeField] float drainSpeed = 1;
+
+    public float steamAmount { get; private set; }
 
     void Start()
     {
-        steamAmount = maxSteam;
+        if (startingSteam < 0)
+        {
+            steamAmount = maxSteam;
+        }
+
+        else if (startingSteam > 0)
+        {
+            steamAmount = startingSteam;
+        }
     }
 
     void Update()
     {
-        steamAmount -= Time.deltaTime;
+        DrainSteam(Time.deltaTime * drainSpeed);
+    }
+
+    public void RefillSteam(float amount)
+    {
+        steamAmount += amount;
+        if (steamAmount > maxSteam)
+        {
+            steamAmount = maxSteam;
+        }
+    }
+
+    public void DrainSteam(float amount)
+    {
+        if (steamAmount > 0)
+        {
+            steamAmount -= amount;
+            if (steamAmount <= 0)
+            {
+                steamAmount = 0;
+                Depleted?.Invoke();
+            }
+        }
+        
     }
 }

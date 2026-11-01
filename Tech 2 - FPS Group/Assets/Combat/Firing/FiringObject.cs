@@ -14,7 +14,7 @@ public class FiringObject : MonoBehaviour
     GameObject impactPrefab;
     List<PooledParticle> impactPool;
 
-    private void Start()
+    protected virtual void Start()
     {
         impactPool = new List<PooledParticle>();
 
