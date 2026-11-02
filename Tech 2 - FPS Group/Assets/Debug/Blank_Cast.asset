@@ -15,7 +15,7 @@ MonoBehaviour:
   fireDamage: 1
   muzzleFlashParticles: {fileID: 3563607431775199089, guid: f08355838228bf94e9ed445db8915a28, type: 3}
   impactParticles: {fileID: 3563607431775199089, guid: babe13c4160b44a469b3fb64eabea3a8, type: 3}
-  max_distance: 1000
+  max_distance: 50
   mask:
     serializedVersion: 2
     m_Bits: 192

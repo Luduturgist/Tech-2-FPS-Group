@@ -17,7 +17,7 @@ public class Movement : MonoBehaviour
 
     protected Transform bodyPivot;
 
-    protected virtual void UpdateMovement(float delta)
+    protected virtual void UpdateMovement(float delta, float mult)
     {
         Vector3 velocity = rb.linearVelocity;
         Vector3 flatVelocity = new Vector3(velocity.x, 0f, velocity.z);
@@ -28,7 +28,7 @@ public class Movement : MonoBehaviour
         if (direction != Vector2.zero)
         {
             Vector3 moveDir = bodyPivot.forward * direction.y + bodyPivot.right * direction.x;
-            targetVelocity = moveDir * maxSpeed;
+            targetVelocity = moveDir * maxSpeed * mult;
             rate = accelSpeed;
         }
 

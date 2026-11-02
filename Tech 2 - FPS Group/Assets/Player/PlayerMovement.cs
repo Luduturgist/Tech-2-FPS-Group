@@ -17,13 +17,17 @@ public class PlayerMovement : Movement
     [SerializeField] float minY = -85f;
     [SerializeField] float jumpStrength = 10;
     [SerializeField] float airMultiplier = 0.4f;
+    [SerializeField] LayerMask ground;
+    [SerializeField] float sprintMultiplier = 1.3f;
+    [SerializeField] float sprintSteamThreshold = 2;
 
     Vector2 lookStash = Vector2.zero;
     Vector2 controllerLook = Vector2.zero;
     [SerializeField] Transform yawPivot;   // new: the Yaw child; headPivot lives under it
     float yaw, pitch;
     public static PlayerMovement Instance;
-    bool grounded = false;
+    bool grounded = true;
+    bool sprinting = false;
 
     //public Vector2 currentLookRot { get { return new Vector2(headPivot.rotation.z, bodyPivot.localEulerAngles.y); } }
 
@@ -34,6 +38,7 @@ public class PlayerMovement : Movement
         reader.PauseEvent += FreeController;
         reader.FireEvent += FocusMouse;
         reader.JumpEvent += PlayerJump;
+        reader.SprintEvent += PlayerSprint;
     }
 
     private void OnDisable()
@@ -43,6 +48,7 @@ public class PlayerMovement : Movement
         reader.PauseEvent -= FreeController;
         reader.FireEvent -= FocusMouse;
         reader.JumpEvent -= PlayerJump;
+        reader.SprintEvent -= PlayerSprint;
     }
 
     private void Start()
@@ -72,6 +78,11 @@ public class PlayerMovement : Movement
         grounded = false;
     }
 
+    public void PlayerSprint(bool value)
+    {
+        sprinting = value;
+    }
+
     public void PlayerJump()
     {
         if (CheckGrounded())
@@ -98,10 +109,14 @@ public class PlayerMovement : Movement
 
         if (!CheckGrounded())
         {
-            mult = airMultiplier;
+            mult *= airMultiplier;
+        }
+        if (sprinting && steam.steamAmount >= sprintSteamThreshold && direction.y >= 0)
+        {
+            mult *= sprintMultiplier;
         }
 
-        UpdateMovement(Time.fixedDeltaTime * mult);
+        UpdateMovement(Time.fixedDeltaTime, mult);
     }
 
     private void Update()
@@ -111,7 +126,9 @@ public class PlayerMovement : Movement
 
     private bool CheckGrounded()
     {
-        return grounded;
+        bool castHit = Physics.Raycast(transform.position + new Vector3(0, 0.5f, 0), Vector3.down, 0.55f);
+
+        return castHit || grounded;
     }
 
     private void MoveInput(Vector2 input, bool controller)

@@ -5659,6 +5659,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6f0092ba0e89104e9a8c579f2b0bac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact_Refill
+  triggered:
+    m_PersistentCalls:
+      m_Calls: []
+  available: 1
+  destroyOnInteract: 0
   amount: 1
 --- !u!1 &892887883
 GameObject:
@@ -6738,6 +6743,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6f0092ba0e89104e9a8c579f2b0bac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact_Refill
+  triggered:
+    m_PersistentCalls:
+      m_Calls: []
+  available: 1
+  destroyOnInteract: 0
   amount: 1
 --- !u!65 &2102936205
 BoxCollider:
@@ -6842,7 +6852,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2051010979915786845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.06454
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2051010979915786845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6850,7 +6860,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2051010979915786845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.65676
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2051010979915786845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_LocalRotation.w

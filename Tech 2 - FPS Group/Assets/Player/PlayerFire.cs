@@ -23,6 +23,11 @@ public class PlayerFire : FiringObject
         reader.FireEvent += TriggerFire;
     }
 
+    private void OnDisable()
+    {
+        reader.FireEvent -= TriggerFire;
+    }
+
     public void TriggerFire()
     {
         if (ammoCount-- <= 0) return;

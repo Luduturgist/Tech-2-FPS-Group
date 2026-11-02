@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 [CreateAssetMenu(fileName = "Blank_Cast", menuName = "Firing Behaviors/Fire Cast")]
 public class Projectile_Cast : ProjectileBehavior
 {
-    [SerializeField] float max_distance = 100;
+    [SerializeField] float max_distance = 50;
     [SerializeField] LayerMask mask;
 
     private void Reset()
@@ -22,7 +22,14 @@ public class Projectile_Cast : ProjectileBehavior
         if (!Physics.Raycast(source.position, source.forward, out hit, max_distance, mask)) return;
 
         CombatTarget damageHit;
-        if (hit.collider.TryGetComponent<CombatTarget>(out damageHit))
+        if (hit.rigidbody != null)
+        {
+            if (hit.rigidbody.TryGetComponent<CombatTarget>(out damageHit))
+            {
+                damageHit.TakeDamage(damage);
+            }
+        }
+        else if (hit.collider.TryGetComponent<CombatTarget>(out damageHit))
         {
             damageHit.TakeDamage(damage);
         }

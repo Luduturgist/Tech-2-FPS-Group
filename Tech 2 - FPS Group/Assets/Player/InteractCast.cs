@@ -73,7 +73,7 @@ public class InteractCast : MonoBehaviour
     {
         if (value && focus != null)
         {
-            focus.Interact();
+            focus.Interact();   
         }
     }
 
