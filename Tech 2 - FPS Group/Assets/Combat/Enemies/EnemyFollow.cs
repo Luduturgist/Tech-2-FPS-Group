@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -6,9 +7,10 @@ using UnityEngine.Events;
 
 public class EnemyFollow : MonoBehaviour
 {
-    [SerializeField] float detectionRange = 10;
-    [SerializeField] NavMeshAgent nav;
-    [SerializeField] Transform target;
+    [SerializeField] protected float detectionRange = 10;
+    [SerializeField] protected NavMeshAgent nav;
+    [SerializeField] protected Transform target;
+    [SerializeField] protected int attackDamage = 1;
 
     public UnityEvent SawTarget;
 
@@ -19,21 +21,33 @@ public class EnemyFollow : MonoBehaviour
         nav = GetComponent<NavMeshAgent>();
     }
 
-    private void Update()
+    protected virtual void Update()
     {
-        if (Vector3.Distance(transform.position, target.position) < detectionRange)
+        TargetAwareness();
+    }
+
+    protected void TargetAwareness()
+    {
+        if(Vector3.Distance(transform.position, target.position) < nav.stoppingDistance)
+        {
+            ProcessAttack();
+        }
+
+        else if (aggro)
+        {
+            TrackTarget();
+        }
+
+        else if (Vector3.Distance(transform.position, target.position) < detectionRange)
         {
             aggro = true;
             SawTarget?.Invoke();
         }
-
-        if (aggro)
-        {
-            TrackTarget();
-        }
     }
 
-    private void OnDrawGizmosSelected()
+    protected virtual void ProcessAttack() {}
+
+    protected virtual void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.coral;
         Gizmos.DrawWireSphere(transform.position, detectionRange);
@@ -50,5 +64,10 @@ public class EnemyFollow : MonoBehaviour
     void TrackTarget()
     {
         nav.destination = target.position;
+    }
+
+    public virtual void DebugDeath()
+    {
+        Destroy(gameObject);
     }
 }
