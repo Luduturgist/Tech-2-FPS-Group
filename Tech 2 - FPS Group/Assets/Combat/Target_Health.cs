@@ -5,7 +5,7 @@ public class Target_Health : CombatTarget
 {
     public UnityEvent DeathEvent;
 
-    [SerializeField] float maxHealth = 10;
+    [SerializeField] float maxHealth = 5;
 
     private void Start()
     {

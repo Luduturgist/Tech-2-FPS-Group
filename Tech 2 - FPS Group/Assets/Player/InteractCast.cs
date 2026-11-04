@@ -30,7 +30,7 @@ public class InteractCast : MonoBehaviour
         RaycastHit hit;
         Interactable interact;
 
-        if (!Physics.Raycast(castSource.position, castSource.forward, out hit, distance, mask))
+        if (!Physics.Raycast(castSource.position, castSource.forward, out hit, distance, mask, QueryTriggerInteraction.Collide))
         {
             CastFeedback(null);
             //Debug.Log("no hit");

@@ -608,7 +608,7 @@ MonoBehaviour:
   projectile: {fileID: 11400000, guid: 60e5c1c1a74bd2f4b8058803a7920242, type: 2}
   firingSource: {fileID: 5057839370613638081}
   muzzlePos: {fileID: 3262905407057401993}
-  maxAmmo: 5
+  maxAmmo: 15
   ammoText: {fileID: 0}
   reader: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
 --- !u!114 &7097021418892571917

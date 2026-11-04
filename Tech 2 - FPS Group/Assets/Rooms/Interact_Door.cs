@@ -20,6 +20,11 @@ public class Interact_Door : Interactable
 
     public void OpenDoor()
     {
-        Destroy(gameObject);
+        gameObject.SetActive(false);
+    }
+
+    public void CloseDoor()
+    {
+        gameObject.SetActive(true);
     }
 }

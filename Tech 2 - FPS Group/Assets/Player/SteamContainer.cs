@@ -10,9 +10,16 @@ public class SteamContainer : MonoBehaviour
     [SerializeField] float drainSpeed = 1;
 
     public float steamAmount { get; private set; }
+    public static SteamContainer PlayerSteam;
 
     void Start()
     {
+        PlayerMovement p;
+        if (TryGetComponent<PlayerMovement>(out p))
+        {
+            PlayerSteam = this;
+        }
+
         if (startingSteam < 0)
         {
             steamAmount = maxSteam;

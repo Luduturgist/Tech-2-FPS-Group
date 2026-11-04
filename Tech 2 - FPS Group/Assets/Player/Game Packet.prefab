@@ -392,7 +392,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2248209526272230958
 RectTransform:
   m_ObjectHideFlags: 0
@@ -410,7 +410,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -333}
-  m_SizeDelta: {x: 354.2, y: 50}
+  m_SizeDelta: {x: 507.3, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3755965491319567344
 CanvasRenderer:
@@ -440,7 +440,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Interact
+  m_text: E to Interact
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1417,9 +1417,17 @@ PrefabInstance:
       propertyPath: followUI
       value: 
       objectReference: {fileID: 3788776007665954922}
+    - target: {fileID: 7118160946973718590, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: startingSteam
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 8970353843954766747, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 9065806770121724886, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: mask.m_Bits
+      value: 503
       objectReference: {fileID: 0}
     - target: {fileID: 9065806770121724886, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: interactPrompt
