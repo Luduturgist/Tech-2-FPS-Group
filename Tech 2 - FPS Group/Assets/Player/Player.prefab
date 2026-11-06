@@ -581,7 +581,7 @@ MonoBehaviour:
   reader: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
   headPivot: {fileID: 5057839370613638081}
   steam: {fileID: 7118160946973718590}
-  mouseSensitivity: {x: 0.1, y: 0.1}
+  mouseSensitivity: {x: 0.06, y: 0.06}
   controllerSensitivity: {x: 200, y: 150}
   maxY: 85
   minY: -85
@@ -592,6 +592,7 @@ MonoBehaviour:
     m_Bits: 128
   sprintMultiplier: 1.35
   sprintSteamThreshold: 5
+  sprintLookModifier: 0.5
   yawPivot: {fileID: 7908575208667038316}
 --- !u!114 &2838743305069744880
 MonoBehaviour:
@@ -609,8 +610,11 @@ MonoBehaviour:
   firingSource: {fileID: 5057839370613638081}
   muzzlePos: {fileID: 3262905407057401993}
   maxAmmo: 15
-  ammoText: {fileID: 0}
+  fireInterval: 0.5
+  lookingWhileFiringMult: 0.6
   reader: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
+  movement: {fileID: 6708977058722716354}
+  ammoText: {fileID: 0}
 --- !u!114 &7097021418892571917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -639,8 +643,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteamContainter
   maxSteam: 50
-  startingSteam: 15
-  drainSpeed: 2
+  startingSteam: 1
+  drainSpeed: 0
 --- !u!114 &9065806770121724886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,7 +660,7 @@ MonoBehaviour:
   distance: 2.2
   mask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 503
   input: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
   interactPrompt: {fileID: 0}
   castSource: {fileID: 5057839370613638081}

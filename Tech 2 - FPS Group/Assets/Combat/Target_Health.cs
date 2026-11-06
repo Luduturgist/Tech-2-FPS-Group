@@ -6,6 +6,7 @@ public class Target_Health : CombatTarget
     public UnityEvent DeathEvent;
 
     [SerializeField] float maxHealth = 5;
+    [SerializeField] GameObject deathDrop;
 
     private void Start()
     {
@@ -23,6 +24,10 @@ public class Target_Health : CombatTarget
             {
                 health = 0;
                 DeathEvent?.Invoke();
+                if (deathDrop != null)
+                {
+                    Instantiate(deathDrop, transform.parent);
+                }
             }
         }
         

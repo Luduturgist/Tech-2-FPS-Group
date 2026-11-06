@@ -1417,17 +1417,9 @@ PrefabInstance:
       propertyPath: followUI
       value: 
       objectReference: {fileID: 3788776007665954922}
-    - target: {fileID: 7118160946973718590, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: startingSteam
-      value: -1
-      objectReference: {fileID: 0}
     - target: {fileID: 8970353843954766747, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 9065806770121724886, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: mask.m_Bits
-      value: 503
       objectReference: {fileID: 0}
     - target: {fileID: 9065806770121724886, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: interactPrompt

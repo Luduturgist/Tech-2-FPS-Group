@@ -16,7 +16,7 @@ public class InputReader : ScriptableObject, IPlayerActions
     public event Action<bool> InteractEvent;
     public event Action<bool> SprintEvent;
     public event Action<bool> PauseEvent;
-    public event Action FireEvent;
+    public event Action<bool> FireEvent;
 
 
     public bool controller = false;
@@ -60,7 +60,11 @@ public class InputReader : ScriptableObject, IPlayerActions
     {
         if (context.performed)
         {
-            FireEvent?.Invoke();
+            FireEvent?.Invoke(true);
+        }
+        else if (context.canceled)
+        {
+            FireEvent?.Invoke(false);
         }
         
     }

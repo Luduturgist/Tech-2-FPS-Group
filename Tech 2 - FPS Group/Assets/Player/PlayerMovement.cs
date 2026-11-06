@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
@@ -20,6 +21,7 @@ public class PlayerMovement : Movement
     [SerializeField] LayerMask ground;
     [SerializeField] float sprintMultiplier = 1.3f;
     [SerializeField] float sprintSteamThreshold = 2;
+    [SerializeField] float sprintLookModifier = 0.6f;
 
     Vector2 lookStash = Vector2.zero;
     Vector2 controllerLook = Vector2.zero;
@@ -28,6 +30,8 @@ public class PlayerMovement : Movement
     public static PlayerMovement Instance;
     bool grounded = true;
     bool sprinting = false;
+    [NonSerialized] public Dictionary<string, float> lookMultipliers = new Dictionary<string, float>();
+    const string SprintMult = "SprintMult";
 
     //public Vector2 currentLookRot { get { return new Vector2(headPivot.rotation.z, bodyPivot.localEulerAngles.y); } }
 
@@ -63,46 +67,6 @@ public class PlayerMovement : Movement
         //Application.targetFrameRate = 60;
     }
 
-    public void Die()
-    {
-        SceneManager.LoadScene("Death Scene");
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        grounded = true;
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        grounded = false;
-    }
-
-    public void PlayerSprint(bool value)
-    {
-        sprinting = value;
-    }
-
-    public void PlayerJump()
-    {
-        if (CheckGrounded())
-        {
-            rb.linearVelocity += new Vector3(0, jumpStrength, 0);
-        }
-    }
-
-    public void FocusMouse()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-
-    public void FreeController(bool value)
-    {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-    }
-
     private void FixedUpdate()
     {
         float mult = 1;
@@ -122,6 +86,59 @@ public class PlayerMovement : Movement
     private void Update()
     {
         UpdateLook();
+    }
+
+
+    public void Die()
+    {
+        SceneManager.LoadScene("Death Scene");
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        grounded = true;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        grounded = false;
+    }
+
+    public void PlayerSprint(bool value)
+    {
+        sprinting = value;
+        if (value)
+        {
+            lookMultipliers[SprintMult] = sprintLookModifier;
+        }
+        else
+        {
+            lookMultipliers[SprintMult] = 1;
+        }
+
+    }
+
+    public void PlayerJump()
+    {
+        if (CheckGrounded())
+        {
+            rb.linearVelocity += new Vector3(0, jumpStrength, 0);
+        }
+    }
+
+    public void FocusMouse(bool value)
+    {
+        if (value)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+    }
+
+    public void FreeController(bool value)
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     private bool CheckGrounded()
@@ -154,15 +171,22 @@ public class PlayerMovement : Movement
 
     private void UpdateLook()
     {
+        float mult = 1;
+
+        foreach(float m in lookMultipliers.Values)
+        {
+            mult *= m;
+        }
+
         if (lookStash != Vector2.zero)
         {
-            ProcessLook(lookStash, mouseSensitivity);
+            ProcessLook(lookStash, mouseSensitivity * mult);
             //print("mouse " + lookStash);
             lookStash = Vector2.zero;
         }
         else if (controllerLook != Vector2.zero)
         {
-            ProcessLook(controllerLook * Time.deltaTime, controllerSensitivity);
+            ProcessLook(controllerLook * Time.deltaTime, controllerSensitivity * mult);
         }
     }
 
