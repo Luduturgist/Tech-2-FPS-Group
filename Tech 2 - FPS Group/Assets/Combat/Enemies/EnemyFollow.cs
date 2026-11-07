@@ -73,7 +73,7 @@ public class EnemyFollow : MonoBehaviour
         nav.destination = target.position;
     }
 
-    public virtual void DebugDeath()
+    public virtual void EnemyDeath()
     {
         Destroy(gameObject);
     }

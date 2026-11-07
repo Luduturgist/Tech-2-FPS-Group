@@ -131,7 +131,7 @@ public class Enemy_Bomber : EnemyFollow
         Gizmos.DrawWireSphere(transform.position, explosionRadius);
     }
 
-    override public void DebugDeath()
+    override public void EnemyDeath()
     {
         Explode();
     }

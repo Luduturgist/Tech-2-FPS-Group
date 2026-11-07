@@ -8,8 +8,11 @@ public class PlayerMovement : Movement
 {
     [Header("Reference")]
     public InputReader reader;
+    [SerializeField] public Transform rootPivot;   // new: the Yaw child; headPivot lives under it
     [SerializeField] Transform headPivot;
     [SerializeField] SteamContainer steam;
+
+    [Space]
 
     [Header("Stats")]
     [SerializeField] Vector2 mouseSensitivity = new Vector2(1, 1);
@@ -25,7 +28,6 @@ public class PlayerMovement : Movement
 
     Vector2 lookStash = Vector2.zero;
     Vector2 controllerLook = Vector2.zero;
-    [SerializeField] Transform yawPivot;   // new: the Yaw child; headPivot lives under it
     float yaw, pitch;
     public static PlayerMovement Instance;
     bool grounded = true;
@@ -59,8 +61,8 @@ public class PlayerMovement : Movement
     {
         Instance = this;
 
-        bodyPivot = yawPivot;              // Movement reads move direction from this (was `transform`)
-        yaw = yawPivot.localEulerAngles.y;
+        bodyPivot = rootPivot;              // Movement reads move direction from this (was `transform`)
+        yaw = rootPivot.localEulerAngles.y;
         pitch = Mathf.DeltaAngle(0f, headPivot.localEulerAngles.x);
         CameraManager.Instance.AssignCamera(headPivot);
         steam.Depleted += Die;
@@ -75,12 +77,17 @@ public class PlayerMovement : Movement
         {
             mult *= airMultiplier;
         }
+
         if (sprinting && steam.steamAmount >= sprintSteamThreshold && direction.y >= 0)
         {
             mult *= sprintMultiplier;
         }
+        else
+        {
+            lookMultipliers[SprintMult] = 1;
+        }
 
-        UpdateMovement(Time.fixedDeltaTime, mult);
+            UpdateMovement(Time.fixedDeltaTime, mult);
     }
 
     private void Update()
@@ -107,15 +114,19 @@ public class PlayerMovement : Movement
     public void PlayerSprint(bool value)
     {
         sprinting = value;
-        if (value)
-        {
-            lookMultipliers[SprintMult] = sprintLookModifier;
-        }
-        else
-        {
-            lookMultipliers[SprintMult] = 1;
-        }
 
+        if (steam.steamAmount >= sprintSteamThreshold)
+        {
+            if (value && direction.y >= 0)
+            {
+                lookMultipliers[SprintMult] = sprintLookModifier;
+            }
+            else
+            {
+                lookMultipliers[SprintMult] = 1;
+            }
+        }
+        
     }
 
     public void PlayerJump()
@@ -195,7 +206,7 @@ public class PlayerMovement : Movement
         yaw += change.x * modifier.x;
         pitch = Mathf.Clamp(pitch - change.y * modifier.y, minY, maxY);
 
-        yawPivot.localRotation = Quaternion.Euler(0f, yaw, 0f);
+        rootPivot.localRotation = Quaternion.Euler(0f, yaw, 0f);
         headPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
 
         //bodyPivot.localEulerAngles += new Vector3(0, change.x * modifier.x, 0);

@@ -39,10 +39,13 @@ public class InteractCast : MonoBehaviour
 
         if (!hit.collider.TryGetComponent<Interactable>(out interact))
         {
-            //Debug.Log("no interact");
-            CastFeedback(null);
-            return;
+            if (hit.rigidbody == null || !hit.rigidbody.TryGetComponent<Interactable>(out interact))
+            {
+                CastFeedback(null);
+                return;
+            }
         }
+        
 
         CastFeedback(interact);
     }

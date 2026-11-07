@@ -991,17 +991,26 @@ ParticleSystem:
           inSlope: 0.24240866
           outSlope: 0.24240866
           tangentMode: 0
-          weightedMode: 0
+          weightedMode: 2
           inWeight: 0.33333334
-          outWeight: 0.12314224
+          outWeight: 0.35676232
         - serializedVersion: 3
-          time: 1
-          value: 1
-          inSlope: 1.5174567
-          outSlope: 1.5174567
+          time: 0.70289785
+          value: 0.80699575
+          inSlope: 0.09497018
+          outSlope: 0.09497018
+          tangentMode: 0
+          weightedMode: 3
+          inWeight: 0.38984776
+          outWeight: 0.50711775
+        - serializedVersion: 3
+          time: 0.9893843
+          value: 0
+          inSlope: -14.622064
+          outSlope: -14.622064
           tangentMode: 0
           weightedMode: 1
-          inWeight: 0.48195332
+          inWeight: 0.18527456
           outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -4847,6 +4856,7 @@ GameObject:
   - component: {fileID: 7849030009204112263}
   - component: {fileID: 6018685996575614199}
   - component: {fileID: 1059245456697377203}
+  - component: {fileID: 5009305485674050432}
   m_Layer: 0
   m_Name: Point Light
   m_TagString: Untagged
@@ -4879,9 +4889,9 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 2
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.65882355, g: 0.61518824, b: 0.4111059, a: 1}
   m_Intensity: 1
-  m_Range: 3.3801665
+  m_Range: 1.500232
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -4963,6 +4973,136 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &5009305485674050432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8513917504003004696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc4d76f733087744991913c9d19d5274, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.LensFlareComponentSRP
+  m_LensFlareData: {fileID: 11400000, guid: 11a6916eb5518fc44857ea28e8ee148e, type: 2}
+  version: 0
+  intensity: 0.25
+  maxAttenuationDistance: 7.12
+  maxAttenuationScale: 13
+  distanceAttenuationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  scaleByDistanceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  attenuationByLightShape: 1
+  radialScreenAttenuationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useOcclusion: 1
+  useBackgroundCloudOcclusion: 0
+  environmentOcclusion: 0
+  useWaterOcclusion: 0
+  occlusionRadius: 0.1
+  sampleCount: 32
+  occlusionOffset: 0.05
+  scale: 2.15
+  allowOffScreen: 1
+  volumetricCloudOcclusion: 0
+  occlusionRemapCurve:
+    <length>k__BackingField: 2
+    m_Loop: 0
+    m_ZeroValue: 1
+    m_Range: 1
+    m_Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  lightOverride: {fileID: 0}
 --- !u!1 &9150227915895914380
 GameObject:
   m_ObjectHideFlags: 0
@@ -5010,9 +5150,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35942490f3505c94f9b89b0f7cbdb0cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteamCloud
-  lifetime: 10
+  lifetime: 6
   steamCharge: 5
   particles: {fileID: 2617062357913812578}
+  light: {fileID: 6018685996575614199}
+  lensFlare: {fileID: 5009305485674050432}
+  fadeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 15.934417
+      outSlope: 15.934417
+      tangentMode: 0
+      weightedMode: 2
+      inWeight: 0
+      outWeight: 0.01671309
+    - serializedVersion: 3
+      time: 0.9972229
+      value: 1
+      inSlope: 0.44364017
+      outSlope: 0.44364017
+      tangentMode: 0
+      weightedMode: 1
+      inWeight: 0.80779946
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!135 &6391125713338082892
 SphereCollider:
   m_ObjectHideFlags: 0
