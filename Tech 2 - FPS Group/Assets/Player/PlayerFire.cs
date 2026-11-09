@@ -12,6 +12,7 @@ public class PlayerFire : FiringObject
     public InputReader reader;
     [SerializeField] PlayerMovement movement;
     [SerializeField] TMP_Text ammoText;
+    [SerializeField] PlayerCat heldCat;
 
     int ammoCount;
     float fireTimer = 0;
@@ -92,6 +93,12 @@ public class PlayerFire : FiringObject
 
     void Fire()
     {
+        if (heldCat.holdingCat)
+        {
+            heldCat.DropCat();
+        }
+        
+
         ammoCount--;
         if (ammoCount == 0)
         {

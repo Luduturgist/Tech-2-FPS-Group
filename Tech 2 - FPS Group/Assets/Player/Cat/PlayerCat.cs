@@ -18,14 +18,7 @@ public class PlayerCat : MonoBehaviour
     private void Start()
     {
         PlayerHeldCat = this;
-        if (startHeld)
-        {
-            PickupCat();
-        }
-        else
-        {
-            DropCat();
-        }
+        UpdateCat(startHeld);
     }
 
 
@@ -37,6 +30,7 @@ public class PlayerCat : MonoBehaviour
     public void DropCat()
     {
         UpdateCat(false);
+        CatMovement.ResetCat(PlayerMovement.Instance.transform.position);
     }
 
     void UpdateCat(bool value)
@@ -45,5 +39,10 @@ public class PlayerCat : MonoBehaviour
         catMesh.SetActive(value);
         steamBar.SetActive(!value);
         holdingCat = value;
+    }
+
+    public void HideCat()
+    {
+        gameObject.SetActive(false);
     }
 }

@@ -179,7 +179,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: f726fe2f29e644e4994871dd309ae0c5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5308,7 +5308,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8267353131457623303}
         m_TargetAssemblyTypeName: Enemy_Bomber, Assembly-CSharp
-        m_MethodName: DebugDeath
+        m_MethodName: EnemyDeath
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5319,3 +5319,4 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   maxHealth: 2
+  deathDrop: {fileID: 0}

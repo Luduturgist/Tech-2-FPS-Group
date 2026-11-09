@@ -128,33 +128,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 872354751576624447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 872354751576624447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 872354751576624447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1911448884}
-    - target: {fileID: 872354751576624447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 872354751576624447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: UnlockDoor
-      objectReference: {fileID: 0}
-    - target: {fileID: 872354751576624447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Interact_Door, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 872354751576624447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 2051010979915786845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.11
@@ -194,34 +170,6 @@ PrefabInstance:
     - target: {fileID: 2051010979915786845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5229351226965261553, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.042
-      objectReference: {fileID: 0}
-    - target: {fileID: 5229351226965261553, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 3.925
-      objectReference: {fileID: 0}
-    - target: {fileID: 5229351226965261553, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5545484
-      objectReference: {fileID: 0}
-    - target: {fileID: 5229351226965261553, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5229351226965261553, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.83215153
-      objectReference: {fileID: 0}
-    - target: {fileID: 5229351226965261553, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5229351226965261553, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 112.641
       objectReference: {fileID: 0}
     - target: {fileID: 8279240453665490447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_Name
@@ -3335,6 +3283,18 @@ PrefabInstance:
       propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1911448884}
+    - target: {fileID: 8609326890303842557, guid: 7f4c6216da359c9479e5a6c516c8ed5c, type: 3}
+      propertyPath: m_Color.b
+      value: 0.29383236
+      objectReference: {fileID: 0}
+    - target: {fileID: 8609326890303842557, guid: 7f4c6216da359c9479e5a6c516c8ed5c, type: 3}
+      propertyPath: m_Color.g
+      value: 0.7334185
+      objectReference: {fileID: 0}
+    - target: {fileID: 8609326890303842557, guid: 7f4c6216da359c9479e5a6c516c8ed5c, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8773585
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
