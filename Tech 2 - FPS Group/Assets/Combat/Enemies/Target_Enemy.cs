@@ -1,0 +1,39 @@
+using UnityEngine;
+
+public class Target_Enemy : CombatTarget
+{
+    [SerializeField] int maxHealth = 3;
+    [SerializeField] GameObject deathDrop;
+    [SerializeField] Transform dropPos;
+    int health;
+    EnemyFollow enemy;
+
+    void Start()
+    {
+        health = maxHealth;
+        enemy = GetComponent<EnemyFollow>();
+    }
+
+    protected override void ProcessDamage(int damage)
+    {
+        if (health > 0)
+        {
+            health -= damage;
+            if (health <= 0)
+            {
+                KillEnemy();
+            } 
+        }
+        
+    }
+
+    void KillEnemy()
+    {
+        if (deathDrop != null)
+        {
+            GameObject drop = Instantiate(deathDrop, transform.parent);
+            drop.transform.position = dropPos.position;
+        }
+        enemy.EnemyDeath();
+    }
+}

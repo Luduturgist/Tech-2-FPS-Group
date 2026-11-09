@@ -13,5 +13,8 @@ public class Detector_SurpriseBox : SteamDetector
         spawnedEnemy.transform.position = spawnPoint.position;
         spawnedEnemy.transform.rotation = spawnPoint.rotation;
         spawnedEnemy.GetComponent<EnemyFollow>().SetTarget(steam.transform);
+        Vector3 lookPos = steam.transform.position;
+        lookPos.y = transform.position.y;
+        spawnedEnemy.transform.LookAt(lookPos);
     }
 }

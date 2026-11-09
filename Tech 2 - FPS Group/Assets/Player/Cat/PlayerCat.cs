@@ -35,7 +35,7 @@ public class PlayerCat : MonoBehaviour
 
     void UpdateCat(bool value)
     {
-        steam.drainMultiplier = value ? drainMultiplierWhileHeld : 1;
+        steam.drainMultiplier_Cat = value ? drainMultiplierWhileHeld : 1;
         catMesh.SetActive(value);
         steamBar.SetActive(!value);
         holdingCat = value;

@@ -9,7 +9,9 @@ public class SteamContainer : MonoBehaviour
     [SerializeField] float startingSteam = -1;
     [SerializeField] float drainSpeed = 1;
 
-    [NonSerialized] public float drainMultiplier;
+    [NonSerialized] public float drainMultiplier_Cat;
+    [NonSerialized] public float drainMultiplier_Health;
+    
 
     public float steamAmount { get; private set; }
     public static SteamContainer PlayerSteam;
@@ -35,7 +37,7 @@ public class SteamContainer : MonoBehaviour
 
     void Update()
     {
-        DrainSteam(Time.deltaTime * drainSpeed * drainMultiplier);
+        DrainSteam(Time.deltaTime * drainSpeed * drainMultiplier_Cat * drainMultiplier_Health);
     }
 
     public void RefillSteam(float amount)

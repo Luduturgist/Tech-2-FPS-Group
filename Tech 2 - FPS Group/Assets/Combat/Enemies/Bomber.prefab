@@ -5184,7 +5184,7 @@ GameObject:
   - component: {fileID: 2400945156758146320}
   - component: {fileID: 8267353131457623303}
   - component: {fileID: 5059759170450444019}
-  - component: {fileID: 4733877772565747771}
+  - component: {fileID: 937101597776718430}
   m_Layer: 6
   m_Name: Bomber
   m_TagString: Untagged
@@ -5209,6 +5209,7 @@ Transform:
   - {fileID: 7782724906246351034}
   - {fileID: 2387364716226472613}
   - {fileID: 4608121355661886598}
+  - {fileID: 1223259095037436393}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &2400945156758146320
@@ -5288,7 +5289,7 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &4733877772565747771
+--- !u!114 &937101597776718430
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5297,26 +5298,43 @@ MonoBehaviour:
   m_GameObject: {fileID: 7887424761773610241}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2831dff581fbae4aada5e09b884c26b, type: 3}
+  m_Script: {fileID: 11500000, guid: 677c68faa8982744a80971ac63bf8040, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Target_Health
+  m_EditorClassIdentifier: Assembly-CSharp::Target_Enemy
   DamageEvent:
     m_PersistentCalls:
       m_Calls: []
-  DeathEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8267353131457623303}
-        m_TargetAssemblyTypeName: Enemy_Bomber, Assembly-CSharp
-        m_MethodName: EnemyDeath
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  maxHealth: 2
-  deathDrop: {fileID: 0}
+  maxHealth: 3
+  deathDrop: {fileID: 9150227915895914380, guid: d7c28d729aaf2c445a5259cd16ec1045, type: 3}
+  dropPos: {fileID: 1223259095037436393}
+--- !u!1 &8606430166357170789
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1223259095037436393}
+  m_Layer: 6
+  m_Name: DropPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1223259095037436393
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8606430166357170789}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.666, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5166051289515109426}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

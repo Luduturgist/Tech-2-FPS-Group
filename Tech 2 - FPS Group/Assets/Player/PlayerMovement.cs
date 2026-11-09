@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class PlayerMovement : Movement
 {
@@ -11,6 +12,7 @@ public class PlayerMovement : Movement
     [SerializeField] public Transform rootPivot;   // new: the Yaw child; headPivot lives under it
     [SerializeField] Transform headPivot;
     [SerializeField] SteamContainer steam;
+    [SerializeField] Image blackScreen;
 
     [Space]
 
@@ -98,6 +100,7 @@ public class PlayerMovement : Movement
 
     public void Die()
     {
+        blackScreen.gameObject.SetActive(true);
         SceneManager.LoadScene("Death Scene");
     }
 

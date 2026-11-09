@@ -83,7 +83,7 @@ public class Enemy_Bomber : EnemyFollow
 
     void Explode()
     {
-        Debug.Log("boom");
+        //Debug.Log("boom");
         List<CombatTarget> targets = GetRigidbodiesInRadius();
         if (targets.Count > 0)
         {
@@ -116,7 +116,7 @@ public class Enemy_Bomber : EnemyFollow
             if (col.attachedRigidbody != null && col.attachedRigidbody.TryGetComponent<CombatTarget>(out ct))
             {
                 combatTargets.Add(ct);
-                Debug.Log("found");
+                //Debug.Log("found");
             }
         }
 
