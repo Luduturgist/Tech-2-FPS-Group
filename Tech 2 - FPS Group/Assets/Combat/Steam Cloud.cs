@@ -74,6 +74,8 @@ public class SteamCloud : MonoBehaviour
                 steam.RefillSteam(steamCharge * AttenuatedOverTime(timer / lifetime));
             }
 
+            lensFlare.gameObject.SetActive(false);
+            light.gameObject.SetActive(false);
             particles.Stop();
 
             yield return new WaitUntil(() => !particles.IsAlive());

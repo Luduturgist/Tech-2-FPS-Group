@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class Movement : MonoBehaviour
 {
-    protected Vector2 direction;
+    protected Vector2 direction = Vector2.zero;
 
     [SerializeField] protected Rigidbody rb;
     [SerializeField] protected float maxSpeed = 100;
@@ -17,7 +17,7 @@ public class Movement : MonoBehaviour
 
     protected Transform bodyPivot;
 
-    protected virtual void UpdateMovement(float delta, float mult)
+    protected virtual void UpdateMovement(float delta, float mult = 1)
     {
         Vector3 velocity = rb.linearVelocity;
         Vector3 flatVelocity = new Vector3(velocity.x, 0f, velocity.z);

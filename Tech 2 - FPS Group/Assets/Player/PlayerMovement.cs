@@ -10,7 +10,7 @@ public class PlayerMovement : Movement
     [Header("Reference")]
     public InputReader reader;
     [SerializeField] public Transform rootPivot;   // new: the Yaw child; headPivot lives under it
-    [SerializeField] Transform headPivot;
+    [SerializeField] public Transform headPivot;
     [SerializeField] SteamContainer steam;
     [SerializeField] Image blackScreen;
 
@@ -47,16 +47,19 @@ public class PlayerMovement : Movement
         reader.FireEvent += FocusMouse;
         reader.JumpEvent += PlayerJump;
         reader.SprintEvent += PlayerSprint;
+        steam.Depleted += Die;
+        direction = Vector2.zero;
     }
 
     private void OnDisable()
     {
-        reader.MoveEvent -= MoveInput;
         reader.LookEvent -= LookInput;
+        reader.MoveEvent -= MoveInput;
         reader.PauseEvent -= FreeController;
         reader.FireEvent -= FocusMouse;
         reader.JumpEvent -= PlayerJump;
         reader.SprintEvent -= PlayerSprint;
+        steam.Depleted -= Die;
     }
 
     private void Start()
@@ -67,7 +70,6 @@ public class PlayerMovement : Movement
         yaw = rootPivot.localEulerAngles.y;
         pitch = Mathf.DeltaAngle(0f, headPivot.localEulerAngles.x);
         CameraManager.Instance.AssignCamera(headPivot);
-        steam.Depleted += Die;
         //Application.targetFrameRate = 60;
     }
 
