@@ -1,3 +1,4 @@
+using Mono.Cecil.Cil;
 using System.Diagnostics;
 using Unity.VisualScripting;
 using UnityEditor;
@@ -14,11 +15,15 @@ public class EnemyFollow : MonoBehaviour
 
     public UnityEvent SawTarget;
 
-    bool aggro = false;
+    protected bool aggro = false;
 
     private void Start()
     {
         nav = GetComponent<NavMeshAgent>();
+        if (target == null)
+        {
+            target = PlayerMovement.Instance.transform;
+        }
     }
 
     protected virtual void Update()
@@ -28,6 +33,8 @@ public class EnemyFollow : MonoBehaviour
 
     protected void TargetAwareness()
     {
+        if (target == null) return;
+
         if(Vector3.Distance(transform.position, target.position) < nav.stoppingDistance)
         {
             ProcessAttack();
@@ -66,8 +73,14 @@ public class EnemyFollow : MonoBehaviour
         nav.destination = target.position;
     }
 
-    public virtual void DebugDeath()
+    public virtual void EnemyDeath()
     {
         Destroy(gameObject);
+    }
+
+    public void SetTarget(Transform t)
+    {
+        target = t;
+
     }
 }

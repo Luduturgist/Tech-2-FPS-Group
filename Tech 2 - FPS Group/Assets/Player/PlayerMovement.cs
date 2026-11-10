@@ -1,14 +1,20 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class PlayerMovement : Movement
 {
     [Header("Reference")]
     public InputReader reader;
-    [SerializeField] Transform headPivot;
+    [SerializeField] public Transform rootPivot;   // new: the Yaw child; headPivot lives under it
+    [SerializeField] public Transform headPivot;
     [SerializeField] SteamContainer steam;
+    [SerializeField] Image blackScreen;
+
+    [Space]
 
     [Header("Stats")]
     [SerializeField] Vector2 mouseSensitivity = new Vector2(1, 1);
@@ -20,14 +26,16 @@ public class PlayerMovement : Movement
     [SerializeField] LayerMask ground;
     [SerializeField] float sprintMultiplier = 1.3f;
     [SerializeField] float sprintSteamThreshold = 2;
+    [SerializeField] float sprintLookModifier = 0.6f;
 
     Vector2 lookStash = Vector2.zero;
     Vector2 controllerLook = Vector2.zero;
-    [SerializeField] Transform yawPivot;   // new: the Yaw child; headPivot lives under it
     float yaw, pitch;
     public static PlayerMovement Instance;
     bool grounded = true;
     bool sprinting = false;
+    [NonSerialized] public Dictionary<string, float> lookMultipliers = new Dictionary<string, float>();
+    const string SprintMult = "SprintMult";
 
     //public Vector2 currentLookRot { get { return new Vector2(headPivot.rotation.z, bodyPivot.localEulerAngles.y); } }
 
@@ -39,32 +47,62 @@ public class PlayerMovement : Movement
         reader.FireEvent += FocusMouse;
         reader.JumpEvent += PlayerJump;
         reader.SprintEvent += PlayerSprint;
+        steam.Depleted += Die;
+        direction = Vector2.zero;
     }
 
     private void OnDisable()
     {
-        reader.MoveEvent -= MoveInput;
         reader.LookEvent -= LookInput;
+        reader.MoveEvent -= MoveInput;
         reader.PauseEvent -= FreeController;
         reader.FireEvent -= FocusMouse;
         reader.JumpEvent -= PlayerJump;
         reader.SprintEvent -= PlayerSprint;
+        steam.Depleted -= Die;
     }
 
     private void Start()
     {
         Instance = this;
 
-        bodyPivot = yawPivot;              // Movement reads move direction from this (was `transform`)
-        yaw = yawPivot.localEulerAngles.y;
+        bodyPivot = rootPivot;              // Movement reads move direction from this (was `transform`)
+        yaw = rootPivot.localEulerAngles.y;
         pitch = Mathf.DeltaAngle(0f, headPivot.localEulerAngles.x);
         CameraManager.Instance.AssignCamera(headPivot);
-        steam.Depleted += Die;
         //Application.targetFrameRate = 60;
     }
 
+    private void FixedUpdate()
+    {
+        float mult = 1;
+
+        if (!CheckGrounded())
+        {
+            mult *= airMultiplier;
+        }
+
+        if (sprinting && steam.steamAmount >= sprintSteamThreshold && direction.y >= 0)
+        {
+            mult *= sprintMultiplier;
+        }
+        else
+        {
+            lookMultipliers[SprintMult] = 1;
+        }
+
+            UpdateMovement(Time.fixedDeltaTime, mult);
+    }
+
+    private void Update()
+    {
+        UpdateLook();
+    }
+
+
     public void Die()
     {
+        blackScreen.gameObject.SetActive(true);
         SceneManager.LoadScene("Death Scene");
     }
 
@@ -81,6 +119,19 @@ public class PlayerMovement : Movement
     public void PlayerSprint(bool value)
     {
         sprinting = value;
+
+        if (steam.steamAmount >= sprintSteamThreshold)
+        {
+            if (value && direction.y >= 0)
+            {
+                lookMultipliers[SprintMult] = sprintLookModifier;
+            }
+            else
+            {
+                lookMultipliers[SprintMult] = 1;
+            }
+        }
+        
     }
 
     public void PlayerJump()
@@ -91,37 +142,19 @@ public class PlayerMovement : Movement
         }
     }
 
-    public void FocusMouse()
+    public void FocusMouse(bool value)
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        if (value)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     public void FreeController(bool value)
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-    }
-
-    private void FixedUpdate()
-    {
-        float mult = 1;
-
-        if (!CheckGrounded())
-        {
-            mult *= airMultiplier;
-        }
-        if (sprinting && steam.steamAmount >= sprintSteamThreshold && direction.y >= 0)
-        {
-            mult *= sprintMultiplier;
-        }
-
-        UpdateMovement(Time.fixedDeltaTime, mult);
-    }
-
-    private void Update()
-    {
-        UpdateLook();
     }
 
     private bool CheckGrounded()
@@ -154,15 +187,22 @@ public class PlayerMovement : Movement
 
     private void UpdateLook()
     {
+        float mult = 1;
+
+        foreach(float m in lookMultipliers.Values)
+        {
+            mult *= m;
+        }
+
         if (lookStash != Vector2.zero)
         {
-            ProcessLook(lookStash, mouseSensitivity);
+            ProcessLook(lookStash, mouseSensitivity * mult);
             //print("mouse " + lookStash);
             lookStash = Vector2.zero;
         }
         else if (controllerLook != Vector2.zero)
         {
-            ProcessLook(controllerLook * Time.deltaTime, controllerSensitivity);
+            ProcessLook(controllerLook * Time.deltaTime, controllerSensitivity * mult);
         }
     }
 
@@ -171,7 +211,7 @@ public class PlayerMovement : Movement
         yaw += change.x * modifier.x;
         pitch = Mathf.Clamp(pitch - change.y * modifier.y, minY, maxY);
 
-        yawPivot.localRotation = Quaternion.Euler(0f, yaw, 0f);
+        rootPivot.localRotation = Quaternion.Euler(0f, yaw, 0f);
         headPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
 
         //bodyPivot.localEulerAngles += new Vector3(0, change.x * modifier.x, 0);

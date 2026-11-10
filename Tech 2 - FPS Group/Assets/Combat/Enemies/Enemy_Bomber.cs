@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Enemy_Bomber : EnemyFollow
@@ -8,8 +10,59 @@ public class Enemy_Bomber : EnemyFollow
     [SerializeField] float explosionRadius = 3;
     [SerializeField] LayerMask explosionMask;
     [SerializeField] ParticleSystem explosionVFX;
+    [Space]
+    [SerializeField] MeshRenderer indicator;
+    [SerializeField] Material hostile;
+    [SerializeField] Material friendly;
 
     float timer = -1;
+
+    public static int overrides;
+    static Action FriendlyReset;
+
+    private void OnEnable()
+    {
+        SawTarget.AddListener(TryAggro);
+        FriendlyReset += OverrideEvent;
+    }
+
+    private void OnDisable()
+    {
+        FriendlyReset -= OverrideEvent;
+    }
+
+    public void TryAggro()
+    {
+        if (overrides > 0)
+        {
+            ActivateFriendly();
+        }
+        else
+        {
+            ActivateHostile();
+        }
+    }
+
+    void ActivateFriendly()
+    {
+        target = null;
+        indicator.material = friendly;
+        nav.SetDestination(transform.position);
+        overrides--;
+    }
+
+    void OverrideEvent()
+    {
+        if (!aggro) return;
+
+        ActivateFriendly();
+        overrides++;
+    }
+
+    void ActivateHostile()
+    {
+        indicator.material = hostile;
+    }
 
     protected override void ProcessAttack()
     {
@@ -18,19 +71,7 @@ public class Enemy_Bomber : EnemyFollow
             timer -= Time.deltaTime;
             if (timer <= 0)
             {
-                Debug.Log("boom");
-                List<CombatTarget> targets = GetRigidbodiesInRadius();
-                if (targets.Count > 0)
-                {
-                    //Debug.Log("some");
-                    foreach(CombatTarget tar in targets)
-                    {
-                        tar.TakeDamage(attackDamage);
-                    }
-                    explosionVFX.transform.parent = transform.parent;
-                    explosionVFX.Play();
-                    Destroy(gameObject);
-                }
+                Explode();
             }
         }
         else if (timer == -1)
@@ -42,7 +83,7 @@ public class Enemy_Bomber : EnemyFollow
 
     void Explode()
     {
-        Debug.Log("boom");
+        //Debug.Log("boom");
         List<CombatTarget> targets = GetRigidbodiesInRadius();
         if (targets.Count > 0)
         {
@@ -65,24 +106,20 @@ public class Enemy_Bomber : EnemyFollow
 
     public List<CombatTarget> GetRigidbodiesInRadius()
     {
-        // 1. Gather all colliders in the area
         Collider[] colliders = Physics.OverlapSphere(transform.position, explosionRadius, explosionMask);
         
-        // 2. Use a HashSet to avoid duplicates if an object has multiple colliders
         List<CombatTarget> combatTargets = new List<CombatTarget>();
 
         foreach (Collider col in colliders)
         {
             CombatTarget ct;
-            // 3. Check if the collider is attached to a Rigidbody
             if (col.attachedRigidbody != null && col.attachedRigidbody.TryGetComponent<CombatTarget>(out ct))
             {
                 combatTargets.Add(ct);
-                Debug.Log("found");
+                //Debug.Log("found");
             }
         }
 
-        // Convert back to a list to use it elsewhere
         return combatTargets;
     }
 
@@ -94,10 +131,14 @@ public class Enemy_Bomber : EnemyFollow
         Gizmos.DrawWireSphere(transform.position, explosionRadius);
     }
 
-    override public void DebugDeath()
+    override public void EnemyDeath()
     {
-        
+        Explode();
     }
 
-
+    public static void FriendlyOverride()
+    {
+        overrides = 3;
+        FriendlyReset?.Invoke();
+    }
 }
