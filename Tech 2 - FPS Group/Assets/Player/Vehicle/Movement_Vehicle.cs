@@ -27,7 +27,7 @@ public class Movement_Vehicle : Movement
         reader.LookEvent += LookInput;
         //reader.PauseEvent += FreeController;
         //reader.FireEvent += FocusMouse;
-        reader.InteractEvent += TryLeaveVehicle;
+        //reader.InteractEvent += TryLeaveVehicle;
         reader.JumpEvent += TryLeaveVehicle;
     }
 
@@ -37,7 +37,7 @@ public class Movement_Vehicle : Movement
         reader.LookEvent -= LookInput;
         //reader.PauseEvent -= FreeController;
         //reader.FireEvent -= FocusMouse;
-        reader.InteractEvent -= TryLeaveVehicle;
+        //reader.InteractEvent -= TryLeaveVehicle;
         reader.JumpEvent += TryLeaveVehicle;
     }
 
