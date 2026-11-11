@@ -6,6 +6,7 @@ public class PlayerCat : MonoBehaviour
     [Header("Stats")]
     [SerializeField] bool startHeld;
     [SerializeField] float healInterval = 2;
+    [SerializeField] float heldDrainMultiplier = 0;
 
     [Header("Refernences")]
     [SerializeField] GameObject steamBar;
@@ -65,6 +66,7 @@ public class PlayerCat : MonoBehaviour
         steamBar.SetActive(!value);
         holdingCat = value;
         healTimer = value ? healInterval : 0;
+        steam.catMultiplier = heldDrainMultiplier;
     }
 
     public void HideCat()

@@ -9,6 +9,7 @@ public class SteamContainer : MonoBehaviour
     [SerializeField] float startingSteam = -1;
     [SerializeField] float drainSpeed_Base = 0.5f;
     [SerializeField] float drainSpeed_Damaged = 1;
+    [SerializeField] float depletedDamageInterval = 1;
 
     [NonSerialized] public float drainMultiplier_Health = 0f;
     
@@ -18,12 +19,16 @@ public class SteamContainer : MonoBehaviour
 
     PlayerMovement movement;
     PlayerFire firing;
+    Target_Player playerHealth;
+    [NonSerialized] public float catMultiplier = 1;
+    float damageTimer = 0;
 
 
     void Start()
     {
         movement = GetComponent<PlayerMovement>();
         firing = GetComponent<PlayerFire>();
+        playerHealth = GetComponent<Target_Player>();
 
         PlayerMovement p;
         if (TryGetComponent<PlayerMovement>(out p))
@@ -44,7 +49,20 @@ public class SteamContainer : MonoBehaviour
 
     void Update()
     {
-        DrainSteam(Time.deltaTime * (drainSpeed_Base + (drainMultiplier_Health * drainSpeed_Damaged)));
+        if (steamAmount > 0)
+        {
+            DrainSteam(catMultiplier * Time.deltaTime * (drainSpeed_Base + (drainMultiplier_Health * drainSpeed_Damaged)));
+            damageTimer = depletedDamageInterval;
+        }
+        else if (maxSteam > 0)
+        {
+            damageTimer -= Time.deltaTime;
+            if (damageTimer <= 0)
+            {
+                damageTimer += depletedDamageInterval;
+                playerHealth.TakeDamage(1);
+            }
+        }
     }
 
     public virtual void RefillSteam(float amount)

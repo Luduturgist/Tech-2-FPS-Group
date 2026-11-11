@@ -18,7 +18,7 @@ public class SteamDetector : MonoBehaviour
             if (container.steamAmount >= steamThreshold)
             {
                 triggered = true;
-                Arise(container);
+                SteamDetected(container);
             }
         }
     }
@@ -59,7 +59,7 @@ public class SteamDetector : MonoBehaviour
         return false;        
     }
 
-    protected virtual void Arise(SteamContainer steam)
+    protected virtual void SteamDetected(SteamContainer steam)
     {
 
     }

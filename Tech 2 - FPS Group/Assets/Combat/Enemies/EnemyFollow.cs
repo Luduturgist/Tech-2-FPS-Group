@@ -1,7 +1,3 @@
-using Mono.Cecil.Cil;
-using System.Diagnostics;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
@@ -10,7 +6,7 @@ public class EnemyFollow : MonoBehaviour
 {
     [SerializeField] protected float detectionRange = 10;
     [SerializeField] protected NavMeshAgent nav;
-    [SerializeField] protected Transform target;
+    [SerializeField] public Transform target;
     [SerializeField] protected int attackDamage = 1;
 
     public UnityEvent SawTarget;

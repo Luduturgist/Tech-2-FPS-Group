@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ public class Enemy_Bomber : EnemyFollow
 {
     [SerializeField] float explosionDelay = 1.5f;
     [SerializeField] float explosionRadius = 3;
+    [SerializeField] bool autoTarget = true;
     [SerializeField] LayerMask explosionMask;
     [SerializeField] ParticleSystem explosionVFX;
     [Space]
@@ -36,6 +38,10 @@ public class Enemy_Bomber : EnemyFollow
     private void Start()
     {
         selfTarget = GetComponent<CombatTarget>();
+        if (autoTarget)
+        {
+            target = PlayerMovement.Instance.transform;
+        }
     }
 
     public void TryAggro()
@@ -50,20 +56,19 @@ public class Enemy_Bomber : EnemyFollow
         }
     }
 
-    void ActivateFriendly()
+    void ActivateFriendly(bool free = false)
     {
         target = null;
         indicator.material = friendly;
         nav.SetDestination(transform.position);
-        overrides--;
+        if (!free) overrides--;
     }
 
     void OverrideEvent()
     {
         if (!aggro) return;
 
-        ActivateFriendly();
-        overrides++;
+        ActivateFriendly(true);
     }
 
     void ActivateHostile()
@@ -78,8 +83,7 @@ public class Enemy_Bomber : EnemyFollow
             timer -= Time.deltaTime;
             if (timer <= 0)
             {
-                Explode();
-                timer = 0;
+                GetComponent<CombatTarget>().TakeDamage(int.MaxValue/2);
             }
         }
         else if (timer == -1)
@@ -91,6 +95,8 @@ public class Enemy_Bomber : EnemyFollow
 
     void Explode()
     {
+        timer = 0;
+
         //Debug.Log("boom");
         List<CombatTarget> targets = GetRigidbodiesInRadius();
         if (targets.Count > 0)
@@ -105,9 +111,10 @@ public class Enemy_Bomber : EnemyFollow
                     tar.TakeDamage(attackDamage);
                 }
             }
-            explosionVFX.transform.parent = transform.parent;
-            explosionVFX.Play();
         }
+
+        explosionVFX.transform.parent = transform.parent;
+        explosionVFX.Play();
         Destroy(gameObject);
     }
 

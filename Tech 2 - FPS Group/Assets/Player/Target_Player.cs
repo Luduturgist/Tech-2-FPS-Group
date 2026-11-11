@@ -30,6 +30,7 @@ public class Target_Player : CombatTarget
         if (health <= 0) return;
 
         health -= damage;
+        Debug.Log("ow " + damage + ", " + "health");
         //Debug.Log("Ow " + health);
 
         UpdateCracks();
