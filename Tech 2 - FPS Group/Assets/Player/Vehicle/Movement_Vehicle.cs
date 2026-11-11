@@ -38,7 +38,7 @@ public class Movement_Vehicle : Movement
         //reader.PauseEvent -= FreeController;
         //reader.FireEvent -= FocusMouse;
         //reader.InteractEvent -= TryLeaveVehicle;
-        reader.JumpEvent += TryLeaveVehicle;
+        reader.JumpEvent -= TryLeaveVehicle;
     }
 
     void Start()
@@ -61,7 +61,7 @@ public class Movement_Vehicle : Movement
     {
         if (driving)
         {
-            UpdateLook();
+            UpdateLook(Time.deltaTime);
         }
     }
 
@@ -70,21 +70,18 @@ public class Movement_Vehicle : Movement
         if (driving)
         {
             UpdateMovement(Time.fixedDeltaTime);
-        }
-    }
 
-    protected override void UpdateMovement(float delta, float mult = 1)
-    {
-        base.UpdateMovement(delta, mult);
-        if(rotation != 0)
-        {
-            transform.eulerAngles += new Vector3(0, delta * rotation * rotationSpeed, 0);
+            if (rotation != 0)
+            {
+                transform.eulerAngles += new Vector3(0, Time.fixedDeltaTime * rotation * rotationSpeed, 0);
+            }
         }
     }
 
     public void EnterVehicle(PlayerMovement body)
     {
         rb.isKinematic = false;
+        rb.useGravity = true;
         playerBody = body;
         body.gameObject.SetActive(false);
         body.GetComponent<InteractCast>().Unfocus();
@@ -96,7 +93,7 @@ public class Movement_Vehicle : Movement
         CameraManager.Instance.AssignCamera(headPivot);
     }
 
-    private void UpdateLook()
+    private void UpdateLook(float delta)
     {
         if (lookStash != Vector2.zero)
         {
@@ -108,6 +105,8 @@ public class Movement_Vehicle : Movement
         {
             ProcessLook(controllerLook * Time.deltaTime, controllerSensitivity);
         }
+
+        
     }
 
     private void ProcessLook(Vector2 change, Vector2 modifier)
@@ -150,6 +149,7 @@ public class Movement_Vehicle : Movement
             playerBody.transform.position = playerSpawn.position;
             playerBody.transform.rotation = playerSpawn.rotation;
             playerBody.gameObject.SetActive(true);
+            rb.useGravity = false;
             rb.isKinematic = true;
         }
     }

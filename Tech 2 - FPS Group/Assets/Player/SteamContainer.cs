@@ -7,17 +7,24 @@ public class SteamContainer : MonoBehaviour
 
     [SerializeField] public float maxSteam;
     [SerializeField] float startingSteam = -1;
-    [SerializeField] float drainSpeed = 1;
+    [SerializeField] float drainSpeed_Base = 0.5f;
+    [SerializeField] float drainSpeed_Damaged = 1;
 
-    [NonSerialized] public float drainMultiplier_Cat;
-    [NonSerialized] public float drainMultiplier_Health;
+    [NonSerialized] public float drainMultiplier_Health = 0f;
     
 
     public float steamAmount { get; private set; }
     public static SteamContainer PlayerSteam;
 
+    PlayerMovement movement;
+    PlayerFire firing;
+
+
     void Start()
     {
+        movement = GetComponent<PlayerMovement>();
+        firing = GetComponent<PlayerFire>();
+
         PlayerMovement p;
         if (TryGetComponent<PlayerMovement>(out p))
         {
@@ -37,19 +44,20 @@ public class SteamContainer : MonoBehaviour
 
     void Update()
     {
-        DrainSteam(Time.deltaTime * drainSpeed * drainMultiplier_Cat * drainMultiplier_Health);
+        DrainSteam(Time.deltaTime * (drainSpeed_Base + (drainMultiplier_Health * drainSpeed_Damaged)));
     }
 
-    public void RefillSteam(float amount)
+    public virtual void RefillSteam(float amount)
     {
         steamAmount += amount;
         if (steamAmount > maxSteam)
         {
             steamAmount = maxSteam;
         }
+        UpdateFireRate();
     }
 
-    public void DrainSteam(float amount)
+    public virtual void DrainSteam(float amount)
     {
         if (steamAmount > 0)
         {
@@ -60,6 +68,14 @@ public class SteamContainer : MonoBehaviour
                 Depleted?.Invoke();
             }
         }
-        
+        UpdateFireRate();
+    }
+
+    void UpdateFireRate()
+    {
+        float mult = steamAmount / maxSteam;
+
+        firing.firingMult = mult;
+        movement.steamSprintMultiplier = mult;
     }
 }

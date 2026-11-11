@@ -4,16 +4,18 @@ using UnityEngine;
 public class PlayerCat : MonoBehaviour
 {
     [Header("Stats")]
-    [SerializeField] float drainMultiplierWhileHeld = 0.3f;
     [SerializeField] bool startHeld;
+    [SerializeField] float healInterval = 2;
 
     [Header("Refernences")]
     [SerializeField] GameObject steamBar;
     [SerializeField] SteamContainer steam;
     [SerializeField] GameObject catMesh;
+    [SerializeField] Target_Player playerHealth;
 
     public static PlayerCat PlayerHeldCat;
     public bool holdingCat { get; private set; }
+    float healTimer = 0;
 
     private void Start()
     {
@@ -21,6 +23,30 @@ public class PlayerCat : MonoBehaviour
         UpdateCat(startHeld);
     }
 
+    private void Update()
+    {
+        if (healTimer > 0)
+        {
+            if (holdingCat && playerHealth.damaged)
+            {
+                healTimer -= Time.deltaTime;
+                if (healTimer <= 0)
+                {
+                    healTimer += healInterval;
+                    HealPlayer();
+                }
+            }
+            else
+            {
+                healTimer = 0;
+            }
+        }
+    }
+
+    void HealPlayer()
+    {
+        playerHealth.Heal();
+    }
 
     public void PickupCat()
     {
@@ -35,10 +61,10 @@ public class PlayerCat : MonoBehaviour
 
     void UpdateCat(bool value)
     {
-        steam.drainMultiplier_Cat = value ? drainMultiplierWhileHeld : 1;
         catMesh.SetActive(value);
         steamBar.SetActive(!value);
         holdingCat = value;
+        healTimer = value ? healInterval : 0;
     }
 
     public void HideCat()

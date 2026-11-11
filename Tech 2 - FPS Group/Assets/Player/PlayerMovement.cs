@@ -24,7 +24,8 @@ public class PlayerMovement : Movement
     [SerializeField] float jumpStrength = 10;
     [SerializeField] float airMultiplier = 0.4f;
     [SerializeField] LayerMask ground;
-    [SerializeField] float sprintMultiplier = 1.3f;
+    [SerializeField] float minSprintMultiplier = 1.3f;
+    [SerializeField] float maxSprintMultiplier = 1.3f;
     [SerializeField] float sprintSteamThreshold = 2;
     [SerializeField] float sprintLookModifier = 0.6f;
 
@@ -35,6 +36,7 @@ public class PlayerMovement : Movement
     bool grounded = true;
     bool sprinting = false;
     [NonSerialized] public Dictionary<string, float> lookMultipliers = new Dictionary<string, float>();
+    [NonSerialized] public float steamSprintMultiplier = 1;
     const string SprintMult = "SprintMult";
 
     //public Vector2 currentLookRot { get { return new Vector2(headPivot.rotation.z, bodyPivot.localEulerAngles.y); } }
@@ -75,23 +77,31 @@ public class PlayerMovement : Movement
 
     private void FixedUpdate()
     {
-        float mult = 1;
+        float speedMult = 1;
+        float accelMult = 1;
 
         if (!CheckGrounded())
         {
-            mult *= airMultiplier;
+            accelMult *= airMultiplier;
         }
 
-        if (sprinting && steam.steamAmount >= sprintSteamThreshold && direction.y >= 0)
+        if (sprinting && direction.y >= 0)
         {
-            mult *= sprintMultiplier;
+            if (steam.steamAmount >= sprintSteamThreshold)
+            {
+                speedMult = Mathf.Lerp(minSprintMultiplier, maxSprintMultiplier, steamSprintMultiplier);
+            }
+            else
+            {
+                sprinting = false;
+            }
         }
         else
         {
             lookMultipliers[SprintMult] = 1;
         }
 
-            UpdateMovement(Time.fixedDeltaTime, mult);
+        UpdateMovement(Time.fixedDeltaTime, speedMult, accelMult);
     }
 
     private void Update()

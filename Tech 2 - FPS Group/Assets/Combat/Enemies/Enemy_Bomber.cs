@@ -16,6 +16,7 @@ public class Enemy_Bomber : EnemyFollow
     [SerializeField] Material friendly;
 
     float timer = -1;
+    CombatTarget selfTarget;
 
     public static int overrides;
     static Action FriendlyReset;
@@ -29,6 +30,12 @@ public class Enemy_Bomber : EnemyFollow
     private void OnDisable()
     {
         FriendlyReset -= OverrideEvent;
+        SawTarget.RemoveListener(TryAggro);
+    }
+
+    private void Start()
+    {
+        selfTarget = GetComponent<CombatTarget>();
     }
 
     public void TryAggro()
@@ -66,12 +73,13 @@ public class Enemy_Bomber : EnemyFollow
 
     protected override void ProcessAttack()
     {
-        if (timer >= 0)
+        if (timer > 0)
         {
             timer -= Time.deltaTime;
             if (timer <= 0)
             {
                 Explode();
+                timer = 0;
             }
         }
         else if (timer == -1)
@@ -87,15 +95,20 @@ public class Enemy_Bomber : EnemyFollow
         List<CombatTarget> targets = GetRigidbodiesInRadius();
         if (targets.Count > 0)
         {
+            List<CombatTarget> checklist = new List<CombatTarget>();
             //Debug.Log("some");
             foreach(CombatTarget tar in targets)
             {
-                tar.TakeDamage(attackDamage);
+                if (!checklist.Contains(tar))
+                {
+                    checklist.Add(tar);
+                    tar.TakeDamage(attackDamage);
+                }
             }
             explosionVFX.transform.parent = transform.parent;
             explosionVFX.Play();
-            Destroy(gameObject);
         }
+        Destroy(gameObject);
     }
 
     // IEnumerator DelayDestroy(ParticleSystem part)
@@ -113,7 +126,7 @@ public class Enemy_Bomber : EnemyFollow
         foreach (Collider col in colliders)
         {
             CombatTarget ct;
-            if (col.attachedRigidbody != null && col.attachedRigidbody.TryGetComponent<CombatTarget>(out ct))
+            if (col.attachedRigidbody != null && col.attachedRigidbody.TryGetComponent<CombatTarget>(out ct) && ct != selfTarget)
             {
                 combatTargets.Add(ct);
                 //Debug.Log("found");
