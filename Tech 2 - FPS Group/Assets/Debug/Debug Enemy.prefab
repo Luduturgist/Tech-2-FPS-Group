@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6c31b5e39e83c1f45a7778902758bf5b, type: 2}
+  - {fileID: 2100000, guid: c4d68b90e56088c4cb124e01e4692114, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -188,8 +188,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 0
-  m_Color: {r: 0.681, g: 0.78733337, b: 1, a: 1}
-  m_Intensity: 1.49
+  m_Color: {r: 0.29411766, g: 0.44705883, b: 0.43137255, a: 1}
+  m_Intensity: 4.16
   m_Range: 10
   m_SpotAngle: 76.41827
   m_InnerSpotAngle: 60.401836
@@ -365,6 +365,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2219324319678891455}
+        m_TargetAssemblyTypeName: Firing_Turret, Assembly-CSharp
+        m_MethodName: ToggleActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!54 &5004044167740240938
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -410,6 +422,7 @@ MonoBehaviour:
   maxHealth: 3
   deathDrop: {fileID: 9150227915895914380, guid: d7c28d729aaf2c445a5259cd16ec1045, type: 3}
   dropPos: {fileID: 2313026806532569093}
+  active: 0
 --- !u!1 &5009928338667725688
 GameObject:
   m_ObjectHideFlags: 0
@@ -477,7 +490,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f726fe2f29e644e4994871dd309ae0c5, type: 2}
+  - {fileID: 2100000, guid: dd40d8b518629bd47bc23783b34e2f37, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -584,6 +597,7 @@ MonoBehaviour:
   target: {fileID: 0}
   fireRate: 1
   enemy: {fileID: 3924947941612562114}
+  active: 0
 --- !u!1 &7565214684106987419
 GameObject:
   m_ObjectHideFlags: 0
@@ -650,7 +664,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 49354757bc75c1340ac43f4af58f7faf, type: 2}
+  - {fileID: 2100000, guid: 8c4a220874daecf4aaf3edbefa1e205f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

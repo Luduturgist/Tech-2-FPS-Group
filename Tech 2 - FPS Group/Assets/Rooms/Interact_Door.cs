@@ -1,33 +1,72 @@
 using NUnit.Framework;
+using System.Collections;
 using UnityEngine;
 
 public class Interact_Door : Interactable
 {
+    [Header("Stats")]
     [SerializeField] public bool locked = false;
-    [SerializeField] GameObject unlockFX;
+    [SerializeField] float steamCost = 1;
+    [SerializeField] float openTimer = 2;
 
-    public void UnlockDoor()
+    [Header("References")]
+    [SerializeField] GameObject unlockFX;
+    [SerializeField] GameObject openMesh;
+    [SerializeField] GameObject closedMesh;
+
+    bool open;
+
+    private void Start()
     {
-        locked = false;
-        available = true;
-        unlockFX.SetActive(true);
+        unlockFX.SetActive(locked);
+        available = !locked;
+        CloseDoor();
+    }
+
+    public void UnlockDoor(bool locking = false)
+    {
+        locked = locking;
+        available = !locking;
+        unlockFX.SetActive(!locking);
     }
 
     protected override void ProcessInteraction()
     {
-        if (!locked)
+        if (locked) return;
+
+        if (!open)
         {
             OpenDoor();
         }
+        //else
+        //{
+        //    CloseDoor();
+        //}
     }
 
     public void OpenDoor()
     {
-        gameObject.SetActive(false);
+        if (!SteamContainer.PlayerSteam.DrainSteam(steamCost)) return;
+
+        closedMesh.SetActive(false);
+        openMesh.SetActive(true);
+        open = true;
+        available = false;
+        StartCoroutine(DelayClose());
+    }
+
+    IEnumerator DelayClose()
+    {
+        yield return new WaitForSeconds(openTimer);
+        CloseDoor();
     }
 
     public void CloseDoor()
     {
-        gameObject.SetActive(true);
+        closedMesh.SetActive(true);
+        openMesh.SetActive(false);
+        open = false;
+        available = !locked;
+        UnlockDoor(locked);
     }
 }

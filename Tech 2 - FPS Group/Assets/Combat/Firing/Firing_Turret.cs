@@ -9,6 +9,9 @@ public class Firing_Turret : FiringObject
 
     float firingTimer = 0;
 
+    public bool active = false;
+
+
     protected override void Start()
     {
         base.Start();
@@ -22,20 +25,31 @@ public class Firing_Turret : FiringObject
         {
             target = enemy.target;
         }
-
-        
     }
 
     void Update()
     {
+        if (active)
+        {
+            ProcessFire(Time.deltaTime);
+        }
+    }
+
+    void ProcessFire(float delta)
+    {
         pivot.LookAt(target.position - firingSource.position + pivot.position);
 
-        firingTimer -= Time.deltaTime;
+        firingTimer -= delta;
 
         if (firingTimer <= 0)
         {
             firingTimer += fireRate;
             ObjectFire();
         }
+    }
+
+    public void ToggleActive(bool active)
+    {
+        active = this.active;
     }
 }

@@ -75,18 +75,26 @@ public class SteamContainer : MonoBehaviour
         UpdateFireRate();
     }
 
-    public virtual void DrainSteam(float amount)
+    public virtual bool DrainSteam(float amount)
     {
+        bool failed = false;
+
         if (steamAmount > 0)
         {
             steamAmount -= amount;
             if (steamAmount <= 0)
             {
+                if (steamAmount < 0)
+                {
+                    failed = true;
+                }
                 steamAmount = 0;
                 Depleted?.Invoke();
             }
         }
+
         UpdateFireRate();
+        return !failed;
     }
 
     void UpdateFireRate()

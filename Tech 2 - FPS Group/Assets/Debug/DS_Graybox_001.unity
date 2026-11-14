@@ -57209,6 +57209,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   maxHealth: 2
+  deathDrop: {fileID: 0}
 --- !u!1 &1252965349
 GameObject:
   m_ObjectHideFlags: 0
@@ -81936,6 +81937,7 @@ MonoBehaviour:
   available: 0
   destroyOnInteract: 0
   locked: 0
+  unlockFX: {fileID: 0}
 --- !u!208 &1911448885
 NavMeshObstacle:
   m_ObjectHideFlags: 0

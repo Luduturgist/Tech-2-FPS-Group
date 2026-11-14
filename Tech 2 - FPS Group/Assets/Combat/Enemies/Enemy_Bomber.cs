@@ -25,14 +25,14 @@ public class Enemy_Bomber : EnemyFollow
 
     private void OnEnable()
     {
-        SawTarget.AddListener(TryAggro);
+        SawTarget.AddListener(TriggerAggro);
         FriendlyReset += OverrideEvent;
     }
 
     private void OnDisable()
     {
         FriendlyReset -= OverrideEvent;
-        SawTarget.RemoveListener(TryAggro);
+        SawTarget.RemoveListener(TriggerAggro);
     }
 
     private void Start()
@@ -44,8 +44,10 @@ public class Enemy_Bomber : EnemyFollow
         }
     }
 
-    public void TryAggro()
+    public override void TriggerAggro()
     {
+        if (aggro || indicator.material == friendly) return;
+
         if (overrides > 0)
         {
             ActivateFriendly();
@@ -62,6 +64,7 @@ public class Enemy_Bomber : EnemyFollow
         indicator.material = friendly;
         nav.SetDestination(transform.position);
         if (!free) overrides--;
+        aggro = false;
     }
 
     void OverrideEvent()
@@ -74,6 +77,7 @@ public class Enemy_Bomber : EnemyFollow
     void ActivateHostile()
     {
         indicator.material = hostile;
+        base.TriggerAggro();
     }
 
     protected override void ProcessAttack()
@@ -115,14 +119,15 @@ public class Enemy_Bomber : EnemyFollow
 
         explosionVFX.transform.parent = transform.parent;
         explosionVFX.Play();
-        Destroy(gameObject);
+        StartCoroutine(DelayDestroy(explosionVFX));
+        gameObject.SetActive(false);
     }
 
-    // IEnumerator DelayDestroy(ParticleSystem part)
-    // {
-    //     yield return new WaitWhile(() => part.IsAlive());
-    //     Destroy(gameObject);
-    // }
+    IEnumerator DelayDestroy(ParticleSystem part)
+    {
+        yield return new WaitWhile(() => part.IsAlive());
+        Destroy(gameObject);
+    }
 
     public List<CombatTarget> GetRigidbodiesInRadius()
     {

@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6c31b5e39e83c1f45a7778902758bf5b, type: 2}
+  - {fileID: 2100000, guid: 729060e270c2ff3478f4ed6ae5de1578, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -179,7 +179,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f726fe2f29e644e4994871dd309ae0c5, type: 2}
+  - {fileID: 2100000, guid: dd40d8b518629bd47bc23783b34e2f37, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -290,7 +290,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 49354757bc75c1340ac43f4af58f7faf, type: 2}
+  - {fileID: 2100000, guid: 9115926f7dda1034d95d1ca5918e5869, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5260,6 +5260,7 @@ MonoBehaviour:
       m_Calls: []
   explosionDelay: 0.62
   explosionRadius: 3.24
+  autoTarget: 1
   explosionMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -5307,6 +5308,7 @@ MonoBehaviour:
   maxHealth: 3
   deathDrop: {fileID: 9150227915895914380, guid: d7c28d729aaf2c445a5259cd16ec1045, type: 3}
   dropPos: {fileID: 1223259095037436393}
+  active: 0
 --- !u!1 &8606430166357170789
 GameObject:
   m_ObjectHideFlags: 0

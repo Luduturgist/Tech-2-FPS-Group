@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
@@ -20,6 +21,12 @@ public class EnemyFollow : MonoBehaviour
         {
             target = PlayerMovement.Instance.transform;
         }
+
+        if (!target.GetComponent<SteamContainer>())
+        {
+            target = null;
+
+        }
     }
 
     protected virtual void Update()
@@ -31,19 +38,21 @@ public class EnemyFollow : MonoBehaviour
     {
         if (target == null) return;
 
-        if(Vector3.Distance(transform.position, target.position) < nav.stoppingDistance)
+        if (aggro)
         {
-            ProcessAttack();
-        }
+            if (Vector3.Distance(transform.position, target.position) < nav.stoppingDistance)
+            {
+                ProcessAttack();
+            }
 
-        else if (aggro)
-        {
-            TrackTarget();
+            else
+            {
+                TrackTarget();
+            }
         }
-
         else if (Vector3.Distance(transform.position, target.position) < detectionRange)
         {
-            aggro = true;
+            TriggerAggro();
             SawTarget?.Invoke();
         }
     }
@@ -59,9 +68,10 @@ public class EnemyFollow : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, nav.stoppingDistance);
     }
 
-    public void TriggerAggro()
+    public virtual void TriggerAggro()
     {
         aggro = true;
+        //AlertNearbyEnemies();
     }
 
     void TrackTarget()
@@ -78,5 +88,28 @@ public class EnemyFollow : MonoBehaviour
     {
         target = t;
 
+    }
+
+    protected void AlertNearbyEnemies()
+    {
+        Collider[] hits = Physics.OverlapSphere(transform.position, detectionRange);
+
+        foreach (Collider hit in hits)
+        {
+            EnemyFollow enemy;
+            if (!hit.TryGetComponent<EnemyFollow>(out enemy))
+            {
+                if (hit.attachedRigidbody == null || !hit.attachedRigidbody.TryGetComponent<EnemyFollow>(out enemy))
+                {
+                    continue;
+                }
+            }
+            
+            if (!enemy.aggro)
+            {
+                enemy.TriggerAggro();
+                print("alluy");
+            }
+        }
     }
 }

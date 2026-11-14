@@ -19,4 +19,12 @@ public class Room : MonoBehaviour
             door.locked = false;
         }
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.attachedRigidbody.tag == "Player")
+        {
+            Lockdown();
+        }
+    }
 }

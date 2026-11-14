@@ -99,7 +99,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f726fe2f29e644e4994871dd309ae0c5, type: 2}
+  - {fileID: 2100000, guid: 729060e270c2ff3478f4ed6ae5de1578, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -556,7 +556,7 @@ Rigidbody:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_ImplicitCom: 1
+  m_ImplicitCom: 0
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
@@ -576,23 +576,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   rb: {fileID: 6794802960480606739}
-  maxSpeed: 4.5
+  maxSpeed: 3.5
   accelSpeed: 40
   decelSpeed: 60
   reader: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
   rootPivot: {fileID: 7908575208667038316}
   headPivot: {fileID: 5057839370613638081}
   steam: {fileID: 7118160946973718590}
+  blackScreen: {fileID: 0}
   mouseSensitivity: {x: 0.06, y: 0.06}
   controllerSensitivity: {x: 200, y: 150}
   maxY: 85
   minY: -85
   jumpStrength: 5
-  airMultiplier: 0.4
+  airMultiplier: 0.3
   ground:
     serializedVersion: 2
     m_Bits: 128
-  sprintMultiplier: 1.35
+  minSprintMultiplier: 1.5
+  maxSprintMultiplier: 3
   sprintSteamThreshold: 5
   sprintLookModifier: 0.5
 --- !u!114 &2838743305069744880
@@ -610,12 +612,14 @@ MonoBehaviour:
   projectile: {fileID: 11400000, guid: 60e5c1c1a74bd2f4b8058803a7920242, type: 2}
   firingSource: {fileID: 5057839370613638081}
   muzzlePos: {fileID: 3262905407057401993}
-  maxAmmo: 15
-  fireInterval: 0.5
-  lookingWhileFiringMult: 0.6
+  maxAmmo: -1
+  minFireInterval: 0.8
+  maxFireInterval: 0.1
+  lookingWhileFiringMult: 0.8
   reader: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
   movement: {fileID: 6708977058722716354}
   ammoText: {fileID: 0}
+  heldCat: {fileID: 7011408382320978178}
 --- !u!114 &7118160946973718590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -630,7 +634,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SteamContainter
   maxSteam: 50
   startingSteam: 40
-  drainSpeed: 2
+  drainSpeed_Base: 0.3
+  drainSpeed_Damaged: 1
+  depletedDamageInterval: 1
 --- !u!114 &9065806770121724886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -665,7 +671,14 @@ MonoBehaviour:
   DamageEvent:
     m_PersistentCalls:
       m_Calls: []
+  maxHealth: 10
+  crackInterval: 2
   cat: {fileID: 7011408382320978178}
+  steam: {fileID: 7118160946973718590}
+  cracks:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1001 &1599345948114962191
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -722,6 +735,10 @@ PrefabInstance:
       propertyPath: steam
       value: 
       objectReference: {fileID: 7118160946973718590}
+    - target: {fileID: 8610744413278858765, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: playerHealth
+      value: 
+      objectReference: {fileID: 7076030291046564886}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

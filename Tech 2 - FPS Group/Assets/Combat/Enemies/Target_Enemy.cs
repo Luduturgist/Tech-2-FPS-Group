@@ -24,6 +24,8 @@ public class Target_Enemy : CombatTarget
                 KillEnemy();
             } 
         }
+
+        enemy.TriggerAggro();
     }
 
     void KillEnemy()
