@@ -100,8 +100,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 235105697782177853}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.14571807, z: 0, w: 0.9893262}
-  m_LocalPosition: {x: 6.6094556, y: 0, z: -4.5704207}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1835,6 +1835,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2724585567789748191, guid: fd9d39ed6a2529146a4943a6e544524f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2724585567789748191, guid: fd9d39ed6a2529146a4943a6e544524f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2724585567789748191, guid: fd9d39ed6a2529146a4943a6e544524f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
     - target: {fileID: 3986823407769208912, guid: fd9d39ed6a2529146a4943a6e544524f, type: 3}
       propertyPath: near clip plane
       value: 0.09
@@ -1975,6 +1987,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2051010979915786845}
     m_Modifications:
+    - target: {fileID: 735061710446694982, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: dimThreshold
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 798145277933916685, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2019,18 +2035,6 @@ PrefabInstance:
       propertyPath: ammoText
       value: 
       objectReference: {fileID: 6253394636832265149}
-    - target: {fileID: 4606622223222669166, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: m_Color.b
-      value: 0.60784316
-      objectReference: {fileID: 0}
-    - target: {fileID: 4606622223222669166, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: m_Color.g
-      value: 0.85361415
-      objectReference: {fileID: 0}
-    - target: {fileID: 4606622223222669166, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5993963337216425379, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: followUI
       value: 
@@ -2055,10 +2059,6 @@ PrefabInstance:
       propertyPath: 'cracks.Array.data[2]'
       value: 
       objectReference: {fileID: 9169879101906613852}
-    - target: {fileID: 8046656082906288019, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: dd40d8b518629bd47bc23783b34e2f37, type: 2}
     - target: {fileID: 8970353843954766747, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: m_Name
       value: Player

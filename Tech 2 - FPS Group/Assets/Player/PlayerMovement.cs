@@ -23,11 +23,13 @@ public class PlayerMovement : Movement
     [SerializeField] float minY = -85f;
     [SerializeField] float jumpStrength = 10;
     [SerializeField] float airMultiplier = 0.4f;
+    //[SerializeField] float gravity = 1;
     [SerializeField] LayerMask ground;
     [SerializeField] float minSprintMultiplier = 1.3f;
     [SerializeField] float maxSprintMultiplier = 1.3f;
     [SerializeField] float sprintSteamThreshold = 2;
     [SerializeField] float sprintLookModifier = 0.6f;
+    [SerializeField] float sprintSteamDrain = 0.2f;
 
     Vector2 lookStash = Vector2.zero;
     Vector2 controllerLook = Vector2.zero;
@@ -49,7 +51,7 @@ public class PlayerMovement : Movement
         reader.FireEvent += FocusMouse;
         reader.JumpEvent += PlayerJump;
         reader.SprintEvent += PlayerSprint;
-        steam.Depleted += Die;
+        //steam.Depleted += Die;
         direction = Vector2.zero;
     }
 
@@ -61,7 +63,8 @@ public class PlayerMovement : Movement
         reader.FireEvent -= FocusMouse;
         reader.JumpEvent -= PlayerJump;
         reader.SprintEvent -= PlayerSprint;
-        steam.Depleted -= Die;
+        //steam.Depleted -= Die;
+        direction = Vector2.zero;
     }
 
     private void Start()
@@ -77,9 +80,16 @@ public class PlayerMovement : Movement
 
     private void FixedUpdate()
     {
-        float speedMult = 1;
-        float accelMult = 1;
+        if (!CheckGrounded())
+        {
+            ;
+        }
 
+        UpdateMovement(Time.fixedDeltaTime);
+    }
+
+    protected override void UpdateMovement(float delta, float speedMult = 1, float accelMult = 1)
+    {
         if (!CheckGrounded())
         {
             accelMult *= airMultiplier;
@@ -95,13 +105,14 @@ public class PlayerMovement : Movement
             {
                 sprinting = false;
             }
+            steam.DrainSteam(Time.deltaTime * sprintSteamDrain);
         }
         else
         {
             lookMultipliers[SprintMult] = 1;
         }
 
-        UpdateMovement(Time.fixedDeltaTime, speedMult, accelMult);
+        base.UpdateMovement(Time.fixedDeltaTime, speedMult, accelMult);
     }
 
     private void Update()

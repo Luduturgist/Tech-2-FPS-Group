@@ -19,8 +19,8 @@ public class Movement : MonoBehaviour
 
     protected virtual void UpdateMovement(float delta, float speedMult = 1, float accelMult = 1)
     {
-        Vector3 velocity = rb.linearVelocity;
-        Vector3 flatVelocity = new Vector3(velocity.x, 0f, velocity.z);
+        Vector3 currentVelocity = rb.linearVelocity;
+        Vector3 flatVelocity = new Vector3(currentVelocity.x, currentVelocity.y, currentVelocity.z);
 
         Vector3 targetVelocity = Vector3.zero;   // no input: aim for a standstill
         float rate = decelSpeed;
@@ -33,7 +33,7 @@ public class Movement : MonoBehaviour
         }
 
         flatVelocity = Vector3.MoveTowards(flatVelocity, targetVelocity, rate * delta * accelMult);
-        rb.linearVelocity = new Vector3(flatVelocity.x, velocity.y, flatVelocity.z);   // Y left to gravity and jumps
+        rb.linearVelocity = new Vector3(flatVelocity.x, currentVelocity.y, flatVelocity.z);   // Y left to gravity and jumps
 
         //Vector3 dir;
 

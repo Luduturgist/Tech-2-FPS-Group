@@ -51,17 +51,25 @@ public class SteamContainer : MonoBehaviour
     {
         if (steamAmount > 0)
         {
-            DrainSteam(catMultiplier * Time.deltaTime * (drainSpeed_Base + (drainMultiplier_Health * drainSpeed_Damaged)));
+            float drain = catMultiplier * Time.deltaTime * (drainSpeed_Base + (drainMultiplier_Health * drainSpeed_Damaged));
+
+            DrainSteam(drain);
+            Debug.Log("Draining " + drain);
             damageTimer = depletedDamageInterval;
         }
-        else if (maxSteam > 0)
+        else if (maxSteam > 0 && !PlayerCat.PlayerHeldCat.holdingCat)
         {
             damageTimer -= Time.deltaTime;
             if (damageTimer <= 0)
             {
+                Debug.Log("ow");
                 damageTimer += depletedDamageInterval;
                 playerHealth.TakeDamage(1);
             }
+        }
+        else
+        {
+            damageTimer = depletedDamageInterval;
         }
     }
 
