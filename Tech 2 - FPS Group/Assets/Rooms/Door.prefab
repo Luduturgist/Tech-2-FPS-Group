@@ -106,7 +106,7 @@ MonoBehaviour:
   available: 1
   destroyOnInteract: 0
   steamCost: 1
-  openTimer: 2
+  openTimer: 1.2
   unlockFX: {fileID: 3156991719142145455}
   openMesh: {fileID: 7935862523366082670}
   closedMesh: {fileID: 7610876055174016127}
