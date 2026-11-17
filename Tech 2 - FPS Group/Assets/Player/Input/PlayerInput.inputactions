@@ -319,6 +319,17 @@
                 },
                 {
                     "name": "",
+                    "id": "11bd3aa7-3c8e-4d01-8c33-a53c94c231e2",
+                    "path": "<HID::Google LLC Stadia Controller rev. A>/button4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "10c92b46-82d0-4043-9bb9-5ca73808602b",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
@@ -374,8 +385,30 @@
                 },
                 {
                     "name": "",
+                    "id": "34c60bfe-bad5-4ce2-a426-43f28472a436",
+                    "path": "<HID::Google LLC Stadia Controller rev. A>/trigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "903284ec-97b1-4639-a5ca-864671cad4b5",
                     "path": "<Keyboard>/shift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Sprint",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b748ba0a-2259-4fac-80e8-8730b5e20509",
+                    "path": "<HID::Google LLC Stadia Controller rev. A>/button14",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

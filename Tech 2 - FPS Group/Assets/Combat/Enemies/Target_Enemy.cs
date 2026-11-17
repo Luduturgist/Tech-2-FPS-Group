@@ -24,16 +24,22 @@ public class Target_Enemy : CombatTarget
                 KillEnemy();
             } 
         }
-        
+
+        enemy.TriggerAggro();
     }
 
     void KillEnemy()
     {
-        if (deathDrop != null)
+        if (health != int.MinValue)
         {
-            GameObject drop = Instantiate(deathDrop, transform.parent);
-            drop.transform.position = dropPos.position;
+            health = int.MinValue;
+            if (deathDrop != null)
+            {
+                GameObject drop = Instantiate(deathDrop, transform.parent);
+                drop.transform.position = dropPos.position;
+            }
+            enemy.EnemyDeath();
         }
-        enemy.EnemyDeath();
     }
+        
 }

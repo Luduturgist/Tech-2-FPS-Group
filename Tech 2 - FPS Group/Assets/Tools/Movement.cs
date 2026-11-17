@@ -17,10 +17,10 @@ public class Movement : MonoBehaviour
 
     protected Transform bodyPivot;
 
-    protected virtual void UpdateMovement(float delta, float mult = 1)
+    protected virtual void UpdateMovement(float delta, float speedMult = 1, float accelMult = 1)
     {
-        Vector3 velocity = rb.linearVelocity;
-        Vector3 flatVelocity = new Vector3(velocity.x, 0f, velocity.z);
+        Vector3 currentVelocity = rb.linearVelocity;
+        Vector3 flatVelocity = new Vector3(currentVelocity.x, currentVelocity.y, currentVelocity.z);
 
         Vector3 targetVelocity = Vector3.zero;   // no input: aim for a standstill
         float rate = decelSpeed;
@@ -28,12 +28,12 @@ public class Movement : MonoBehaviour
         if (direction != Vector2.zero)
         {
             Vector3 moveDir = bodyPivot.forward * direction.y + bodyPivot.right * direction.x;
-            targetVelocity = moveDir * maxSpeed * mult;
+            targetVelocity = moveDir * maxSpeed * speedMult;
             rate = accelSpeed;
         }
 
-        flatVelocity = Vector3.MoveTowards(flatVelocity, targetVelocity, rate * delta);
-        rb.linearVelocity = new Vector3(flatVelocity.x, velocity.y, flatVelocity.z);   // Y left to gravity and jumps
+        flatVelocity = Vector3.MoveTowards(flatVelocity, targetVelocity, rate * delta * accelMult);
+        rb.linearVelocity = new Vector3(flatVelocity.x, currentVelocity.y, flatVelocity.z);   // Y left to gravity and jumps
 
         //Vector3 dir;
 

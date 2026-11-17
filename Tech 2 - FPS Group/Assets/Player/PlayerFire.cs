@@ -1,11 +1,14 @@
 using Mono.Cecil;
+using System;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerFire : FiringObject
 {
     [SerializeField] int maxAmmo = 5;
-    [SerializeField] float fireInterval = 0.5f;
+    [SerializeField] float minFireInterval = 0.5f;
+    [SerializeField] float maxFireInterval = 0.5f;
     [SerializeField] float lookingWhileFiringMult = 0.8f;
 
     [Header("Reference")]
@@ -18,6 +21,8 @@ public class PlayerFire : FiringObject
     float fireTimer = 0;
     bool triggerHeld = false;
     bool hasAmmo { get { return maxAmmo <= 0 || ammoCount > 0; } }
+    float doctoredFiringInterval { get { return Mathf.Lerp(minFireInterval, maxFireInterval, firingMult); } }
+    [NonSerialized] public float firingMult = 0;
 
     const string LookMultKey = "FireMult";
 
@@ -30,7 +35,7 @@ public class PlayerFire : FiringObject
 
     private void OnEnable()
     {
-        reader.FireEvent += TriggerFire;
+        reader.FireEvent += ToggleFiring;
     }
 
     private void Update()
@@ -48,7 +53,7 @@ public class PlayerFire : FiringObject
             if (fireTimer <= 0)
             {
                 fireTimer = 0;
-                if (triggerHeld)
+                if (triggerHeld && hasAmmo)
                 {
                     Fire();
                 }
@@ -58,28 +63,24 @@ public class PlayerFire : FiringObject
 
     private void OnDisable()
     {
-        reader.FireEvent -= TriggerFire;
+        reader.FireEvent -= ToggleFiring;
     }
 
-    public void TriggerFire(bool pressed)
+    public void ToggleFiring(bool firing)
     {
-        triggerHeld = pressed;
+        triggerHeld = firing;
 
-        if (hasAmmo)
+        if (hasAmmo && firing)
         {
-            if (pressed)
+            movement.lookMultipliers[LookMultKey] = lookingWhileFiringMult;
+            if (fireTimer == 0)
             {
-                movement.lookMultipliers[LookMultKey] = lookingWhileFiringMult;
-            }
-            else
-            {
-                movement.lookMultipliers[LookMultKey] = 1;
+                Fire();
             }
         }
-        
-        if (pressed && hasAmmo && fireTimer == 0)
+        else
         {
-            Fire();
+            movement.lookMultipliers[LookMultKey] = 1;
         }
     }
 
@@ -98,14 +99,17 @@ public class PlayerFire : FiringObject
             heldCat.DropCat();
         }
         
-
-        ammoCount--;
-        if (ammoCount == 0)
+        if (maxAmmo > 0)
         {
-            movement.lookMultipliers[LookMultKey] = 1;
+            ammoCount--;
+            if (ammoCount == 0)
+            {
+                ToggleFiring(false);
+            }
+            UpdateUI();
         }
-        UpdateUI();
+
         ObjectFire();
-        fireTimer = fireInterval;
+        fireTimer = doctoredFiringInterval;
     }
 }
