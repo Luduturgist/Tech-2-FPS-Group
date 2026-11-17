@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/UI/Main Menu/Main Menu.unity
     guid: 7c605a47df484c34f92bf2d77f9f756e
   - enabled: 1
-    path: Assets/Debug/Dungeon Test.unity
+    path: Assets/Debug/Static Dungeon Test.unity
     guid: d9ae4ab4828505641adb1cf0b536131f
   - enabled: 1
     path: Assets/Debug/Hall Test.unity

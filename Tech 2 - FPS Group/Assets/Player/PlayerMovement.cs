@@ -28,8 +28,8 @@ public class PlayerMovement : Movement
     [SerializeField] float minSprintMultiplier = 1.3f;
     [SerializeField] float maxSprintMultiplier = 1.3f;
     [SerializeField] float sprintSteamThreshold = 2;
-    [SerializeField] float sprintLookModifier = 0.6f;
-    [SerializeField] float sprintSteamDrain = 0.2f;
+    // [SerializeField] float sprintLookModifier = 0.6f;
+    // [SerializeField] float sprintSteamDrain = 0.2f;
 
     Vector2 lookStash = Vector2.zero;
     Vector2 controllerLook = Vector2.zero;
@@ -95,22 +95,36 @@ public class PlayerMovement : Movement
             accelMult *= airMultiplier;
         }
 
-        if (sprinting && direction.y >= 0)
+        // if (sprinting && direction.y >= 0)
+        // {
+        //     if (steam.steamAmount >= sprintSteamThreshold)
+        //     {
+        //         speedMult = Mathf.Lerp(minSprintMultiplier, maxSprintMultiplier, steamSprintMultiplier);
+        //     }
+        //     else
+        //     {
+        //         sprinting = false;
+        //     }
+        //     steam.DrainSteam(Time.deltaTime * sprintSteamDrain);
+        // }
+
+
+        if (steam.steamAmount >= sprintSteamThreshold)
         {
-            if (steam.steamAmount >= sprintSteamThreshold)
+            if (sprinting)
             {
-                speedMult = Mathf.Lerp(minSprintMultiplier, maxSprintMultiplier, steamSprintMultiplier);
+                speedMult = 1;
             }
             else
             {
-                sprinting = false;
+                speedMult = Mathf.Lerp(minSprintMultiplier, maxSprintMultiplier, steamSprintMultiplier);
             }
-            steam.DrainSteam(Time.deltaTime * sprintSteamDrain);
         }
-        else
-        {
-            lookMultipliers[SprintMult] = 1;
-        }
+
+        // else
+        // {
+        //     lookMultipliers[SprintMult] = 1;
+        // }
 
         base.UpdateMovement(Time.fixedDeltaTime, speedMult, accelMult);
     }
@@ -141,17 +155,17 @@ public class PlayerMovement : Movement
     {
         sprinting = value;
 
-        if (steam.steamAmount >= sprintSteamThreshold)
-        {
-            if (value && direction.y >= 0)
-            {
-                lookMultipliers[SprintMult] = sprintLookModifier;
-            }
-            else
-            {
-                lookMultipliers[SprintMult] = 1;
-            }
-        }
+        // if (steam.steamAmount >= sprintSteamThreshold)
+        // {
+        //     if (value && direction.y >= 0)
+        //     {
+        //         lookMultipliers[SprintMult] = sprintLookModifier;
+        //     }
+        //     else
+        //     {
+        //         lookMultipliers[SprintMult] = 1;
+        //     }
+        // }
         
     }
 

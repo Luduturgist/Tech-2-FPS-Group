@@ -54,7 +54,7 @@ public class SteamContainer : MonoBehaviour
             float drain = catMultiplier * Time.deltaTime * (drainSpeed_Base + (drainMultiplier_Health * drainSpeed_Damaged));
 
             DrainSteam(drain);
-            Debug.Log("Draining " + drain);
+            //Debug.Log("Draining " + drain);
             damageTimer = depletedDamageInterval;
         }
         else if (maxSteam > 0 && !PlayerCat.PlayerHeldCat.holdingCat)
