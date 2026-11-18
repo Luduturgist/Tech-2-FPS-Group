@@ -14,23 +14,30 @@ public class CatMovement : MonoBehaviour
         localCat = this;
     }
 
-    public static void ResetCat(Vector3 pos)
+    public static void ResetCat(Vector3 pos, bool overrideDestination = false, Vector3 destination = new Vector3(), bool freezeCat = false)
     {
-        Vector3 destination = CatDen.FindClosestDen(pos);
-
+        if (!overrideDestination)
+        {
+            destination = CatDen.FindClosestDen(pos);
+        }
+        
         if (destination == pos)
         {
             destination = pos + PlayerMovement.Instance.rootPivot.forward * -10;
         }
 
-        localCat.SpawnCat(pos, destination);
+        localCat.nav.enabled = !freezeCat;
+        localCat.SpawnCat(pos, destination, !freezeCat);
     }
 
-    void SpawnCat(Vector3 pos, Vector3 target)
+    void SpawnCat(Vector3 pos, Vector3 target, bool setDestination)
     {
         transform.position = pos;
         gameObject.SetActive(true);
-        nav.destination = target;
+        if (setDestination)
+        {
+            nav.destination = target;
+        }
 
         Vector3 lookAt = target;
         target.y = transform.position.y;

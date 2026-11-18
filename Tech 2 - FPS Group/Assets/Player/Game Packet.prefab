@@ -1905,6 +1905,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cat
       objectReference: {fileID: 0}
+    - target: {fileID: 193434301097398813, guid: 0167ebc89a7c81c498f8b9606906ce29, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1782696294724517379, guid: 0167ebc89a7c81c498f8b9606906ce29, type: 3}
       propertyPath: m_LocalPosition.z
       value: -0.041

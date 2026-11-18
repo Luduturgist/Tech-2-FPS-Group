@@ -576,7 +576,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   rb: {fileID: 6794802960480606739}
-  maxSpeed: 3.5
+  maxSpeed: 4.5
   accelSpeed: 40
   decelSpeed: 60
   reader: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
@@ -596,7 +596,6 @@ MonoBehaviour:
   minSprintMultiplier: 1.5
   maxSprintMultiplier: 3
   sprintSteamThreshold: 5
-  sprintLookModifier: 0.5
 --- !u!114 &2838743305069744880
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6,15 +6,7 @@ public class SafeRoomTerminal : Interactable
 {
     [SerializeField] float refill = 3;
     [SerializeField] ParticleSystem particles;
-    [NonSerialized] public Room parentRoom;
-
-    private void Start()
-    {
-        if (parentRoom == null)
-        {
-            parentRoom = transform.parent.parent.GetComponent<Room>();
-        }
-    }
+    public Room parentRoom;
 
     protected override void ProcessInteraction()
     {

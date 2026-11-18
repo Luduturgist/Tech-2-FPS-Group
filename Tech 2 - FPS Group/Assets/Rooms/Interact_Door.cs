@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -13,15 +14,23 @@ public class Interact_Door : Interactable
     [SerializeField] GameObject openMesh;
     [SerializeField] GameObject closedMesh;
 
+    [NonSerialized] public RoomShell roomA;
+    [NonSerialized] public RoomShell roomB;
+
+    public bool IsEdge => roomB == null;
+    public RoomShell GetOtherRoom(RoomShell from) => from == roomA ? roomB : roomA;
+    public static RoomShell CurrentRoom;
+
+
     bool open;
     int locks = 0;
 
-    private void Start()
+    public void DoorInit()
     {
-        unlockFX.SetActive(locks > 0);
         //available = !locked;
-        available = true;
-        CloseDoor();
+        CloseDoor(true);
+        unlockFX.SetActive(locks > 0 && !IsEdge);
+        Debug.Log(!IsEdge);
     }
 
     public void UnlockDoor()
@@ -45,7 +54,7 @@ public class Interact_Door : Interactable
 
     protected override void ProcessInteraction()
     {
-        if (!open)
+        if (!open && !IsEdge)
         {
             OpenDoor();
         }
@@ -64,6 +73,11 @@ public class Interact_Door : Interactable
         open = true;
         available = false;
         StartCoroutine(DelayClose());
+        if (!IsEdge)
+        {
+            roomA.gameObject.SetActive(true);
+            roomB.gameObject.SetActive(true);
+        }
     }
 
     IEnumerator DelayClose()
@@ -72,12 +86,12 @@ public class Interact_Door : Interactable
         CloseDoor();
     }
 
-    public void CloseDoor()
+    public void CloseDoor(bool init = false)
     {
         closedMesh.SetActive(true);
         openMesh.SetActive(false);
         open = false;
-        available = true;
+        available = !IsEdge;
         if (locks > 0)
         {
             LockDoor();
@@ -86,5 +100,22 @@ public class Interact_Door : Interactable
         {
             UnlockDoor();
         }
+
+        if (!roomA || !roomB) return;
+
+        float distanceToA = (PlayerMovement.Instance.transform.position - roomA.transform.position).magnitude;
+        float distanceToB = (PlayerMovement.Instance.transform.position - roomB.transform.position).magnitude;
+
+        if (distanceToA < distanceToB)
+        {
+            roomB.gameObject.SetActive(false);
+            CurrentRoom = roomA;
+        }
+        else if (distanceToB < distanceToA)
+        {
+            roomA.gameObject.SetActive(false);
+            CurrentRoom = roomB;
+        }
+
     }
 }

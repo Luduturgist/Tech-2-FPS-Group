@@ -1208,6 +1208,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aea44c0bd32a3f545aa14c6f24a3f8dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomShell
+  contents: {fileID: 0}
 --- !u!1 &6718598480759178993
 GameObject:
   m_ObjectHideFlags: 0

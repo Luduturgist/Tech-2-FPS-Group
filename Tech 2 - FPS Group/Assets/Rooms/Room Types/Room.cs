@@ -11,46 +11,40 @@ public class Room : MonoBehaviour
         Hard
     }
 
-    public enum CardinalDirection {North, East, South, West}
 
     [SerializeField] RoomType roomType;
     [SerializeField] Interact_Door[] doors;
     [SerializeField] bool arena = false;
 
-    private void Start()
-    {
-       
-    }
-
     public void OpenRoom()
     {
         if (arena)
         {
-            CardinalDirection playerDir;
+            Direction playerDir;
             Vector3 playerDiff = transform.position - PlayerMovement.Instance.transform.position;
             Vector2 diff = new Vector2(playerDiff.z, playerDiff.y);
 
 
             if (Mathf.Abs(diff.x) > Mathf.Abs(diff.y))
             {
-                playerDir = diff.x > 0 ? CardinalDirection.North : CardinalDirection.South;
+                playerDir = diff.x > 0 ? Direction.North : Direction.South;
             }
             else
             {
-                playerDir = diff.y > 0 ? CardinalDirection.East : CardinalDirection.West;
+                playerDir = diff.y > 0 ? Direction.East : Direction.West;
             }
 
             int dir = 0;
 
             switch (playerDir)
             {
-                case CardinalDirection.East:
+                case Direction.East:
                 dir = 1;
                     break;
-                case CardinalDirection.South:
+                case Direction.South:
                 dir = 2;
                     break;
-                case CardinalDirection.West:
+                case Direction.West:
                 dir = 3;
                     break;
             }

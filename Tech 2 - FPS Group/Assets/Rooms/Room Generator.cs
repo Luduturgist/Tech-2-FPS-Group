@@ -1,5 +1,6 @@
+using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
-
 
 public class RoomGenerator : MonoBehaviour
 {
@@ -7,67 +8,227 @@ public class RoomGenerator : MonoBehaviour
     public struct RoomWeights
     {
         public GameObject room;
-        public float weight;
+        public int weight;
+        public int maxInstances;
     }
 
+    private void Update()
+    {
+        //Debug.Log(PlayerMovement.Instance.transform.position + " " + spawn.transform.position);
+    }
 
     [Header("Grid")]
     [SerializeField] Vector2Int gridSize = new Vector2Int(5, 5);
-    [SerializeField] RoomShell[] gridPositions;
 
-    [Header("Room Types")]
-    [SerializeField] RoomWeights[] randomRoom;
+    [Header("Referneces")]
+    [Tooltip("The first one will be the default when nothing else is there")] [SerializeField] RoomWeights[] roomTypes;
     [SerializeField] GameObject[] arenaRooms;
+    [SerializeField] GameObject shellPrefab;
+    [SerializeField] Transform roomParent;
+    [SerializeField] GameObject doorPrefab;
+    [SerializeField] Transform doorParent;
+    [SerializeField] GameObject startingRoom;
 
     RoomShell[,] gridMatrix;
-    bool[,] roomFlags;
+    List<RoomShell> emptyRooms = new List<RoomShell>();
+    RoomShell spawn;
 
     void Start()
     {
         ProcessGrid();
-        SpawnRoom(gridMatrix[1, 1], 0);
-        SpawnRoom(gridMatrix[0, 1], -1, arenaRooms[0]);
-        SpawnRoom(gridMatrix[0, 0], 1);
+        GenerateDoors();
+
+        //SpawnRoom(gri, 0);
+        //SpawnRoom(new Vector2Int(0, 1), -1, arenaRooms[0]);
+        //SpawnRoom(new Vector2Int(0, 0), 1);
+
+        PopulateRooms();
     }
 
     void ProcessGrid()
     {
         RoomShell[,] processingMatrix = new RoomShell[gridSize.x, gridSize.y];
-        int rawGrid = 0;
 
-        for (int w = 0; w < gridSize.x; w++)
+        for (int x = 0; x < gridSize.x; x++)
         {
-            for (int h = 0; h < gridSize.y; h++)
+            for (int y = 0; y < gridSize.y; y++)
             {
-                processingMatrix[w, h] = gridPositions[rawGrid++];
+                RoomShell newRoom = Instantiate(shellPrefab, roomParent).GetComponent<RoomShell>();
+                processingMatrix[x, y] = newRoom;
+                newRoom.transform.localPosition = new Vector3(x * 20, 0, y * 20);
+                emptyRooms.Add(newRoom);
+                //newRoom.gameObject.SetActive(false);
             }
         }
 
         gridMatrix = processingMatrix;
-        roomFlags = new bool[gridSize.x, gridSize.y];
     }
 
-    public void GenerateRooms()
+    void PopulateRooms()
     {
-        for (int w = 0; w < gridSize.x; w++)
+        spawn = GetBlankRoom();
+        SpawnRoom(spawn, -1, startingRoom);
+
+        foreach (GameObject prefab in arenaRooms)
         {
-            for (int h = 0; h < gridSize.y; h++)
+            RoomShell shell = GetBlankRoom();
+            shell.gameObject.SetActive(false);
+            SpawnRoom(shell, -1, prefab);
+        }
+
+        for (int remainingRooms = emptyRooms.Count; remainingRooms > 0; remainingRooms--)
+        {
+            int i = remainingRooms - 1;
+            emptyRooms[i].gameObject.SetActive(false);
+            SpawnRoom(emptyRooms[i], SelectRandomRoomType());
+        }
+
+        roomParent.GetComponent<TerrainParent>().BakeNavigation();
+
+        PlayerMovement.Instance.GetComponent<Rigidbody>().position = spawn.transform.position;
+        //Debug.Log(PlayerMovement.Instance.transform.position + " " + spawn.transform.position);
+        PlayerMovement.Instance.transform.rotation = spawn.transform.rotation;
+        Transform catpos = spawn.contents.GetComponent<Room_Spawn>().RandomCatSpawn();
+        CatMovement.ResetCat(catpos.position, true, catpos.position + catpos.forward, true);
+    }
+
+    RoomShell GetBlankRoom(bool removeFromList = false)
+    {
+        int rand = Random.Range(0, emptyRooms.Count-1);
+
+        if (removeFromList)
+        {
+            emptyRooms.RemoveAt(rand);
+        }
+
+        return emptyRooms[rand];
+    }
+
+    int SelectRandomRoomType()
+    {
+        int weighting = 0;
+        foreach (RoomWeights room in roomTypes)
+        {
+            if (room.maxInstances > 0)
             {
-                if (!roomFlags[w, h])
+                weighting += room.weight;
+            }
+            
+        }
+        int rand = Random.Range(1, weighting);
+
+        int countingWeight = 0;
+        for(int i = 0; i < roomTypes.Length; i++)
+        {
+            countingWeight += roomTypes[i].weight;
+            if (countingWeight >= rand)
+            {
+                roomTypes[i].maxInstances -= 1;
+                return i;
+            }
+        }
+
+        return 0;
+    }
+
+    //void ProcessGrid()
+    //{
+    //    RoomShell[,] processingMatrix = new RoomShell[gridSize.x, gridSize.y];
+    //    int rawGrid = 0;
+
+    //    for (int w = 0; w < gridSize.x; w++)
+    //    {
+    //        for (int h = 0; h < gridSize.y; h++)
+    //        {
+    //            processingMatrix[w, h] = gridPositions[rawGrid++];
+    //        }
+    //    }
+
+    //    gridMatrix = processingMatrix;
+    //    roomFlags = new bool[gridSize.x, gridSize.y];
+    //}
+
+    static readonly Dictionary<Direction, Vector2Int> offsets = new Dictionary<Direction, Vector2Int>
+    {
+        { Direction.North, new Vector2Int(0, 1) },
+        { Direction.East,  new Vector2Int(1, 0) },
+        { Direction.South, new Vector2Int(0, -1) },
+        { Direction.West,  new Vector2Int(-1, 0) },
+    };
+
+    static Direction Opposite(Direction d) => (Direction)(((int)d + 2) % 4);
+
+    public void GenerateDoors()
+    {
+        List<Interact_Door> doors = new List<Interact_Door>();
+
+        int width = gridMatrix.GetLength(0);
+        int height = gridMatrix.GetLength(1);
+
+        for (int x = 0; x < width; x++)
+            for (int y = 0; y < height; y++)
+            {
+                RoomShell room = gridMatrix[x, y];
+                room.gridPos = new Vector2Int(x, y);
+
+                foreach (var kvp in offsets)
                 {
-                    SpawnRoom(gridMatrix[w, h], 0);
-                    roomFlags[w, h] = false;
+                    Direction dir = kvp.Key;
+
+                    // A neighbor may have already created this door
+                    if (room.Doors.ContainsKey(dir)) continue;
+
+                    Vector2Int n = new Vector2Int(x, y) + kvp.Value;
+                    bool inBounds = n.x >= 0 && n.x < width && n.y >= 0 && n.y < height;
+
+                    Interact_Door door = Instantiate(doorPrefab, doorParent).GetComponent<Interact_Door>();
+                    door.transform.localPosition = new Vector3(x * 20 + offsets[dir].x * 10, 0, y * 20 + offsets[dir].y * 10);
+                    if (dir == Direction.East || dir == Direction.West)
+                    {
+                        door.transform.localEulerAngles = new Vector3(0, 90, 0);
+                    }
+                    if (!doors.Contains(door)) doors.Add(door);
+
+
+                    door.roomA = room;
+                    room.Doors[dir] = door;
+
+                    if (inBounds)
+                    {
+                        RoomShell neighbor = gridMatrix[n.x, n.y];
+                        door.roomB = neighbor;
+                        neighbor.Doors[Opposite(dir)] = door;  // same door object, shared
+                    }
+                    // else: roomB stays null, so IsEdge == true
                 }
             }
+
+        foreach (Interact_Door door in doors)
+        {
+            door.DoorInit();
         }
     }
 
-    public void SpawnRoom(RoomShell shell, int roomIndex, GameObject roomType = null)
+    public void SpawnRoom(RoomShell shell, int roomTypeIndex, GameObject roomType = null)
     {
-        GameObject prefab = roomType;
-        if (roomIndex >= 0)
+        if (emptyRooms.Contains(shell))
         {
-            prefab = randomRoom[roomIndex].room;
+            emptyRooms.Remove(shell);
+        }
+        else
+        {
+            Debug.LogError("This shell is already in use.");
+            return;
+        }
+
+        GameObject prefab = roomType;
+        if (prefab == startingRoom)
+        {
+            //Debug.Log("Spawned start");
+        }
+        if (roomTypeIndex >= 0)
+        {
+            prefab = roomTypes[roomTypeIndex].room;
         }
 
         GameObject spawn = Instantiate(prefab, shell.transform);
@@ -76,5 +237,6 @@ public class RoomGenerator : MonoBehaviour
         int rot = Random.Range(0, 3) * 90;
         
         spawn.transform.eulerAngles = new Vector3(0, rot, 0);
+        shell.contents = roomInstance;
     }
 }
