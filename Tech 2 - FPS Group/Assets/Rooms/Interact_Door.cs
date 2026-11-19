@@ -1,7 +1,14 @@
 using NUnit.Framework;
 using System;
 using System.Collections;
+using System.Security;
 using UnityEngine;
+
+[System.Serializable] public struct RoomIndicators
+{
+    public GameObject lockIndicator;
+    public GameObject hazardIndicator;
+}
 
 public class Interact_Door : Interactable
 {
@@ -11,45 +18,57 @@ public class Interact_Door : Interactable
 
     [Header("References")]
     [SerializeField] GameObject unlockFX;
+    [SerializeField] GameObject hazardFX;
     [SerializeField] GameObject openMesh;
     [SerializeField] GameObject closedMesh;
 
     [NonSerialized] public RoomShell roomA;
     [NonSerialized] public RoomShell roomB;
 
+    [SerializeField] RoomIndicators IndicatorA;
+    [SerializeField] RoomIndicators IndicatorB;
+
     public bool IsEdge => roomB == null;
     public RoomShell GetOtherRoom(RoomShell from) => from == roomA ? roomB : roomA;
     public static RoomShell CurrentRoom;
 
 
-    bool open;
-    int locks = 0;
+    bool open = false;
+    int hazards = 0;
+    bool locked = false;
 
     public void DoorInit()
     {
         //available = !locked;
         CloseDoor(true);
-        unlockFX.SetActive(locks > 0 && !IsEdge);
-        Debug.Log(!IsEdge);
+        unlockFX.SetActive(!locked && !IsEdge);
+        //Debug.Log(!IsEdge);
+        available = !locked && !IsEdge;
+        hazardFX.SetActive(hazards > 0);
     }
 
-    public void UnlockDoor()
+    public void RegisterHazard()
     {
-        if (--locks <= 0)
+        hazards += 1;
+        if (hazards > 0)
         {
-            unlockFX.SetActive(true);
+            hazardFX.SetActive(true);
         }
     }
 
-    public void LockDoor()
+    public void ClearHazard()
     {
-        if (locks <= 0)
+        if (--hazards <= 0)
         {
-            unlockFX.SetActive(false);
+            hazardFX.SetActive(true);
         }
+    }
 
-        locks += 1;
-        
+    public void LockDoor(bool locking = true)
+    {
+        locked = locking;
+        available = !locking;
+        unlockFX.SetActive(!locking);
     }
 
     protected override void ProcessInteraction()
@@ -66,12 +85,13 @@ public class Interact_Door : Interactable
 
     public void OpenDoor()
     {
-        if (locks > 0 && !SteamContainer.PlayerSteam.DrainSteam(steamCost)) return;
+        if (hazards > 0 && !SteamContainer.PlayerSteam.DrainSteam(steamCost)) return;
 
         closedMesh.SetActive(false);
         openMesh.SetActive(true);
         open = true;
         available = false;
+        
         StartCoroutine(DelayClose());
         if (!IsEdge)
         {
@@ -91,15 +111,7 @@ public class Interact_Door : Interactable
         closedMesh.SetActive(true);
         openMesh.SetActive(false);
         open = false;
-        available = !IsEdge;
-        if (locks > 0)
-        {
-            LockDoor();
-        }
-        else
-        {
-            UnlockDoor();
-        }
+        available = !locked;
 
         if (!roomA || !roomB) return;
 

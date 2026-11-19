@@ -6,12 +6,12 @@ public class TerrainParent : MonoBehaviour
 {
     [SerializeField] NavMeshSurface debugMesh;
     [SerializeField] NavMeshSurface catMesh;
-    [SerializeField] NavMeshSurface avMesh;
+    [SerializeField] NavMeshSurface arMesh;
 
     public void BakeNavigation()
     {
         debugMesh.BuildNavMesh();
         catMesh.BuildNavMesh();
-        avMesh.BuildNavMesh();
+        arMesh.BuildNavMesh();
     }
 }

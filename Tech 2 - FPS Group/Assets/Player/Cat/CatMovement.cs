@@ -4,6 +4,9 @@ using static UnityEditor.PlayerSettings;
 
 public class CatMovement : MonoBehaviour
 {
+    [SerializeField] GameObject sitting;
+    [SerializeField] GameObject running;
+
     NavMeshAgent nav;
 
     static CatMovement localCat;
@@ -30,18 +33,28 @@ public class CatMovement : MonoBehaviour
         localCat.SpawnCat(pos, destination, !freezeCat);
     }
 
-    void SpawnCat(Vector3 pos, Vector3 target, bool setDestination)
+    void SpawnCat(Vector3 pos, Vector3 target, bool setDestination = true)
     {
-        transform.position = pos;
         gameObject.SetActive(true);
+
         if (setDestination)
         {
-            nav.destination = target;
+            NavMesh.SamplePosition(pos, out NavMeshHit hit, 100, NavMesh.AllAreas);
+            nav.Warp(hit.position);
+            nav.SetDestination(target);
+        }
+
+        else
+        {
+            transform.position = pos;
         }
 
         Vector3 lookAt = target;
         target.y = transform.position.y;
         transform.LookAt(lookAt);
+
+        sitting.SetActive(!setDestination);
+        running.SetActive(setDestination);
     }
 
     public void PickupCat()

@@ -15,23 +15,30 @@ public class Room : MonoBehaviour
     [SerializeField] RoomType roomType;
     [SerializeField] Interact_Door[] doors;
     [SerializeField] bool arena = false;
+    
+    bool sealBroken = false;
 
     public void OpenRoom()
     {
+        if (sealBroken) return;
+
+        sealBroken = true;
+
+
         if (arena)
         {
             Direction playerDir;
             Vector3 playerDiff = transform.position - PlayerMovement.Instance.transform.position;
-            Vector2 diff = new Vector2(playerDiff.z, playerDiff.y);
+            Vector2 diff = new Vector2(playerDiff.x, playerDiff.z);
 
 
             if (Mathf.Abs(diff.x) > Mathf.Abs(diff.y))
             {
-                playerDir = diff.x > 0 ? Direction.North : Direction.South;
+                playerDir = diff.x > 0 ? Direction.East : Direction.West;
             }
             else
             {
-                playerDir = diff.y > 0 ? Direction.East : Direction.West;
+                playerDir = diff.y > 0 ? Direction.South : Direction.North;
             }
 
             int dir = 0;
@@ -49,41 +56,19 @@ public class Room : MonoBehaviour
                     break;
             }
 
-            dir *= 90;
+            dir *= -90;
 
             transform.eulerAngles = new Vector3(0, dir, 0);
+            Debug.Log("Player came from " + playerDir);
         }
-    }
 
-    public void DressRoom()
-    {
-        if (roomType == RoomType.Safe || roomType == RoomType.Hard)
-        {
-            Lockdown();
-        }
-    }
-
-    public void Lockdown()
-    {
-        foreach (var door in doors)
-        {
-            door.LockDoor();
-        }
     }
 
     public void ReleaseLockdown()
     {
         foreach (var door in doors)
         {
-            door.UnlockDoor();
-        }
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.attachedRigidbody.tag == "Player")
-        {
-            Lockdown();
+            door.LockDoor(false);
         }
     }
 }

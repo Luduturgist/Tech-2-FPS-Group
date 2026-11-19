@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 4032764845038167938}
   - component: {fileID: 8434093721800399947}
   - component: {fileID: 8046656082906288019}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Debug Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133,7 +133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5057839370613638081}
   - component: {fileID: 5993963337216425379}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Head Pivot
   m_TagString: Untagged
   m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
@@ -333,7 +333,7 @@ GameObject:
   - component: {fileID: 4606622223222669166}
   - component: {fileID: 7570891966908054203}
   - component: {fileID: 735061710446694982}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Flashlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -475,7 +475,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3262905407057401993}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -686,9 +686,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5057839370613638081}
     m_Modifications:
+    - target: {fileID: 1054877729543171708, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2599169751933219798, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2637491182785677093, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: m_Name
       value: Held Cat
+      objectReference: {fileID: 0}
+    - target: {fileID: 2637491182785677093, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3076259140909977928, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -729,6 +741,26 @@ PrefabInstance:
     - target: {fileID: 3076259140909977928, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -12.262
+      objectReference: {fileID: 0}
+    - target: {fileID: 5151148613573713137, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5335997147088161728, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531031728358186596, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7044200185147453994, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7635639063981372228, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8610744413278858765, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: steam

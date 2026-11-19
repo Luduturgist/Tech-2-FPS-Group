@@ -171,7 +171,7 @@ MonoBehaviour:
       m_Calls: []
   available: 1
   destroyOnInteract: 0
-  steamThreshold: 10
+  steamThreshold: 2
   indicator: {fileID: 114889203}
   friendly: {fileID: 2100000, guid: 49122cbbdd5d16643996f294493064b6, type: 2}
 --- !u!65 &114889202
@@ -1314,6 +1314,10 @@ PrefabInstance:
       propertyPath: spawnPrefab
       value: 
       objectReference: {fileID: 3023322305350867605, guid: 8331d09b4ad22274da51631e2d747c59, type: 3}
+    - target: {fileID: 6366565142188254147, guid: d0a1c64052b1063419f53c6fe6a500e2, type: 3}
+      propertyPath: steamThreshold
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6806803873183233948, guid: d0a1c64052b1063419f53c6fe6a500e2, type: 3}
       propertyPath: m_Name
       value: Mystery Box

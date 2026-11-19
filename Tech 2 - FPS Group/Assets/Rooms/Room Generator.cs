@@ -21,6 +21,7 @@ public class RoomGenerator : MonoBehaviour
     [SerializeField] Vector2Int gridSize = new Vector2Int(5, 5);
 
     [Header("Referneces")]
+    [SerializeField] bool limitRoomTypes = true;
     [Tooltip("The first one will be the default when nothing else is there")] [SerializeField] RoomWeights[] roomTypes;
     [SerializeField] GameObject[] arenaRooms;
     [SerializeField] GameObject shellPrefab;
@@ -82,14 +83,16 @@ public class RoomGenerator : MonoBehaviour
             emptyRooms[i].gameObject.SetActive(false);
             SpawnRoom(emptyRooms[i], SelectRandomRoomType());
         }
+        
+        Room_Spawn spawnRoom = spawn.contents.GetComponent<Room_Spawn>();
+        PlayerMovement.Instance.GetComponent<Rigidbody>().position = spawnRoom.playerSpawn.position;
+        //Debug.Log(PlayerMovement.Instance.transform.position + " " + spawn.transform.position);
+        PlayerMovement.Instance.transform.rotation = spawnRoom.playerSpawn.rotation;
+        Transform catpos = spawnRoom.RandomCatSpawn();
+        CatMovement.ResetCat(catpos.position, true, catpos.position + catpos.forward, true);
+        spawn.gameObject.SetActive(true);
 
         roomParent.GetComponent<TerrainParent>().BakeNavigation();
-
-        PlayerMovement.Instance.GetComponent<Rigidbody>().position = spawn.transform.position;
-        //Debug.Log(PlayerMovement.Instance.transform.position + " " + spawn.transform.position);
-        PlayerMovement.Instance.transform.rotation = spawn.transform.rotation;
-        Transform catpos = spawn.contents.GetComponent<Room_Spawn>().RandomCatSpawn();
-        CatMovement.ResetCat(catpos.position, true, catpos.position + catpos.forward, true);
     }
 
     RoomShell GetBlankRoom(bool removeFromList = false)
@@ -109,7 +112,7 @@ public class RoomGenerator : MonoBehaviour
         int weighting = 0;
         foreach (RoomWeights room in roomTypes)
         {
-            if (room.maxInstances > 0)
+            if (room.maxInstances > 0 || !limitRoomTypes)
             {
                 weighting += room.weight;
             }
@@ -120,6 +123,8 @@ public class RoomGenerator : MonoBehaviour
         int countingWeight = 0;
         for(int i = 0; i < roomTypes.Length; i++)
         {
+            if (roomTypes[i].maxInstances > 0 || !limitRoomTypes)
+
             countingWeight += roomTypes[i].weight;
             if (countingWeight >= rand)
             {
@@ -192,6 +197,7 @@ public class RoomGenerator : MonoBehaviour
 
                     door.roomA = room;
                     room.Doors[dir] = door;
+                    door.triggered.AddListener(room.RoomOpenTrigger);
 
                     if (inBounds)
                     {
