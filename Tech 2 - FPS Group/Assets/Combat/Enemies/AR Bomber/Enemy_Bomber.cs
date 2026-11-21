@@ -22,6 +22,9 @@ public class Enemy_Bomber : EnemyFollow
 
     public static int overrides;
     static Action FriendlyReset;
+    bool docile = false;
+    Material[] mats;
+
 
     private void OnEnable()
     {
@@ -46,7 +49,7 @@ public class Enemy_Bomber : EnemyFollow
 
     public override void TriggerAggro()
     {
-        if (aggro || indicator.material == friendly) return;
+        if (aggro || docile) return;
 
         if (overrides > 0)
         {
@@ -61,10 +64,12 @@ public class Enemy_Bomber : EnemyFollow
     void ActivateFriendly(bool free = false)
     {
         target = null;
-        indicator.material = friendly;
+        ChangeMaterial(1, friendly);
         nav.SetDestination(transform.position);
         if (!free) overrides--;
         aggro = false;
+        docile = true;
+        animator.SetBool("Docile", true);
     }
 
     void OverrideEvent()
@@ -76,7 +81,7 @@ public class Enemy_Bomber : EnemyFollow
 
     void ActivateHostile()
     {
-        indicator.material = hostile;
+        ChangeMaterial(1, hostile);
         base.TriggerAggro();
     }
 
@@ -94,6 +99,7 @@ public class Enemy_Bomber : EnemyFollow
         {
             timer = explosionDelay;
             target = transform;
+            animator.SetBool("Chasing", false);
         }
     }
 
@@ -165,5 +171,12 @@ public class Enemy_Bomber : EnemyFollow
     {
         overrides = 3;
         FriendlyReset?.Invoke();
+    }
+
+    void ChangeMaterial(int i, Material m)
+    {
+        Material[] mats = indicator.materials;
+        mats[i] = m;
+        indicator.materials = mats;
     }
 }

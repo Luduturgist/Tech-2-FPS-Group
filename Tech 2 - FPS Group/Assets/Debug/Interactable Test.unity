@@ -166,11 +166,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d9dcc5287316594c9ee5124dc3865a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact_SecurityTerminal
+  available: 1
+  destroyOnInteract: 0
   triggered:
     m_PersistentCalls:
       m_Calls: []
-  available: 1
-  destroyOnInteract: 0
   steamThreshold: 2
   indicator: {fileID: 114889203}
   friendly: {fileID: 2100000, guid: 49122cbbdd5d16643996f294493064b6, type: 2}
@@ -260,6 +260,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5059759170450444019, guid: 2fcb2a8578f992e4dbeeeab2abff6665, type: 3}
+      propertyPath: m_StoppingDistance
+      value: 1.95
+      objectReference: {fileID: 0}
     - target: {fileID: 5166051289515109426, guid: 2fcb2a8578f992e4dbeeeab2abff6665, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.297873
@@ -303,6 +307,10 @@ PrefabInstance:
     - target: {fileID: 7887424761773610241, guid: 2fcb2a8578f992e4dbeeeab2abff6665, type: 3}
       propertyPath: m_Name
       value: Bomber
+      objectReference: {fileID: 0}
+    - target: {fileID: 8267353131457623303, guid: 2fcb2a8578f992e4dbeeeab2abff6665, type: 3}
+      propertyPath: explosionRadius
+      value: 3.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -559,11 +567,11 @@ PrefabInstance:
     - target: {fileID: 875581804166981198, guid: 1634adca0db63344e83c244b9aa6d504, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 23800000, guid: e2fa283d5a3ccb743b3b88e0ae6b577a, type: 2}
+      objectReference: {fileID: 23800000, guid: 1dbd3c14af42b024da1d72e77ace6e5b, type: 2}
     - target: {fileID: 2714408543929260712, guid: 1634adca0db63344e83c244b9aa6d504, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 23800000, guid: a3b021dc27e082d47b9ad15cdfe318b8, type: 2}
+      objectReference: {fileID: 23800000, guid: ea11a81ef8740004a852da0c64917c4c, type: 2}
     - target: {fileID: 3262765751331841201, guid: 1634adca0db63344e83c244b9aa6d504, type: 3}
       propertyPath: m_Name
       value: Terrain Parent
@@ -611,7 +619,7 @@ PrefabInstance:
     - target: {fileID: 6171990342299948328, guid: 1634adca0db63344e83c244b9aa6d504, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 23800000, guid: 0d01cffda98028b45a1ca5c7969474aa, type: 2}
+      objectReference: {fileID: 23800000, guid: 296cfb9a13fcb164f8b29382210ce9ae, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -653,11 +661,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0035cfe50c893574092e5cf7014975d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact_Box
+  available: 1
+  destroyOnInteract: 0
   triggered:
     m_PersistentCalls:
       m_Calls: []
-  available: 1
-  destroyOnInteract: 0
   box: {fileID: 960892956}
 --- !u!1001 &1148675519
 PrefabInstance:

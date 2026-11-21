@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Build;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
@@ -9,6 +10,7 @@ public class EnemyFollow : MonoBehaviour
     [SerializeField] protected NavMeshAgent nav;
     [SerializeField] public Transform target;
     [SerializeField] protected int attackDamage = 1;
+    [SerializeField] public Animator animator;
 
     public UnityEvent SawTarget;
 
@@ -54,6 +56,7 @@ public class EnemyFollow : MonoBehaviour
         {
             TriggerAggro();
             SawTarget?.Invoke();
+            animator.SetBool("Chasing", true);
         }
     }
 

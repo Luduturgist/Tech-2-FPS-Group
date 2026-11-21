@@ -4,9 +4,11 @@ using UnityEngine.Events;
 
 public abstract class Interactable : MonoBehaviour
 {
-    public UnityEvent triggered;
+    [Header("Interactable")]
     public bool available = true;
     [SerializeField] bool destroyOnInteract;
+    public UnityEvent triggered;
+
 
     InteractCast focused;
 

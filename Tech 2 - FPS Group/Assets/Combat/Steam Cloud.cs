@@ -63,7 +63,7 @@ public class SteamCloud : MonoBehaviour
 
     IEnumerator CollectSteam(SteamContainer steam)
     {
-        Debug.Log("Steamed");
+        //Debug.Log("Steamed");
 
 
         if (!collected)

@@ -10,6 +10,7 @@ public class RoomShell : MonoBehaviour
     [NonSerialized] public Dictionary<Direction, Interact_Door> Doors = new Dictionary<Direction, Interact_Door>();
 
     public Room contents;
+    public static RoomShell CurrentRoom;
 
     public void RoomOpenTrigger()
     {

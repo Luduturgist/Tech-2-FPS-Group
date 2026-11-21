@@ -28,6 +28,7 @@ public class PlayerMovement : Movement
     [SerializeField] float minSprintMultiplier = 1.3f;
     [SerializeField] float maxSprintMultiplier = 1.3f;
     [SerializeField] float sprintSteamThreshold = 2;
+    [SerializeField] float deathFloor = -40;
     // [SerializeField] float sprintLookModifier = 0.6f;
     // [SerializeField] float sprintSteamDrain = 0.2f;
 
@@ -86,6 +87,11 @@ public class PlayerMovement : Movement
         }
 
         UpdateMovement(Time.fixedDeltaTime);
+
+        if (transform.position.y <= deathFloor)
+        {
+            Die();
+        }
     }
 
     protected override void UpdateMovement(float delta, float speedMult = 1, float accelMult = 1)
@@ -133,8 +139,6 @@ public class PlayerMovement : Movement
     {
         UpdateLook();
     }
-
-
     public void Die()
     {
         blackScreen.gameObject.SetActive(true);

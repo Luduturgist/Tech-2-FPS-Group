@@ -29,25 +29,27 @@ public class CatDen : MonoBehaviour
 
     public static Vector3 FindClosestDen(Vector3 start)
     {
-        Vector3 final = Vector3.positiveInfinity;
+        return RoomShell.CurrentRoom.contents.vent.target.position;
 
-        if (Dens.Count > 0)
-        {
-            foreach (CatDen den in Dens)
-            {
-                float distance = Vector3.Distance(start, den.transform.position);
-                if (distance < Vector3.Distance(start, final))
-                {
-                    final = den.target.position;
-                }
-            }
-        }
-        else
-        {
-            final = start;
-        }
+        //Vector3 final = Vector3.positiveInfinity;
 
-        return final;
+        //if (Dens.Count > 0)
+        //{
+        //    foreach (CatDen den in Dens)
+        //    {
+        //        float distance = Vector3.Distance(start, den.transform.position);
+        //        if (distance < Vector3.Distance(start, final))
+        //        {
+        //            final = den.target.position;
+        //        }
+        //    }
+        //}
+        //else
+        //{
+        //    final = start;
+        //}
+
+        //return final;
     }
 
     private void OnTriggerEnter(Collider other)

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7434781271168855048}
   - component: {fileID: 8667756355694813617}
   - component: {fileID: 2611729808839203338}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   - component: {fileID: 1786851470295455675}
   - component: {fileID: 4980764425413727995}
   - component: {fileID: 945945943315579079}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -235,7 +235,7 @@ GameObject:
   - component: {fileID: 1653603068136327667}
   - component: {fileID: 4529175558810955619}
   - component: {fileID: 8193070892025925684}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Unlock Terminal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -316,3 +316,5 @@ MonoBehaviour:
   available: 1
   destroyOnInteract: 0
   refill: 3
+  particles: {fileID: 0}
+  parentRoom: {fileID: 0}

@@ -30,7 +30,6 @@ public class Interact_Door : Interactable
 
     public bool IsEdge => roomB == null;
     public RoomShell GetOtherRoom(RoomShell from) => from == roomA ? roomB : roomA;
-    public static RoomShell CurrentRoom;
 
 
     bool open = false;
@@ -45,6 +44,8 @@ public class Interact_Door : Interactable
         //Debug.Log(!IsEdge);
         available = !locked && !IsEdge;
         hazardFX.SetActive(hazards > 0);
+
+        //gameObject.SetActive(!disableIfEdge || !IsEdge);
     }
 
     public void RegisterHazard()
@@ -113,7 +114,7 @@ public class Interact_Door : Interactable
         open = false;
         available = !locked;
 
-        if (!roomA || !roomB) return;
+        if (!roomA || !roomB || init) return;
 
         float distanceToA = (PlayerMovement.Instance.transform.position - roomA.transform.position).magnitude;
         float distanceToB = (PlayerMovement.Instance.transform.position - roomB.transform.position).magnitude;
@@ -121,12 +122,12 @@ public class Interact_Door : Interactable
         if (distanceToA < distanceToB)
         {
             roomB.gameObject.SetActive(false);
-            CurrentRoom = roomA;
+            RoomShell.CurrentRoom = roomA;
         }
         else if (distanceToB < distanceToA)
         {
             roomA.gameObject.SetActive(false);
-            CurrentRoom = roomB;
+            RoomShell.CurrentRoom = roomB;
         }
 
     }

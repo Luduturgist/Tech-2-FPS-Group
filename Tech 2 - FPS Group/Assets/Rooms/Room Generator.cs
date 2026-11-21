@@ -37,13 +37,14 @@ public class RoomGenerator : MonoBehaviour
     void Start()
     {
         ProcessGrid();
+        PopulateRooms();
         GenerateDoors();
 
         //SpawnRoom(gri, 0);
         //SpawnRoom(new Vector2Int(0, 1), -1, arenaRooms[0]);
         //SpawnRoom(new Vector2Int(0, 0), 1);
 
-        PopulateRooms();
+        
     }
 
     void ProcessGrid()
@@ -69,18 +70,19 @@ public class RoomGenerator : MonoBehaviour
     {
         spawn = GetBlankRoom();
         SpawnRoom(spawn, -1, startingRoom);
+        RoomShell.CurrentRoom = spawn;
 
         foreach (GameObject prefab in arenaRooms)
         {
             RoomShell shell = GetBlankRoom();
-            shell.gameObject.SetActive(false);
+            //shell.gameObject.SetActive(false);
             SpawnRoom(shell, -1, prefab);
         }
 
         for (int remainingRooms = emptyRooms.Count; remainingRooms > 0; remainingRooms--)
         {
             int i = remainingRooms - 1;
-            emptyRooms[i].gameObject.SetActive(false);
+            //emptyRooms[i].gameObject.SetActive(false);
             SpawnRoom(emptyRooms[i], SelectRandomRoomType());
         }
         
@@ -90,9 +92,14 @@ public class RoomGenerator : MonoBehaviour
         PlayerMovement.Instance.transform.rotation = spawnRoom.playerSpawn.rotation;
         Transform catpos = spawnRoom.RandomCatSpawn();
         CatMovement.ResetCat(catpos.position, true, catpos.position + catpos.forward, true);
-        spawn.gameObject.SetActive(true);
+        Room.CurrentRoom = spawn.contents;
 
         roomParent.GetComponent<TerrainParent>().BakeNavigation();
+        foreach (RoomShell shell in gridMatrix)
+        {
+            shell.gameObject.SetActive(shell == spawn);
+            //Debug.Log(shell.gameObject.activeInHierarchy);
+        }
     }
 
     RoomShell GetBlankRoom(bool removeFromList = false)
@@ -228,10 +235,6 @@ public class RoomGenerator : MonoBehaviour
         }
 
         GameObject prefab = roomType;
-        if (prefab == startingRoom)
-        {
-            //Debug.Log("Spawned start");
-        }
         if (roomTypeIndex >= 0)
         {
             prefab = roomTypes[roomTypeIndex].room;

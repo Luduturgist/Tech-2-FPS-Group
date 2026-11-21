@@ -1,6 +1,7 @@
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.SearchService;
 
 public class Room : MonoBehaviour
 {
@@ -15,8 +16,10 @@ public class Room : MonoBehaviour
     [SerializeField] RoomType roomType;
     [SerializeField] Interact_Door[] doors;
     [SerializeField] bool arena = false;
+    public CatDen vent;
     
     bool sealBroken = false;
+    public static Room CurrentRoom;
 
     public void OpenRoom()
     {
