@@ -335,6 +335,7 @@ GameObject:
   - component: {fileID: 67208066544146781}
   - component: {fileID: 5383620559550679365}
   - component: {fileID: 7471757490536104707}
+  - component: {fileID: 3980985751034580921}
   m_Layer: 9
   m_Name: Detector
   m_TagString: Untagged
@@ -435,6 +436,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3980985751034580921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5391486808190427392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f34c02b6d2155b4fa954bdbc5c27384, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SteamDetector
+  steamThreshold: 20
 --- !u!1 &5713888318026019853
 GameObject:
   m_ObjectHideFlags: 0
@@ -534,11 +548,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3460221066939940348}
-  - component: {fileID: 6366565142188254147}
   - component: {fileID: 8249014473916422555}
   - component: {fileID: 8404960787345249250}
+  - component: {fileID: 2713084750561721203}
   m_Layer: 8
-  m_Name: Mystery Box
+  m_Name: Debug Package
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -567,21 +581,6 @@ Transform:
   - {fileID: 6475881791958833658}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6366565142188254147
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6806803873183233948}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4b009697cf438c948819b1253b5f82c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Detector_SurpriseBox
-  steamThreshold: 20
-  enemyPrefab: {fileID: 3023322305350867605, guid: 8331d09b4ad22274da51631e2d747c59, type: 3}
-  spawnPoint: {fileID: 3725870396050733108}
 --- !u!54 &8249014473916422555
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -625,6 +624,27 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!114 &2713084750561721203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6806803873183233948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0035cfe50c893574092e5cf7014975d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interact_Box
+  available: 1
+  destroyOnInteract: 0
+  triggered:
+    m_PersistentCalls:
+      m_Calls: []
+  spawnPrefab: {fileID: 0}
+  spawnPoint: {fileID: 3725870396050733108}
+  detection: {fileID: 3980985751034580921}
+  benignAutoTriggerChange: {x: 1, y: 10}
 --- !u!1 &7143227786984880405
 GameObject:
   m_ObjectHideFlags: 0

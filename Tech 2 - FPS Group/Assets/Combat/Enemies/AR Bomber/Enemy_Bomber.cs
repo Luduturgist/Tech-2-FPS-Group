@@ -7,9 +7,10 @@ using UnityEngine;
 
 public class Enemy_Bomber : EnemyFollow
 {
+
+    [Header("Bomber")]
     [SerializeField] float explosionDelay = 1.5f;
     [SerializeField] float explosionRadius = 3;
-    [SerializeField] bool autoTarget = true;
     [SerializeField] LayerMask explosionMask;
     [SerializeField] ParticleSystem explosionVFX;
     [Space]
@@ -41,10 +42,6 @@ public class Enemy_Bomber : EnemyFollow
     private void Start()
     {
         selfTarget = GetComponent<CombatTarget>();
-        if (autoTarget)
-        {
-            target = PlayerMovement.Instance.transform;
-        }
     }
 
     public override void TriggerAggro()
@@ -98,7 +95,7 @@ public class Enemy_Bomber : EnemyFollow
         else if (timer == -1)
         {
             timer = explosionDelay;
-            target = transform;
+            target = selfTarget;
             animator.SetBool("Chasing", false);
         }
     }

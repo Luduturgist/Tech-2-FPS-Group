@@ -12,14 +12,21 @@ public class Room : MonoBehaviour
         Hard
     }
 
-
-    [SerializeField] RoomType roomType;
+    [Header("Room")]
+    //[SerializeField] RoomType roomType;
     [SerializeField] Interact_Door[] doors;
     [SerializeField] bool arena = false;
+    [SerializeField] Interact_Box[] boxes;
+    [SerializeField] SpawnWeights[] boxContents;
     public CatDen vent;
     
     bool sealBroken = false;
     public static Room CurrentRoom;
+
+    public virtual void RoomInit()
+    {
+        RandomizeBoxes();
+    }
 
     public void OpenRoom()
     {
@@ -72,6 +79,36 @@ public class Room : MonoBehaviour
         foreach (var door in doors)
         {
             door.LockDoor(false);
+        }
+    }
+
+    public void RandomizeBoxes()
+    {
+        if (boxContents.Length == 0 || boxes.Length == 0) return;
+
+        for (int i = 0; i < boxes.Length; i++)
+        {
+            int range = 0;
+            foreach (SpawnWeights weight in boxContents)
+            {
+                if (weight.maxInstances > 0)
+                {
+                    range += weight.weight;
+                }
+            }
+            int rand = Random.Range(0, range);
+
+            int count = 0;
+            for (int w = 0; w < boxContents.Length; w++)
+            {
+                count += boxContents[w].weight;
+                if (count >= rand)
+                {
+                    boxContents[w].maxInstances--;
+                    boxes[i].DefineBoxContents(boxContents[w].prefab);
+                    break;
+                }
+            }
         }
     }
 }

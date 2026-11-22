@@ -1,17 +1,10 @@
+using JetBrains.Annotations;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
 public class RoomGenerator : MonoBehaviour
 {
-    [System.Serializable]
-    public struct RoomWeights
-    {
-        public GameObject room;
-        public int weight;
-        public int maxInstances;
-    }
-
     private void Update()
     {
         //Debug.Log(PlayerMovement.Instance.transform.position + " " + spawn.transform.position);
@@ -22,7 +15,7 @@ public class RoomGenerator : MonoBehaviour
 
     [Header("Referneces")]
     [SerializeField] bool limitRoomTypes = true;
-    [Tooltip("The first one will be the default when nothing else is there")] [SerializeField] RoomWeights[] roomTypes;
+    [Tooltip("The first one will be the default when nothing else is there")] [SerializeField] SpawnWeights[] roomTypes;
     [SerializeField] GameObject[] arenaRooms;
     [SerializeField] GameObject shellPrefab;
     [SerializeField] Transform roomParent;
@@ -39,12 +32,21 @@ public class RoomGenerator : MonoBehaviour
         ProcessGrid();
         PopulateRooms();
         GenerateDoors();
+        
 
         //SpawnRoom(gri, 0);
         //SpawnRoom(new Vector2Int(0, 1), -1, arenaRooms[0]);
         //SpawnRoom(new Vector2Int(0, 0), 1);
 
         
+    }
+
+    void InitializeRooms()
+    {
+        foreach (RoomShell shell in gridMatrix)
+        {
+            shell.contents.RoomInit();
+        }
     }
 
     void ProcessGrid()
@@ -117,7 +119,7 @@ public class RoomGenerator : MonoBehaviour
     int SelectRandomRoomType()
     {
         int weighting = 0;
-        foreach (RoomWeights room in roomTypes)
+        foreach (SpawnWeights room in roomTypes)
         {
             if (room.maxInstances > 0 || !limitRoomTypes)
             {
@@ -237,7 +239,7 @@ public class RoomGenerator : MonoBehaviour
         GameObject prefab = roomType;
         if (roomTypeIndex >= 0)
         {
-            prefab = roomTypes[roomTypeIndex].room;
+            prefab = roomTypes[roomTypeIndex].prefab;
         }
 
         GameObject spawn = Instantiate(prefab, shell.transform);

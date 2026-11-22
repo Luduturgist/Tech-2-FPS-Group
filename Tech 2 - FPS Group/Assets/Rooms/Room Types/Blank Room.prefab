@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7210878995653475531}
   - component: {fileID: 6344590590090376048}
   - component: {fileID: 4249464449221584022}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ceiling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -273,9 +273,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d8e6c8d34d198045905577d7f0493ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomType: 0
   doors: []
   arena: 0
+  boxes: []
+  boxContents: []
   vent: {fileID: 9140744046710026605}
 --- !u!1001 &1175666995629995145
 PrefabInstance:

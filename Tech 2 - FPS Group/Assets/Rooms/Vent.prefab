@@ -1222,7 +1222,7 @@ Transform:
   m_GameObject: {fileID: 7809047243033245926}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.471, z: 0.006}
+  m_LocalPosition: {x: 0.094, y: 0.39, z: 0.209}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1806,8 +1806,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc84229fbb17f0d44a4dc048e8187687, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact_Vent
+  available: 0
+  destroyOnInteract: 0
   triggered:
     m_PersistentCalls:
       m_Calls: []
-  available: 0
-  destroyOnInteract: 0

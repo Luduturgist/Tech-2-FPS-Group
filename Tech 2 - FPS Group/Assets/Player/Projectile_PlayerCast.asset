@@ -18,4 +18,4 @@ MonoBehaviour:
   max_distance: 50
   mask:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 448

@@ -3,7 +3,7 @@ using UnityEngine;
 public class Firing_Turret : FiringObject
 {
     [SerializeField] Transform pivot;
-    [SerializeField] Transform target;
+    [SerializeField] CombatTarget target;
     [SerializeField] float fireRate = 1;
     [SerializeField] EnemyFollow enemy;
 
@@ -37,7 +37,7 @@ public class Firing_Turret : FiringObject
 
     void ProcessFire(float delta)
     {
-        pivot.LookAt(target.position - firingSource.position + pivot.position);
+        pivot.LookAt(target.aimTarget.position - firingSource.position + pivot.position);
 
         firingTimer -= delta;
 

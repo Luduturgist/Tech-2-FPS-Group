@@ -6,11 +6,13 @@ using UnityEngine.Events;
 
 public class EnemyFollow : MonoBehaviour
 {
+    [Header("Enemy")]
     [SerializeField] protected float detectionRange = 10;
     [SerializeField] protected NavMeshAgent nav;
-    [SerializeField] public Transform target;
+    [SerializeField] public CombatTarget target;
     [SerializeField] protected int attackDamage = 1;
     [SerializeField] public Animator animator;
+    [SerializeField] bool autoTarget = false;
 
     public UnityEvent SawTarget;
 
@@ -19,15 +21,9 @@ public class EnemyFollow : MonoBehaviour
     private void Start()
     {
         nav = GetComponent<NavMeshAgent>();
-        if (target == null)
+        if (target == null || autoTarget)
         {
-            target = PlayerMovement.Instance.transform;
-        }
-
-        if (!target.GetComponent<SteamContainer>())
-        {
-            target = null;
-
+            target = PlayerMovement.Instance.GetComponent<CombatTarget>();
         }
     }
 
@@ -42,7 +38,7 @@ public class EnemyFollow : MonoBehaviour
 
         if (aggro)
         {
-            if (Vector3.Distance(transform.position, target.position) < nav.stoppingDistance)
+            if (Vector3.Distance(transform.position, target.transform.position) < nav.stoppingDistance)
             {
                 ProcessAttack();
             }
@@ -52,7 +48,7 @@ public class EnemyFollow : MonoBehaviour
                 TrackTarget();
             }
         }
-        else if (Vector3.Distance(transform.position, target.position) < detectionRange)
+        else if (Vector3.Distance(transform.position, target.transform.position) < detectionRange)
         {
             TriggerAggro();
             SawTarget?.Invoke();
@@ -79,7 +75,7 @@ public class EnemyFollow : MonoBehaviour
 
     void TrackTarget()
     {
-        nav.destination = target.position;
+        nav.destination = target.transform.position;
     }
 
     public virtual void EnemyDeath()
@@ -87,10 +83,9 @@ public class EnemyFollow : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void SetTarget(Transform t)
+    public void SetTarget(CombatTarget t)
     {
         target = t;
-
     }
 
     protected void AlertNearbyEnemies()

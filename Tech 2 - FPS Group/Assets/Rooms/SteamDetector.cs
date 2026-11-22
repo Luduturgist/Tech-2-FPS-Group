@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ public class SteamDetector : MonoBehaviour
     List<SteamContainer> steamContainers = new List<SteamContainer>();
 
     protected bool triggered = false;
+    public Action<SteamContainer> Detected;
+
 
     private void Update()
     {
@@ -19,6 +22,8 @@ public class SteamDetector : MonoBehaviour
             {
                 triggered = true;
                 SteamDetected(container);
+                Detected.Invoke(container);
+                return;
             }
         }
     }

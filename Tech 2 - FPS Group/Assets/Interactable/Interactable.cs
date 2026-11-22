@@ -44,4 +44,9 @@ public abstract class Interactable : MonoBehaviour
         focused.Unfocus();
         focused = null;
     }
+
+    public void DisableInteractable()
+    {
+        available = false;
+    }
 }
