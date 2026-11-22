@@ -9,14 +9,26 @@ public class Interact_Box : Interactable
     [SerializeField] Transform spawnPoint;
     [SerializeField] SteamDetector detection;
     [SerializeField] Vector2 benignAutoTriggerChange = new Vector2(1, 10);
+    [SerializeField] GameObject boxLidClosed;
+    [SerializeField] GameObject boxLidOpen;
+    [SerializeField] Interact_CatDen catDen;
 
     bool triggerOnDetection = false;
 
     GameObject spawnedObject;
+    bool opened = false;
 
     private void Start()
     {
         detection.Detected += SteamDetected;
+    }
+
+    private void Update()
+    {
+        if (opened && !catDen.expended)
+        {
+            available = focused != null && (catDen.CanTakeCat && PlayerCat.PlayerHeldCat.holdingCat);
+        }
     }
 
     public void DefineBoxContents(GameObject prefab)
@@ -39,13 +51,22 @@ public class Interact_Box : Interactable
 
     protected override void ProcessInteraction()
     {
-        OpenBox(SteamContainer.PlayerSteam);
+        if (!opened)
+        {
+            if (spawnPrefab != null)
+            {
+                OpenBox(SteamContainer.PlayerSteam);
+            }
+        }
+        else if (catDen.hidingCat)
+        {
+            catDen.TakeCat();
+            available = false;
+        }
     }
 
     public void OpenBox(SteamContainer source)
     {
-        available = false;
-
         spawnedObject = Instantiate(spawnPrefab);
         spawnedObject.transform.position = spawnPoint.position;
         spawnedObject.transform.rotation = spawnPoint.rotation;

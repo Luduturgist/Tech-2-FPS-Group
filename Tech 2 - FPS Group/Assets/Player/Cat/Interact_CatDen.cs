@@ -1,30 +1,42 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 
-public class CatDen : MonoBehaviour
+public class Interact_CatDen : Interactable
 {
     [SerializeField] Transform target;
     [SerializeField] GameObject catFX;
+    [SerializeField] bool singleUse = true;
+    public bool denIsOpen = false;
 
-    static List<CatDen> Dens = new List<CatDen>();
-    Interact_Vent interact;
+    static List<Interact_CatDen> Dens = new List<Interact_CatDen>();
+    Interact_CatDen interact;
+    public bool expended = false;
 
-    bool hidingCat = false;
+    public bool hidingCat = false;
 
-    private void OnEnable()
+    public bool CanTakeCat => !hidingCat && (!singleUse || !expended);
+
+
+    protected override void ProcessInteraction()
     {
-        Dens.Add(this);
+        TakeCat();
     }
 
-    private void OnDisable()
+    public void TakeCat()
     {
-        Dens.Remove(this);
+        PlayerCat.PlayerHeldCat.PickupCat();
+        ShowHidingCat(false);
+        expended = true;
     }
 
     private void Start()
     {
-        interact = GetComponent<Interact_Vent>();
+        interact = GetComponent<Interact_CatDen>();
+        if (denIsOpen)
+        {
+            Dens.Add(this);
+        }
+
     }
 
     public static Vector3 FindClosestDen(Vector3 start)

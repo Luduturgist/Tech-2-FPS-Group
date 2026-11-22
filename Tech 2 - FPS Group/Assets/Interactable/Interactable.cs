@@ -10,7 +10,7 @@ public abstract class Interactable : MonoBehaviour
     public UnityEvent triggered;
 
 
-    InteractCast focused;
+    protected InteractCast focused;
 
     public void Interact()
     {

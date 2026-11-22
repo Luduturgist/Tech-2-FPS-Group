@@ -18,7 +18,7 @@ public class Room : MonoBehaviour
     [SerializeField] bool arena = false;
     [SerializeField] Interact_Box[] boxes;
     [SerializeField] SpawnWeights[] boxContents;
-    public CatDen vent;
+    public Interact_CatDen vent;
     
     bool sealBroken = false;
     public static Room CurrentRoom;
