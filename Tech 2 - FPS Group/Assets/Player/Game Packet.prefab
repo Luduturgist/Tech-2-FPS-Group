@@ -1991,6 +1991,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1773339024562519425, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: steam
+      value: 
+      objectReference: {fileID: 3498720355729857032}
     - target: {fileID: 2838743305069744880, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: ammoText
       value: 

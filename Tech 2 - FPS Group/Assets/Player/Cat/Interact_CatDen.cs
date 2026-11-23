@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,13 +7,13 @@ public class Interact_CatDen : Interactable
     [SerializeField] Transform target;
     [SerializeField] GameObject catFX;
     [SerializeField] bool singleUse = true;
-    public bool denIsOpen = false;
+    [NonSerialized] public bool denIsOpen = false;
 
     static List<Interact_CatDen> Dens = new List<Interact_CatDen>();
     Interact_CatDen interact;
-    public bool expended = false;
+    [NonSerialized] public bool expended = false;
 
-    public bool hidingCat = false;
+    [NonSerialized] public bool hidingCat = false;
 
     public bool CanTakeCat => !hidingCat && (!singleUse || !expended);
 

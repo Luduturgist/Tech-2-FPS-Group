@@ -21,7 +21,7 @@ public class CatMovement : MonoBehaviour
     {
         if (!overrideDestination)
         {
-            destination = CatDen.FindClosestDen(pos);
+            destination = Interact_CatDen.FindClosestDen(pos);
         }
         
         if (destination == pos)
