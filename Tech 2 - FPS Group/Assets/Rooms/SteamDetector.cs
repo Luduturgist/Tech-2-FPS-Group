@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SteamDetector : MonoBehaviour
 {
-    [SerializeField] float steamThreshold = 20;
+    [SerializeField] float steamThreshold = 5;
 
     List<SteamContainer> steamContainers = new List<SteamContainer>();
 

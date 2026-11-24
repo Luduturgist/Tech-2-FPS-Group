@@ -8,10 +8,12 @@ public class Interact_Box : Interactable
     [SerializeField] GameObject spawnPrefab;
     [SerializeField] Transform spawnPoint;
     [SerializeField] SteamDetector detection;
-    [SerializeField] Vector2 benignAutoTriggerChange = new Vector2(1, 10);
+    [SerializeField] float benignAutoTriggerChange = 0.2f;
     [SerializeField] GameObject boxLidClosed;
     [SerializeField] GameObject boxLidOpen;
     [SerializeField] Interact_CatDen catDen;
+    [SerializeField] GameObject emptyIndicator;
+    [SerializeField] GameObject fullIndicator;
 
     bool triggerOnDetection = false;
 
@@ -21,6 +23,7 @@ public class Interact_Box : Interactable
     private void Start()
     {
         detection.Detected += SteamDetected;
+        DefineBoxContents(spawnPrefab);
     }
 
     private void Update()
@@ -36,9 +39,12 @@ public class Interact_Box : Interactable
         spawnPrefab = prefab;
 
         bool auto = prefab.TryGetComponent<EnemyFollow>(out EnemyFollow e);
-        float rand = Random.Range(0, benignAutoTriggerChange.y);
-        auto = auto || rand >= benignAutoTriggerChange.x;
+        float rand = Random.Range(0f, 1f);
+        auto = auto || rand <= benignAutoTriggerChange;
         triggerOnDetection = auto;
+        emptyIndicator.SetActive(prefab == null);
+        fullIndicator.SetActive(prefab != null);
+        available = prefab != null;
     }
 
     public void SteamDetected(SteamContainer container)
@@ -62,14 +68,21 @@ public class Interact_Box : Interactable
         {
             catDen.TakeCat();
             available = false;
+            boxLidClosed.SetActive(true);
+            boxLidOpen.SetActive(false);
         }
     }
 
     public void OpenBox(SteamContainer source)
     {
+        emptyIndicator.SetActive(true);
+        fullIndicator.SetActive(false);
         spawnedObject = Instantiate(spawnPrefab);
         spawnedObject.transform.position = spawnPoint.position;
         spawnedObject.transform.rotation = spawnPoint.rotation;
+        opened = true;
+        boxLidClosed.SetActive(false);
+        boxLidOpen.SetActive(true);
 
         EnemyFollow enemy;
         if (spawnedObject.TryGetComponent<EnemyFollow>(out enemy))

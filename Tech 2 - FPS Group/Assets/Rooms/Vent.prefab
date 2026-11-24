@@ -1722,7 +1722,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7344582353101303454}
-  - component: {fileID: 7965386288726001124}
   - component: {fileID: 194638030906220756}
   - component: {fileID: 1235683394118099376}
   m_Layer: 8
@@ -1753,20 +1752,6 @@ Transform:
   - {fileID: 7311186523867489991}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 89.992, z: 0}
---- !u!114 &7965386288726001124
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9216232127679899996}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 583ef108727321543b9720a3b00ebfd4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CatDen
-  target: {fileID: 7311186523867489991}
-  catFX: {fileID: 897510646273182369}
 --- !u!54 &194638030906220756
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1811,3 +1796,7 @@ MonoBehaviour:
   triggered:
     m_PersistentCalls:
       m_Calls: []
+  target: {fileID: 7311186523867489991}
+  catFX: {fileID: 897510646273182369}
+  singleUse: 0
+  denIsOpen: 0
