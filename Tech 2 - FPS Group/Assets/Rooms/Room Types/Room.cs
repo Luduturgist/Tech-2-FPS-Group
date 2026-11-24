@@ -117,7 +117,9 @@ public class Room : MonoBehaviour
                     range += weight.weight;
                 }
             }
-            int rand = Random.Range(0, range);
+            if (range == 0) return;
+
+            int rand = Random.Range(1, range);
 
             int count = 0;
             for (int w = 0; w < boxContents.Length; w++)

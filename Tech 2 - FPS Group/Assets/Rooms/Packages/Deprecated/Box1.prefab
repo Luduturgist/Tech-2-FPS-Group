@@ -68,7 +68,7 @@ MeshRenderer:
   m_Materials:
   - {fileID: 2100000, guid: dd40d8b518629bd47bc23783b34e2f37, type: 2}
   - {fileID: 2100000, guid: ca474ef725dc2e04987e6fef358e4ce6, type: 2}
-  - {fileID: 2100000, guid: 9115926f7dda1034d95d1ca5918e5869, type: 2}
+  - {fileID: 2100000, guid: a36c31f89cd568b48ba38d861ba692ac, type: 2}
   - {fileID: 2100000, guid: 70bf3edc349bf644e9113723d9184aac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -384,7 +384,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0035cfe50c893574092e5cf7014975d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact_Box
-  available: 1
+  available: 0
   destroyOnInteract: 0
   triggered:
     m_PersistentCalls:
@@ -1022,7 +1022,7 @@ PrefabInstance:
     - target: {fileID: 5158995499837532489, guid: df613486630b0244da177fd12adb2152, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9115926f7dda1034d95d1ca5918e5869, type: 2}
+      objectReference: {fileID: 2100000, guid: a36c31f89cd568b48ba38d861ba692ac, type: 2}
     - target: {fileID: 5158995499837532489, guid: df613486630b0244da177fd12adb2152, type: 3}
       propertyPath: 'm_Materials.Array.data[3]'
       value: 

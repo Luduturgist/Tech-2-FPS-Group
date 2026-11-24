@@ -1337,6 +1337,7 @@ MonoBehaviour:
   target: {fileID: 6461314659989455626}
   catFX: {fileID: 5488285683961913620}
   singleUse: 1
+  denIsOpen: 1
 --- !u!1 &4738047510320955377
 GameObject:
   m_ObjectHideFlags: 0
@@ -1509,12 +1510,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0035cfe50c893574092e5cf7014975d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact_Box
-  available: 1
+  available: 0
   destroyOnInteract: 0
   triggered:
     m_PersistentCalls:
       m_Calls: []
-  spawnPrefab: {fileID: 6598258091626692678, guid: 7f4c6216da359c9479e5a6c516c8ed5c, type: 3}
+  spawnPrefab: {fileID: 0}
   spawnPoint: {fileID: 6461314659989455626}
   detection: {fileID: 6334521597113227991}
   benignAutoTriggerChange: 0.2
