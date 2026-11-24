@@ -369,7 +369,6 @@ Transform:
   - {fileID: 6428579877718965651}
   - {fileID: 4003619899056569132}
   - {fileID: 814562114210437653}
-  - {fileID: 775116741915100683}
   - {fileID: 7933018645904200839}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -390,13 +389,13 @@ MonoBehaviour:
   triggered:
     m_PersistentCalls:
       m_Calls: []
-  spawnPrefab: {fileID: 6598258091626692678, guid: 7f4c6216da359c9479e5a6c516c8ed5c, type: 3}
+  spawnPrefab: {fileID: 0}
   spawnPoint: {fileID: 4003619899056569132}
   detection: {fileID: 4164767190361891569}
   benignAutoTriggerChange: 0.2
   boxLidClosed: {fileID: 2570890374360880146}
   boxLidOpen: {fileID: 3877214948241277166}
-  catDen: {fileID: 2504348917573636054}
+  catDen: {fileID: 8378847649553162547}
   emptyIndicator: {fileID: 5753513463285396888}
   fullIndicator: {fileID: 1289786877721448301}
 --- !u!54 &7815646826862489972
@@ -426,58 +425,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!1 &3337212209929103706
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 775116741915100683}
-  - component: {fileID: 2504348917573636054}
-  m_Layer: 8
-  m_Name: Cat Den
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &775116741915100683
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3337212209929103706}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1471113469971755993}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2504348917573636054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3337212209929103706}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc84229fbb17f0d44a4dc048e8187687, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interact_CatDen
-  available: 1
-  destroyOnInteract: 0
-  triggered:
-    m_PersistentCalls:
-      m_Calls: []
-  target: {fileID: 4003619899056569132}
-  catFX: {fileID: 2454121658897193266}
-  singleUse: 1
 --- !u!1 &3445081703477761175
 GameObject:
   m_ObjectHideFlags: 0
@@ -522,8 +469,9 @@ GameObject:
   - component: {fileID: 2528736429225772967}
   - component: {fileID: 3812142188645994230}
   - component: {fileID: 4164767190361891569}
+  - component: {fileID: 8378847649553162547}
   m_Layer: 9
-  m_Name: Detection
+  m_Name: Detection/Cat Den
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -635,6 +583,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteamDetector
   steamThreshold: 5
+--- !u!114 &8378847649553162547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6884732418631011014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc84229fbb17f0d44a4dc048e8187687, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interact_CatDen
+  available: 1
+  destroyOnInteract: 0
+  triggered:
+    m_PersistentCalls:
+      m_Calls: []
+  target: {fileID: 4003619899056569132}
+  catFX: {fileID: 2454121658897193266}
+  singleUse: 1
+  denIsOpen: 0
 --- !u!1 &8846736742050483308
 GameObject:
   m_ObjectHideFlags: 0

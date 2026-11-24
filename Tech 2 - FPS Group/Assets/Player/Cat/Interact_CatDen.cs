@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class Interact_CatDen : Interactable
 {
-    [SerializeField] Transform target;
+    public Transform target;
     [SerializeField] GameObject catFX;
     [SerializeField] bool singleUse = true;
-    [NonSerialized] public bool denIsOpen = false;
+    public bool denIsOpen = true;
 
     static List<Interact_CatDen> Dens = new List<Interact_CatDen>();
     Interact_CatDen interact;
@@ -15,7 +15,7 @@ public class Interact_CatDen : Interactable
 
     [NonSerialized] public bool hidingCat = false;
 
-    public bool CanTakeCat => !hidingCat && (!singleUse || !expended);
+    public bool CanTakeCat => denIsOpen && !hidingCat && (!singleUse || !expended);
 
 
     protected override void ProcessInteraction()
@@ -37,12 +37,11 @@ public class Interact_CatDen : Interactable
         {
             Dens.Add(this);
         }
-
     }
 
-    public static Vector3 FindClosestDen(Vector3 start)
+    public static Interact_CatDen FindClosestDen(Vector3 start)
     {
-        return RoomShell.CurrentRoom.contents.vent.target.position;
+        return RoomShell.CurrentRoom.contents.FindClosestDen(start);
 
         //Vector3 final = Vector3.positiveInfinity;
 
@@ -69,10 +68,11 @@ public class Interact_CatDen : Interactable
     {
         CatMovement foundCat;
 
-        if (other.attachedRigidbody != null && other.attachedRigidbody.TryGetComponent<CatMovement>(out foundCat))
+        if (CatMovement.TargetDen == this && other.attachedRigidbody != null && other.attachedRigidbody.TryGetComponent<CatMovement>(out foundCat))
         {
             foundCat.PickupCat();
             ShowHidingCat(true);
+            expended = true;
         }
     }
 

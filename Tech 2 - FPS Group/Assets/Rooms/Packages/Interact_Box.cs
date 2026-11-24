@@ -6,12 +6,12 @@ public class Interact_Box : Interactable
     [Header("Box Settings")]
 
     [SerializeField] GameObject spawnPrefab;
-    [SerializeField] Transform spawnPoint;
+    public Transform spawnPoint;
     [SerializeField] SteamDetector detection;
     [SerializeField] float benignAutoTriggerChange = 0.2f;
     [SerializeField] GameObject boxLidClosed;
     [SerializeField] GameObject boxLidOpen;
-    [SerializeField] Interact_CatDen catDen;
+    public Interact_CatDen catDen;
     [SerializeField] GameObject emptyIndicator;
     [SerializeField] GameObject fullIndicator;
 
@@ -23,14 +23,18 @@ public class Interact_Box : Interactable
     private void Start()
     {
         detection.Detected += SteamDetected;
-        DefineBoxContents(spawnPrefab);
+        //DefineBoxContents(spawnPrefab);
     }
 
     private void Update()
     {
-        if (opened && !catDen.expended)
+        if (catDen.hidingCat)
         {
-            available = focused != null && (catDen.CanTakeCat && PlayerCat.PlayerHeldCat.holdingCat);
+            available = true;
+        }
+        else if (opened && !catDen.expended)
+        {
+            available = catDen.CanTakeCat && PlayerCat.PlayerHeldCat.holdingCat;
         }
     }
 
@@ -77,12 +81,11 @@ public class Interact_Box : Interactable
     {
         emptyIndicator.SetActive(true);
         fullIndicator.SetActive(false);
-        spawnedObject = Instantiate(spawnPrefab);
-        spawnedObject.transform.position = spawnPoint.position;
-        spawnedObject.transform.rotation = spawnPoint.rotation;
+        spawnedObject = Instantiate(spawnPrefab, spawnPoint.position, spawnPoint.rotation);
         opened = true;
         boxLidClosed.SetActive(false);
         boxLidOpen.SetActive(true);
+        catDen.denIsOpen = true;
 
         EnemyFollow enemy;
         if (spawnedObject.TryGetComponent<EnemyFollow>(out enemy))

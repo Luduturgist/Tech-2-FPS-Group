@@ -32,7 +32,7 @@ public class RoomGenerator : MonoBehaviour
         ProcessGrid();
         PopulateRooms();
         GenerateDoors();
-        
+        InitializeRooms();
 
         //SpawnRoom(gri, 0);
         //SpawnRoom(new Vector2Int(0, 1), -1, arenaRooms[0]);
@@ -93,7 +93,7 @@ public class RoomGenerator : MonoBehaviour
         //Debug.Log(PlayerMovement.Instance.transform.position + " " + spawn.transform.position);
         PlayerMovement.Instance.transform.rotation = spawnRoom.playerSpawn.rotation;
         Transform catpos = spawnRoom.RandomCatSpawn();
-        CatMovement.ResetCat(catpos.position, true, catpos.position + catpos.forward, true);
+        CatMovement.ResetCat(catpos.position, true);
         Room.CurrentRoom = spawn.contents;
 
         roomParent.GetComponent<TerrainParent>().BakeNavigation();

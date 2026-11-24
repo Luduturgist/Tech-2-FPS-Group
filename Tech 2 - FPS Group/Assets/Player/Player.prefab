@@ -781,7 +781,7 @@ MonoBehaviour:
   maxSteam: 10
   startingSteam: -1
   drainSpeed_Base: 0.3
-  drainSpeed_Damaged: 1
+  drainSpeed_Damaged: 0.3
   depletedDamageInterval: 1
 --- !u!114 &9065806770121724886
 MonoBehaviour:
@@ -913,6 +913,10 @@ PrefabInstance:
       propertyPath: steam
       value: 
       objectReference: {fileID: 7118160946973718590}
+    - target: {fileID: 8610744413278858765, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: healInterval
+      value: 1.2
+      objectReference: {fileID: 0}
     - target: {fileID: 8610744413278858765, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: playerHealth
       value: 

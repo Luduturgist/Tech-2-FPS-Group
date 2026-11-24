@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SearchService;
@@ -26,6 +27,26 @@ public class Room : MonoBehaviour
     public virtual void RoomInit()
     {
         RandomizeBoxes();
+    }
+
+    public Interact_CatDen FindClosestDen(Vector3 start)
+    {
+        if (boxes.Length > 0)
+        {
+            Interact_CatDen closest = vent;
+            float closestDistance = Vector3.Distance(start, vent.transform.position);
+            foreach (Interact_Box box in boxes)
+            {
+                if (box.catDen.CanTakeCat && Vector3.Distance(start, box.spawnPoint.position) < closestDistance)
+                {
+                    closest = box.catDen;
+                }
+            }
+
+            return closest;
+        }
+
+        return vent;
     }
 
     public void OpenRoom()

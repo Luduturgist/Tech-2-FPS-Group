@@ -19,8 +19,9 @@ public class Interact_Door : Interactable
     [Header("References")]
     [SerializeField] GameObject unlockFX;
     [SerializeField] GameObject hazardFX;
-    [SerializeField] GameObject openMesh;
-    [SerializeField] GameObject closedMesh;
+    [SerializeField] GameObject openGO;
+    [SerializeField] GameObject closedGO;
+    [SerializeField] GameObject sealedGO;
 
     [NonSerialized] public RoomShell roomA;
     [NonSerialized] public RoomShell roomB;
@@ -35,6 +36,7 @@ public class Interact_Door : Interactable
     bool open = false;
     int hazards = 0;
     bool locked = false;
+    [SerializeField] Animator animator;
 
     public void DoorInit()
     {
@@ -88,10 +90,12 @@ public class Interact_Door : Interactable
     {
         if (hazards > 0 && !SteamContainer.PlayerSteam.DrainSteam(steamCost)) return;
 
-        closedMesh.SetActive(false);
-        openMesh.SetActive(true);
+        closedGO.SetActive(false);
+        sealedGO.SetActive(false);
+        openGO.SetActive(true);
         open = true;
         available = false;
+        animator.SetBool("Open", true);
         
         StartCoroutine(DelayClose());
         if (!IsEdge)
@@ -104,14 +108,21 @@ public class Interact_Door : Interactable
     IEnumerator DelayClose()
     {
         yield return new WaitForSeconds(openTimer);
+        animator.SetBool("Open", false);
+        openGO.SetActive(false);
+        closedGO.SetActive(true);
+    }
+
+    public void SealDoor()
+    {
         CloseDoor();
     }
 
     public void CloseDoor(bool init = false)
     {
-        closedMesh.SetActive(true);
-        openMesh.SetActive(false);
+        sealedGO.SetActive(true);
         open = false;
+        
         available = !locked;
 
         if (!roomA || !roomB || init) return;

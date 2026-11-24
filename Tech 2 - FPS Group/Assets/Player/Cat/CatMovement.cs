@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.AI;
-using static UnityEditor.PlayerSettings;
 
 public class CatMovement : MonoBehaviour
 {
@@ -10,6 +9,7 @@ public class CatMovement : MonoBehaviour
     NavMeshAgent nav;
 
     static CatMovement localCat;
+    public static Interact_CatDen TargetDen = null;
 
     private void Start()
     {
@@ -17,20 +17,23 @@ public class CatMovement : MonoBehaviour
         localCat = this;
     }
 
-    public static void ResetCat(Vector3 pos, bool overrideDestination = false, Vector3 destination = new Vector3(), bool freezeCat = false)
+    public static void ResetCat(Vector3 pos, bool freezeCat = false)
     {
-        if (!overrideDestination)
-        {
-            destination = Interact_CatDen.FindClosestDen(pos);
-        }
+        Interact_CatDen den = Interact_CatDen.FindClosestDen(pos);
+        Vector3 destination;
         
-        if (destination == pos)
+        if (den != null)
+        {
+            destination = den.target.position;
+            TargetDen = den;
+        }
+        else
         {
             destination = pos + PlayerMovement.Instance.rootPivot.forward * -10;
         }
 
         localCat.nav.enabled = !freezeCat;
-        localCat.SpawnCat(pos, destination, !freezeCat);
+        localCat.SpawnCat(pos, freezeCat ? pos : destination, !freezeCat);
     }
 
     void SpawnCat(Vector3 pos, Vector3 target, bool setDestination = true)
@@ -60,5 +63,6 @@ public class CatMovement : MonoBehaviour
     public void PickupCat()
     {
         gameObject.SetActive(false);
+        TargetDen = null;
     }
 }
