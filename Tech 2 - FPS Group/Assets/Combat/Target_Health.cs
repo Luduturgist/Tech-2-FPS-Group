@@ -8,7 +8,7 @@ public class Target_Health : CombatTarget
     [SerializeField] float maxHealth = 5;
     [SerializeField] GameObject deathDrop;
 
-    private void Start()
+    protected override void Start()
     {
         health = maxHealth;
     }

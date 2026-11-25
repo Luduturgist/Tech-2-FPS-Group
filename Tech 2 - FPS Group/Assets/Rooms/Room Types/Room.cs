@@ -107,6 +107,14 @@ public class Room : MonoBehaviour
     {
         if (boxContents.Length == 0 || boxes.Length == 0) return;
 
+        Interact_Box[] randomBoxes = boxes;
+        for (int i = boxes.Length - 1; i > 0; i--)
+        {
+            int randomIndex = Random.Range(0, i + 1);
+
+            (randomBoxes[i], randomBoxes[randomIndex]) = (randomBoxes[randomIndex], randomBoxes[i]);
+        }
+
         for (int i = 0; i < boxes.Length; i++)
         {
             int range = 0;

@@ -6,10 +6,12 @@ public class Firing_Turret : FiringObject
     [SerializeField] CombatTarget target;
     [SerializeField] float fireRate = 1;
     [SerializeField] EnemyFollow enemy;
+    [SerializeField] float range = 10;
 
     float firingTimer = 0;
 
     public bool active = false;
+    bool InRange => target != null && Vector3.Distance(target.aimTarget.position, transform.position) <= range;
 
 
     protected override void Start()
@@ -21,9 +23,16 @@ public class Firing_Turret : FiringObject
             pivot = transform;
         }
 
-        if (target == null && enemy != null)
+        if (target == null)
         {
-            target = enemy.target;
+            if (enemy != null)
+            {
+                target = enemy.target;
+            }
+            else
+            {
+                target = PlayerMovement.Instance.GetComponent<CombatTarget>();
+            }
         }
     }
 
@@ -37,19 +46,37 @@ public class Firing_Turret : FiringObject
 
     void ProcessFire(float delta)
     {
-        pivot.LookAt(target.aimTarget.position - firingSource.position + pivot.position);
+        if (target == null) return;
+
+        if (InRange)
+        {
+            pivot.LookAt(target.aimTarget.position - firingSource.position + pivot.position);
+        }
+
 
         firingTimer -= delta;
 
         if (firingTimer <= 0)
         {
-            firingTimer += fireRate;
-            ObjectFire();
+            if (InRange)
+            {
+                firingTimer += fireRate;
+                ObjectFire();
+            }
+            else
+            {
+                firingTimer = 0;
+            }
         }
     }
 
     public void ToggleActive(bool active)
     {
         active = this.active;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.DrawWireSphere(transform.position, range);
     }
 }

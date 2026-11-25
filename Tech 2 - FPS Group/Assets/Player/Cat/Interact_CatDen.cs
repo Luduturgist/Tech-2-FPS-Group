@@ -8,14 +8,14 @@ public class Interact_CatDen : Interactable
     [SerializeField] GameObject catFX;
     [SerializeField] bool singleUse = true;
     public bool denIsOpen = true;
+    public Action RecievedCat;
 
     static List<Interact_CatDen> Dens = new List<Interact_CatDen>();
-    Interact_CatDen interact;
     [NonSerialized] public bool expended = false;
 
     [NonSerialized] public bool hidingCat = false;
 
-    public bool CanTakeCat => denIsOpen && !hidingCat && (!singleUse || !expended);
+    public bool CanTakeCat => denIsOpen && !hidingCat && !expended;
 
 
     protected override void ProcessInteraction()
@@ -27,12 +27,10 @@ public class Interact_CatDen : Interactable
     {
         PlayerCat.PlayerHeldCat.PickupCat();
         ShowHidingCat(false);
-        expended = true;
     }
 
     private void Start()
     {
-        interact = GetComponent<Interact_CatDen>();
         if (denIsOpen)
         {
             Dens.Add(this);
@@ -71,15 +69,21 @@ public class Interact_CatDen : Interactable
         if (CatMovement.TargetDen == this && other.attachedRigidbody != null && other.attachedRigidbody.TryGetComponent<CatMovement>(out foundCat))
         {
             foundCat.PickupCat();
-            ShowHidingCat(true);
-            expended = true;
+            StashCat();
         }
+    }
+
+    public void StashCat()
+    {
+        ShowHidingCat(true);
+        expended = singleUse;
+        RecievedCat?.Invoke();
     }
 
     public void ShowHidingCat(bool value)
     {
         catFX.SetActive(value);
         hidingCat = value;
-        interact.available = value;
+        available = value;
     }
 }

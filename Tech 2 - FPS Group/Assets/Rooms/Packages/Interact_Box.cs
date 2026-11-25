@@ -1,3 +1,4 @@
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using static Unity.VisualScripting.Member;
 
@@ -20,26 +21,28 @@ public class Interact_Box : Interactable
     GameObject spawnedObject;
     bool opened = false;
 
-    private void Start()
+    private void Awake()
     {
         detection.Detected += SteamDetected;
+        catDen.RecievedCat += CatGet;
         //DefineBoxContents(spawnPrefab);
     }
 
-    private void Update()
+    void CatGet()
     {
-        if (catDen.hidingCat)
-        {
-            available = true;
-        }
-        else if (opened && !catDen.expended)
-        {
-            available = catDen.CanTakeCat && PlayerCat.PlayerHeldCat.holdingCat;
-        }
+        emptyIndicator.SetActive(false);
+        fullIndicator.SetActive(true);
+        available = true;
     }
 
     public void DefineBoxContents(GameObject prefab)
     {
+        if (prefab.TryGetComponent<CatMovement> (out CatMovement c))
+        {
+            CatSpawn();
+            return;
+        }
+
         spawnPrefab = prefab;
 
         bool auto = prefab.TryGetComponent<EnemyFollow>(out EnemyFollow e);
@@ -49,6 +52,14 @@ public class Interact_Box : Interactable
         emptyIndicator.SetActive(prefab == null);
         fullIndicator.SetActive(prefab != null);
         available = prefab != null;
+    }
+
+    void CatSpawn()
+    {
+        opened = true;
+        boxLidClosed.SetActive(false);
+        boxLidOpen.SetActive(true);
+        catDen.StashCat();
     }
 
     public void SteamDetected(SteamContainer container)
@@ -74,6 +85,9 @@ public class Interact_Box : Interactable
             available = false;
             boxLidClosed.SetActive(true);
             boxLidOpen.SetActive(false);
+            emptyIndicator.SetActive(true);
+            fullIndicator.SetActive(false);
+            opened = false;
         }
     }
 
@@ -81,8 +95,8 @@ public class Interact_Box : Interactable
     {
         emptyIndicator.SetActive(true);
         fullIndicator.SetActive(false);
-        spawnedObject = Instantiate(spawnPrefab, spawnPoint.position, spawnPoint.rotation);
         opened = true;
+        spawnedObject = Instantiate(spawnPrefab, spawnPoint.position, spawnPoint.rotation);
         boxLidClosed.SetActive(false);
         boxLidOpen.SetActive(true);
         catDen.denIsOpen = true;

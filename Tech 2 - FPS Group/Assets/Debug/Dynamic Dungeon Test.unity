@@ -253,6 +253,18 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4786909731663179845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4786909731663179845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4786909731663179845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5393360136481480631, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: steam
       value: 
@@ -473,7 +485,7 @@ MonoBehaviour:
   roomParent: {fileID: 1820528378}
   doorPrefab: {fileID: 2642835235733193682, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
   doorParent: {fileID: 1559077101}
-  startingRoom: {fileID: 1864912905714205509, guid: 0e73c9540c387764db9e6293a3817ae6, type: 3}
+  startingRoom: {fileID: 3946876229336846588, guid: 191419796ffbd1943a03b4c1853597bb, type: 3}
 --- !u!1 &1559077100
 GameObject:
   m_ObjectHideFlags: 0

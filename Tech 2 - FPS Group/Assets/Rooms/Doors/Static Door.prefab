@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8609456608084313930
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2642835235733193682, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_Name
+      value: Static Door
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676273747104700418, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.3180885
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676273747104700418, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.7328596
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676273747104700418, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -18.62043
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676273747104700418, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676273747104700418, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676273747104700418, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.00000023841855
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676273747104700418, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676273747104700418, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676273747104700418, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676273747104700418, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2642835235733193682, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8336592360692549309}
+  m_SourcePrefab: {fileID: 100100000, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+--- !u!1 &1827115375118208804 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7935862523366082670, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+  m_PrefabInstance: {fileID: 8609456608084313930}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2226375089596476213 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7610876055174016127, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+  m_PrefabInstance: {fileID: 8609456608084313930}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3762108036745477907 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4850199193775143001, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+  m_PrefabInstance: {fileID: 8609456608084313930}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5912736938763163638 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2698973119654023356, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+  m_PrefabInstance: {fileID: 8609456608084313930}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6041530034458592408 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2642835235733193682, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+  m_PrefabInstance: {fileID: 8609456608084313930}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8336592360692549309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6041530034458592408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99ba343194f105b4a90117cbe84efddb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door_Static
+  available: 1
+  destroyOnInteract: 0
+  triggered:
+    m_PersistentCalls:
+      m_Calls: []
+  steamCost: 1
+  openTimer: 1.2
+  unlockFX: {fileID: 6680258912652917477}
+  hazardFX: {fileID: 3762108036745477907}
+  openGO: {fileID: 1827115375118208804}
+  closedGO: {fileID: 2226375089596476213}
+  sealedGO: {fileID: 5912736938763163638}
+  IndicatorA:
+    lockIndicator: {fileID: 0}
+    hazardIndicator: {fileID: 0}
+  IndicatorB:
+    lockIndicator: {fileID: 0}
+    hazardIndicator: {fileID: 0}
+  animator: {fileID: 6379940180960784492}
+  RoomA: {fileID: 0}
+  RoomB: {fileID: 0}
+--- !u!95 &6379940180960784492 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 3454532361971693350, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+  m_PrefabInstance: {fileID: 8609456608084313930}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6680258912652917477 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3156991719142145455, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+  m_PrefabInstance: {fileID: 8609456608084313930}
+  m_PrefabAsset: {fileID: 0}

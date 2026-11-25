@@ -15,6 +15,7 @@ public class CatMovement : MonoBehaviour
     {
         nav = GetComponent<NavMeshAgent>();
         localCat = this;
+        gameObject.SetActive(false);
     }
 
     public static void ResetCat(Vector3 pos, bool freezeCat = false)

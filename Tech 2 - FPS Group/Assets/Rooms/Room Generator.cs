@@ -92,8 +92,8 @@ public class RoomGenerator : MonoBehaviour
         PlayerMovement.Instance.GetComponent<Rigidbody>().position = spawnRoom.playerSpawn.position;
         //Debug.Log(PlayerMovement.Instance.transform.position + " " + spawn.transform.position);
         PlayerMovement.Instance.transform.rotation = spawnRoom.playerSpawn.rotation;
-        Transform catpos = spawnRoom.RandomCatSpawn();
-        CatMovement.ResetCat(catpos.position, true);
+        //Transform catpos = spawnRoom.RandomCatSpawn();
+        //CatMovement.ResetCat(catpos.position, true);
         Room.CurrentRoom = spawn.contents;
 
         roomParent.GetComponent<TerrainParent>().BakeNavigation();
@@ -245,9 +245,12 @@ public class RoomGenerator : MonoBehaviour
         GameObject spawn = Instantiate(prefab, shell.transform);
         Room roomInstance = spawn.GetComponent<Room>();
 
-        int rot = Random.Range(0, 3) * 90;
-        
-        spawn.transform.eulerAngles = new Vector3(0, rot, 0);
+        if (!roomInstance.TryGetComponent<Room_Elevator>(out Room_Elevator e))
+        {
+            int rot = Random.Range(0, 3) * 90;
+
+            spawn.transform.eulerAngles = new Vector3(0, rot, 0);
+        }
         shell.contents = roomInstance;
     }
 }

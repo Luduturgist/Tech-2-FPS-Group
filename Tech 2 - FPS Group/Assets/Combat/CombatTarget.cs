@@ -6,9 +6,9 @@ abstract public class CombatTarget : MonoBehaviour
 {
     [Header("Combat Target")]
     public UnityEvent<int> DamageEvent;
-    public Transform aimTarget { get; private set; }
+    public Transform aimTarget;
 
-    private void Start()
+    protected virtual void Start()
     {
         if (aimTarget == null)
         {

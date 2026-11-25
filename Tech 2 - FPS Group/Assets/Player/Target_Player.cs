@@ -20,8 +20,9 @@ public class Target_Player : CombatTarget
     int health;
     public bool damaged { get { return health < maxHealth; } }
 
-    void Start()
+    protected override void Start()
     {
+        base.Start();
         health = maxHealth;
     }
 

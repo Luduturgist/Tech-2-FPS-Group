@@ -8,7 +8,7 @@ public class Target_Enemy : CombatTarget
     int health;
     EnemyFollow enemy;
 
-    void Start()
+    protected override void Start()
     {
         health = maxHealth;
         enemy = GetComponent<EnemyFollow>();
