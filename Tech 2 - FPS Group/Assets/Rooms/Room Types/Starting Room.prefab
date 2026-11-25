@@ -83,6 +83,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: Box 2 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7188142915965508081}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UnlockRoom
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Room_Spawn, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -155,6 +183,34 @@ PrefabInstance:
     - target: {fileID: 4055441744832113307, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: m_Name
       value: Box 2 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7188142915965508081}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UnlockRoom
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Room_Spawn, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -322,7 +378,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b311e9919ff33db49aaac0693c3ee2cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room_Spawn
-  doors: []
   arena: 0
   boxes:
   - {fileID: 1223822217430425891}
@@ -400,6 +455,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: Box 2 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7188142915965508081}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UnlockRoom
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Room_Spawn, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -473,6 +556,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: Box 2
       objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7188142915965508081}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UnlockRoom
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Room_Spawn, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -545,6 +656,34 @@ PrefabInstance:
     - target: {fileID: 4055441744832113307, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: m_Name
       value: Box 2 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7188142915965508081}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UnlockRoom
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Room_Spawn, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

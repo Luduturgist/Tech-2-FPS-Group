@@ -45,7 +45,7 @@ public class RoomGenerator : MonoBehaviour
     {
         foreach (RoomShell shell in gridMatrix)
         {
-            shell.contents.RoomInit();
+            shell.ShellInit();
         }
     }
 

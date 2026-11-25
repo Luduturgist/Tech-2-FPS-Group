@@ -38,6 +38,26 @@ public class Interact_Door : Interactable
     bool locked = false;
     [SerializeField] Animator animator;
 
+    void Update()
+    {
+
+        if (open)
+        {
+            float distanceToA = (PlayerMovement.Instance.transform.position - roomA.transform.position).magnitude;
+            float distanceToB = (PlayerMovement.Instance.transform.position - roomB.transform.position).magnitude;
+
+            if (distanceToA < distanceToB)
+            {
+                RoomShell.CurrentRoom = roomA;
+            }
+            else if (distanceToB < distanceToA)
+            {
+                RoomShell.CurrentRoom = roomB;
+            }
+        }
+        
+    }
+
     public void DoorInit()
     {
         //available = !locked;
@@ -70,8 +90,8 @@ public class Interact_Door : Interactable
     public void LockDoor(bool locking = true)
     {
         locked = locking;
-        available = !locking;
-        unlockFX.SetActive(!locking);
+        available = !locking && !IsEdge;
+        unlockFX.SetActive(!locking && !IsEdge);
     }
 
     protected override void ProcessInteraction()

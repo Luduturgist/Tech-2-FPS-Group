@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
@@ -15,7 +16,7 @@ public class Room : MonoBehaviour
 
     [Header("Room")]
     //[SerializeField] RoomType roomType;
-    [SerializeField] Interact_Door[] doors;
+    [NonSerialized] public Interact_Door[] doors;
     [SerializeField] bool arena = false;
     [SerializeField] Interact_Box[] boxes;
     [SerializeField] SpawnWeights[] boxContents;
@@ -110,7 +111,7 @@ public class Room : MonoBehaviour
         Interact_Box[] randomBoxes = boxes;
         for (int i = boxes.Length - 1; i > 0; i--)
         {
-            int randomIndex = Random.Range(0, i + 1);
+            int randomIndex = UnityEngine.Random.Range(0, i + 1);
 
             (randomBoxes[i], randomBoxes[randomIndex]) = (randomBoxes[randomIndex], randomBoxes[i]);
         }
@@ -127,7 +128,7 @@ public class Room : MonoBehaviour
             }
             if (range == 0) return;
 
-            int rand = Random.Range(1, range);
+            int rand = UnityEngine.Random.Range(1, range);
 
             int count = 0;
             for (int w = 0; w < boxContents.Length; w++)

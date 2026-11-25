@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using UnityEngine;
 
@@ -11,6 +12,12 @@ public class RoomShell : MonoBehaviour
 
     public Room contents;
     public static RoomShell CurrentRoom;
+
+    public void ShellInit()
+    {
+        contents.doors = Doors.Values.ToArray();
+        contents.RoomInit();
+    }
 
     public void RoomOpenTrigger()
     {

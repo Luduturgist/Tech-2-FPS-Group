@@ -840,10 +840,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2252667628398494646}
     - target: {fileID: 8193070892025925684, guid: 53f0cda0975d82942826e71266e75cb0, type: 3}
-      propertyPath: parentRoom
-      value: 
-      objectReference: {fileID: 201148175160963705}
-    - target: {fileID: 8193070892025925684, guid: 53f0cda0975d82942826e71266e75cb0, type: 3}
       propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
       value: 0
       objectReference: {fileID: 0}
@@ -1138,6 +1134,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8553043215216860802, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
+      propertyPath: boxes.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553043215216860802, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
+      propertyPath: 'boxes.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1963316166655810796}
+    - target: {fileID: 8553043215216860802, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
+      propertyPath: 'boxes.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6927625168440555703}
+    - target: {fileID: 8553043215216860802, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
+      propertyPath: 'boxes.Array.data[2]'
+      value: 
+      objectReference: {fileID: 4103639011973632060}
+    - target: {fileID: 8553043215216860802, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
+      propertyPath: 'boxes.Array.data[3]'
+      value: 
+      objectReference: {fileID: 4103639011973632060}
     - target: {fileID: 9158896305337271583, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
       propertyPath: m_Name
       value: Safe Room 1
@@ -1146,8 +1162,7 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 8553043215216860802, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7851510969981230694, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
@@ -1174,65 +1189,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7851510969981230694, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4834919604364392376}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9158896305337271583, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 201148175160963705}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
 --- !u!4 &724310298876926012 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7851510969981230694, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
   m_PrefabInstance: {fileID: 7420647689440134746}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1864912905714205509 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9158896305337271583, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
-  m_PrefabInstance: {fileID: 7420647689440134746}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &201148175160963705
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1864912905714205509}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b311e9919ff33db49aaac0693c3ee2cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Room_Spawn
-  doors: []
-  arena: 0
-  boxes:
-  - {fileID: 1963316166655810796}
-  - {fileID: 4103639011973632060}
-  - {fileID: 6927625168440555703}
-  boxContents:
-  - prefab: {fileID: 7887424761773610241, guid: 2fcb2a8578f992e4dbeeeab2abff6665, type: 3}
-    weight: 2
-    maxInstances: 2
-  - prefab: {fileID: 6598258091626692678, guid: 7f4c6216da359c9479e5a6c516c8ed5c, type: 3}
-    weight: 5
-    maxInstances: 2
-  vent: {fileID: 7461803391892067171}
-  catSpawn:
-  - {fileID: 5341597451767887426}
-  - {fileID: 5170076242891417038}
-  - {fileID: 8406875952422975797}
-  - {fileID: 7722160295214005311}
-  - {fileID: 4903041439272810160}
-  playerSpawn: {fileID: 2935065912646691104}
---- !u!114 &7461803391892067171 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 105493086883222841, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
-  m_PrefabInstance: {fileID: 7420647689440134746}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc84229fbb17f0d44a4dc048e8187687, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interact_Vent
 --- !u!1001 &7835083606140953689
 PrefabInstance:
   m_ObjectHideFlags: 0
