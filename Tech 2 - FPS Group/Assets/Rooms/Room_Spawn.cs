@@ -11,9 +11,4 @@ public class Room_Spawn : Room
         int rand = Random.Range(0, catSpawn.Length - 1);
         return catSpawn[rand];
     }
-
-    public void StartGame()
-    {
-
-    }
 }
