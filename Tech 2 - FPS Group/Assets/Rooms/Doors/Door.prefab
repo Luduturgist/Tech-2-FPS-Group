@@ -118,12 +118,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1736495357776876730}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5713170224138319667}
+  m_Father: {fileID: 7705886575168107415}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1193554622341881654
 BoxCollider:
@@ -391,6 +391,8 @@ MonoBehaviour:
   openGO: {fileID: 7935862523366082670}
   closedGO: {fileID: 7610876055174016127}
   sealedGO: {fileID: 2698973119654023356}
+  openedMat: {fileID: 2100000, guid: 49122cbbdd5d16643996f294493064b6, type: 2}
+  signalMesh: {fileID: 6405965955358115628}
   IndicatorA:
     lockIndicator: {fileID: 0}
     hazardIndicator: {fileID: 0}
@@ -476,7 +478,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3106013890235972938}
   - {fileID: 6096191666355276569}
   m_Father: {fileID: 3676273747104700418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -815,7 +816,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 49122cbbdd5d16643996f294493064b6, type: 2}
+  - {fileID: 2100000, guid: ca474ef725dc2e04987e6fef358e4ce6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1436,6 +1437,7 @@ Transform:
   - {fileID: 4193207660520276083}
   - {fileID: 112791572077734545}
   - {fileID: 6140357288115976464}
+  - {fileID: 3106013890235972938}
   m_Father: {fileID: 3676273747104700418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7935862523366082670

@@ -1105,10 +1105,6 @@ PrefabInstance:
       value: -1.571
       objectReference: {fileID: 0}
     - target: {fileID: 8553043215216860802, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
-      propertyPath: vent
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8553043215216860802, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
       propertyPath: arena
       value: 1
       objectReference: {fileID: 0}

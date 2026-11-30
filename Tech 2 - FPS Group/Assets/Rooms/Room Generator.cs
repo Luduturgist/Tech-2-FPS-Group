@@ -94,7 +94,6 @@ public class RoomGenerator : MonoBehaviour
         PlayerMovement.Instance.transform.rotation = spawnRoom.playerSpawn.rotation;
         //Transform catpos = spawnRoom.RandomCatSpawn();
         //CatMovement.ResetCat(catpos.position, true);
-        Room.CurrentRoom = spawn.contents;
 
         roomParent.GetComponent<TerrainParent>().BakeNavigation();
         foreach (RoomShell shell in gridMatrix)

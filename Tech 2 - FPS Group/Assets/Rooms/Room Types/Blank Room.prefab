@@ -273,10 +273,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d8e6c8d34d198045905577d7f0493ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  doors: []
   arena: 0
-  boxes:
-  - {fileID: 0}
+  boxes: []
   boxContents: []
   vent: {fileID: 105493086883222841}
 --- !u!1001 &1175666995629995145

@@ -17,6 +17,6 @@ public class DeathUI : MonoBehaviour
 
     public void RespawnButton()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(PlayerMovement.lastScene);
     }
 }

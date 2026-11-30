@@ -52,12 +52,14 @@ public class PlayerCat : MonoBehaviour
     public void PickupCat()
     {
         UpdateCat(true);
+        RoomShell.CurrentRoom.contents.LockDoors(false);
     }
 
     public void DropCat()
     {
         UpdateCat(false);
         CatMovement.ResetCat(PlayerMovement.Instance.transform.position);
+        RoomShell.CurrentRoom.contents.LockDoors();
     }
 
     void UpdateCat(bool value)

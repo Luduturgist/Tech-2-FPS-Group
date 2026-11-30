@@ -1,7 +1,5 @@
-using NUnit.Framework;
 using System;
 using System.Collections;
-using System.Security;
 using UnityEngine;
 
 [System.Serializable] public struct RoomIndicators
@@ -22,6 +20,8 @@ public class Interact_Door : Interactable
     [SerializeField] GameObject openGO;
     [SerializeField] GameObject closedGO;
     [SerializeField] GameObject sealedGO;
+    [SerializeField] Material openedMat;
+    [SerializeField] MeshRenderer signalMesh;
 
     [NonSerialized] public RoomShell roomA;
     [NonSerialized] public RoomShell roomB;
@@ -40,28 +40,26 @@ public class Interact_Door : Interactable
 
     void Update()
     {
-
         if (open)
         {
             float distanceToA = (PlayerMovement.Instance.transform.position - roomA.transform.position).magnitude;
             float distanceToB = (PlayerMovement.Instance.transform.position - roomB.transform.position).magnitude;
 
-            if (distanceToA < distanceToB)
+            if (distanceToA <= distanceToB)
             {
                 RoomShell.CurrentRoom = roomA;
             }
-            else if (distanceToB < distanceToA)
+            else
             {
                 RoomShell.CurrentRoom = roomB;
             }
         }
-        
     }
 
     public void DoorInit()
     {
         //available = !locked;
-        CloseDoor(true);
+        SealDoor(true);
         unlockFX.SetActive(!locked && !IsEdge);
         //Debug.Log(!IsEdge);
         available = !locked && !IsEdge;
@@ -92,6 +90,7 @@ public class Interact_Door : Interactable
         locked = locking;
         available = !locking && !IsEdge;
         unlockFX.SetActive(!locking && !IsEdge);
+        TryCloseDoor();
     }
 
     protected override void ProcessInteraction()
@@ -116,6 +115,7 @@ public class Interact_Door : Interactable
         open = true;
         available = false;
         animator.SetBool("Open", true);
+
         
         StartCoroutine(DelayClose());
         if (!IsEdge)
@@ -128,21 +128,29 @@ public class Interact_Door : Interactable
     IEnumerator DelayClose()
     {
         yield return new WaitForSeconds(openTimer);
+        TryCloseDoor();
+    }
+
+    public void TryCloseDoor()
+    {
+        if (!open) return;
+
         animator.SetBool("Open", false);
         openGO.SetActive(false);
         closedGO.SetActive(true);
+        signalMesh.material = openedMat;
+        open = false;
+        available = false;
     }
 
-    public void SealDoor()
+    public void AnimatorClosed()
     {
-        CloseDoor();
+        SealDoor();
     }
 
-    public void CloseDoor(bool init = false)
+    public void SealDoor(bool init = false)
     {
         sealedGO.SetActive(true);
-        open = false;
-        
         available = !locked;
 
         if (!roomA || !roomB || init) return;
@@ -155,11 +163,10 @@ public class Interact_Door : Interactable
             roomB.gameObject.SetActive(false);
             RoomShell.CurrentRoom = roomA;
         }
-        else if (distanceToB < distanceToA)
+        else
         {
             roomA.gameObject.SetActive(false);
             RoomShell.CurrentRoom = roomB;
         }
-
     }
 }

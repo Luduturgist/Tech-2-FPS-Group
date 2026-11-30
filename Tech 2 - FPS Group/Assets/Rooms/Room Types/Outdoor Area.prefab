@@ -955,6 +955,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 754459179512756816}
+  - component: {fileID: 2838832159858894414}
   m_Layer: 0
   m_Name: Outdoor Area
   m_TagString: Untagged
@@ -979,6 +980,18 @@ Transform:
   - {fileID: 2308886695229267740}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2838832159858894414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2281942951650070794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 267c1aa8fac14dd4da6d41bf049c7a6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WinObject
 --- !u!1 &2444024508028963512
 GameObject:
   m_ObjectHideFlags: 0
@@ -4064,6 +4077,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9014578566717444996}
     m_Modifications:
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2838832159858894414}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerWin
+      objectReference: {fileID: 0}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WinObject, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2642835235733193682, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
       propertyPath: m_Name
       value: Door (1)
@@ -4250,6 +4291,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9014578566717444996}
     m_Modifications:
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2838832159858894414}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerWin
+      objectReference: {fileID: 0}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WinObject, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 342376492501979906, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2642835235733193682, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
       propertyPath: m_Name
       value: Door

@@ -91,7 +91,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &29414183810916172
 Transform:
   m_ObjectHideFlags: 0
@@ -871,7 +871,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1653327626958773328
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1889,6 +1889,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.026
       objectReference: {fileID: 0}
+    - target: {fileID: 6770112476333906005, guid: 0167ebc89a7c81c498f8b9606906ce29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.56
+      objectReference: {fileID: 0}
     - target: {fileID: 8744373441952379001, guid: 0167ebc89a7c81c498f8b9606906ce29, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1957,7 +1961,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 735061710446694982, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: dimThreshold
-      value: 3
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 735061710446694982, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: dimMultiplier
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 735061710446694982, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: cutoffThreshold
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 798145277933916685, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2007,18 +2019,46 @@ PrefabInstance:
       propertyPath: ammoText
       value: 
       objectReference: {fileID: 6253394636832265149}
+    - target: {fileID: 4606622223222669166, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: m_Intensity
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4993345830180840348, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 4993345830180840348, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.604
+      objectReference: {fileID: 0}
+    - target: {fileID: 4993345830180840348, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.667
+      objectReference: {fileID: 0}
     - target: {fileID: 5993963337216425379, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: followUI
       value: 
       objectReference: {fileID: 3788776007665954922}
     - target: {fileID: 6708977058722716354, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: maxSpeed
+      value: 6.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6708977058722716354, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: blackScreen
       value: 
       objectReference: {fileID: 6533981076989005165}
+    - target: {fileID: 6783512538209474808, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: m_Intensity
+      value: 0.29
+      objectReference: {fileID: 0}
     - target: {fileID: 7011408382320978178, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: steamBar
       value: 
       objectReference: {fileID: 4742510038358505304}
+    - target: {fileID: 7011408382320978178, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: healInterval
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 7076030291046564886, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: 'cracks.Array.data[0]'
       value: 
@@ -2033,7 +2073,15 @@ PrefabInstance:
       objectReference: {fileID: 9169879101906613852}
     - target: {fileID: 7118160946973718590, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: startingSteam
-      value: 6
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7118160946973718590, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: drainSpeed_Base
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7118160946973718590, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: drainSpeed_Damaged
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 8970353843954766747, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: m_Name

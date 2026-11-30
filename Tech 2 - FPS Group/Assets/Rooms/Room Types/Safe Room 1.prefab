@@ -840,6 +840,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2252667628398494646}
     - target: {fileID: 8193070892025925684, guid: 53f0cda0975d82942826e71266e75cb0, type: 3}
+      propertyPath: parentRoom
+      value: 
+      objectReference: {fileID: 1173729475003144408}
+    - target: {fileID: 8193070892025925684, guid: 53f0cda0975d82942826e71266e75cb0, type: 3}
       propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
       value: 0
       objectReference: {fileID: 0}
@@ -1196,6 +1200,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7851510969981230694, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
   m_PrefabInstance: {fileID: 7420647689440134746}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1173729475003144408 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8553043215216860802, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
+  m_PrefabInstance: {fileID: 7420647689440134746}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d8e6c8d34d198045905577d7f0493ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room
 --- !u!1001 &7835083606140953689
 PrefabInstance:
   m_ObjectHideFlags: 0

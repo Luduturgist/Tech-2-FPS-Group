@@ -5456,6 +5456,7 @@ MonoBehaviour:
   DamageEvent:
     m_PersistentCalls:
       m_Calls: []
+  aimTarget: {fileID: 0}
 --- !u!65 &614056924
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5716,11 +5717,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6f0092ba0e89104e9a8c579f2b0bac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact_Refill
+  available: 1
+  destroyOnInteract: 0
   triggered:
     m_PersistentCalls:
       m_Calls: []
-  available: 1
-  destroyOnInteract: 0
   amount: 1
 --- !u!1 &892887883
 GameObject:
@@ -5812,6 +5813,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 892887883}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &930892544 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3492020366747231776, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
+  m_PrefabInstance: {fileID: 4707078100677921343}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77711642e04599f4489f4363ca3be680, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Target_Player
 --- !u!1 &1002793726
 GameObject:
   m_ObjectHideFlags: 0
@@ -5941,6 +5953,7 @@ MonoBehaviour:
   DamageEvent:
     m_PersistentCalls:
       m_Calls: []
+  aimTarget: {fileID: 0}
 --- !u!54 &1002793732
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6098,11 +6111,13 @@ MonoBehaviour:
   projectile: {fileID: 11400000, guid: 60e5c1c1a74bd2f4b8058803a7920242, type: 2}
   firingSource: {fileID: 1931905965}
   muzzlePos: {fileID: 1931905965}
-  pivot: {fileID: 0}
-  target: {fileID: 1888174058}
+  pivot: {fileID: 1139918332}
+  target: {fileID: 930892544}
   fireRate: 1
   enemy: {fileID: 0}
-  active: 0
+  range: 10
+  rotationSpeed: 5
+  active: 1
 --- !u!1 &1141630678
 GameObject:
   m_ObjectHideFlags: 0
@@ -6401,6 +6416,7 @@ MonoBehaviour:
   DamageEvent:
     m_PersistentCalls:
       m_Calls: []
+  aimTarget: {fileID: 0}
 --- !u!54 &1302163212
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6557,6 +6573,7 @@ MonoBehaviour:
   DamageEvent:
     m_PersistentCalls:
       m_Calls: []
+  aimTarget: {fileID: 0}
 --- !u!54 &1838768023
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6662,6 +6679,7 @@ MonoBehaviour:
   DamageEvent:
     m_PersistentCalls:
       m_Calls: []
+  aimTarget: {fileID: 0}
 --- !u!65 &1888174061
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6803,11 +6821,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6f0092ba0e89104e9a8c579f2b0bac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact_Refill
+  available: 1
+  destroyOnInteract: 0
   triggered:
     m_PersistentCalls:
       m_Calls: []
-  available: 1
-  destroyOnInteract: 0
   amount: 5
 --- !u!65 &2102936205
 BoxCollider:

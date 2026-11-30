@@ -7,12 +7,12 @@ using UnityEngine.SearchService;
 
 public class Room : MonoBehaviour
 {
-    public enum RoomType
-    {
-        Safe,
-        Normal,
-        Hard
-    }
+    //public enum RoomType
+    //{
+    //    Safe,
+    //    Normal,
+    //    Hard
+    //}
 
     [Header("Room")]
     //[SerializeField] RoomType roomType;
@@ -23,7 +23,7 @@ public class Room : MonoBehaviour
     public Interact_CatDen vent;
     
     bool sealBroken = false;
-    public static Room CurrentRoom;
+    //public static Room CurrentRoom;
 
     public virtual void RoomInit()
     {
@@ -36,13 +36,17 @@ public class Room : MonoBehaviour
         {
             Interact_CatDen closest = vent;
             float closestDistance = Vector3.Distance(start, vent.transform.position);
-            foreach (Interact_Box box in boxes)
+            if (boxes.Length > 0)
             {
-                if (box.catDen.CanTakeCat && Vector3.Distance(start, box.spawnPoint.position) < closestDistance)
+                foreach (Interact_Box box in boxes)
                 {
-                    closest = box.catDen;
+                    if (box.catDen.CanTakeCat && Vector3.Distance(start, box.spawnPoint.position) < closestDistance)
+                    {
+                        closest = box.catDen;
+                    }
                 }
             }
+            
 
             return closest;
         }
@@ -91,10 +95,19 @@ public class Room : MonoBehaviour
             dir *= -90;
 
             transform.eulerAngles = new Vector3(0, dir, 0);
-            Debug.Log("Player came from " + playerDir);
+            //`Debug.Log("Player came from " + playerDir);
         }
 
     }
+
+    public void LockDoors(bool locking = true)
+    {
+        foreach(Interact_Door door in doors)
+        {
+            door.LockDoor(locking);
+        }
+    }
+
 
     public void ReleaseLockdown()
     {

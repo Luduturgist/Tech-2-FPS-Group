@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
@@ -41,6 +42,7 @@ public class PlayerMovement : Movement
     [NonSerialized] public Dictionary<string, float> lookMultipliers = new Dictionary<string, float>();
     [NonSerialized] public float steamSprintMultiplier = 1;
     const string SprintMult = "SprintMult";
+    public static int lastScene;
 
     //public Vector2 currentLookRot { get { return new Vector2(headPivot.rotation.z, bodyPivot.localEulerAngles.y); } }
 
@@ -71,6 +73,7 @@ public class PlayerMovement : Movement
     private void Start()
     {
         Instance = this;
+        lastScene = SceneManager.GetActiveScene().buildIndex;
 
         bodyPivot = rootPivot;              // Movement reads move direction from this (was `transform`)
         yaw = rootPivot.localEulerAngles.y;

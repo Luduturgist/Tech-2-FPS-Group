@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEditor.Build;
 using UnityEngine;
@@ -15,6 +16,7 @@ public class EnemyFollow : MonoBehaviour
     [SerializeField] bool autoTarget = false;
 
     public UnityEvent SawTarget;
+    public Action<CombatTarget> UpdatedTarget;
 
     protected bool aggro = false;
 
@@ -24,6 +26,7 @@ public class EnemyFollow : MonoBehaviour
         if (target == null || autoTarget)
         {
             target = PlayerMovement.Instance.GetComponent<CombatTarget>();
+            UpdatedTarget?.Invoke(target);
         }
     }
 
@@ -36,9 +39,12 @@ public class EnemyFollow : MonoBehaviour
     {
         if (target == null) return;
 
+        float distance = Vector3.Distance(transform.position, target.aimTarget.position);
+        //Debug.Log("Distance " + distance + " from " + transform.position + " to " + target.transform.position);
+
         if (aggro)
         {
-            if (Vector3.Distance(transform.position, target.transform.position) < nav.stoppingDistance)
+            if (nav == null || Vector3.Distance(transform.position, target.transform.position) < nav.stoppingDistance)
             {
                 ProcessAttack();
             }
@@ -48,7 +54,7 @@ public class EnemyFollow : MonoBehaviour
                 TrackTarget();
             }
         }
-        else if (Vector3.Distance(transform.position, target.transform.position) < detectionRange)
+        else if (distance < detectionRange)
         {
             TriggerAggro();
             SawTarget?.Invoke();
@@ -63,29 +69,35 @@ public class EnemyFollow : MonoBehaviour
         Gizmos.color = Color.coral;
         Gizmos.DrawWireSphere(transform.position, detectionRange);
 
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, nav.stoppingDistance);
+        if (nav != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, nav.stoppingDistance);
+        }
     }
 
     public virtual void TriggerAggro()
     {
         aggro = true;
         //AlertNearbyEnemies();
+        RoomShell.CurrentRoom.contents.LockDoors();
     }
 
-    void TrackTarget()
+    protected virtual void TrackTarget()
     {
         nav.destination = target.transform.position;
     }
 
     public virtual void EnemyDeath()
     {
+        RoomShell.CurrentRoom.contents.LockDoors(false);
         Destroy(gameObject);
     }
 
     public void SetTarget(CombatTarget t)
     {
         target = t;
+        UpdatedTarget?.Invoke(t);
     }
 
     protected void AlertNearbyEnemies()

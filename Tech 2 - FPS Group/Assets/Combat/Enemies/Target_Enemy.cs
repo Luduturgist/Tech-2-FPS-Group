@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Target_Enemy : CombatTarget
@@ -10,6 +11,7 @@ public class Target_Enemy : CombatTarget
 
     protected override void Start()
     {
+        base.Start();
         health = maxHealth;
         enemy = GetComponent<EnemyFollow>();
     }
@@ -22,7 +24,7 @@ public class Target_Enemy : CombatTarget
             if (health <= 0)
             {
                 KillEnemy();
-            } 
+            }
         }
 
         enemy.TriggerAggro();

@@ -5,8 +5,8 @@ using UnityEngine.Events;
 abstract public class CombatTarget : MonoBehaviour
 {
     [Header("Combat Target")]
-    public UnityEvent<int> DamageEvent;
     public Transform aimTarget;
+    public UnityEvent<int> DamageEvent;
 
     protected virtual void Start()
     {

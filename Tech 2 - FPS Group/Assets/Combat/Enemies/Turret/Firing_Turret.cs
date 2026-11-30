@@ -7,6 +7,7 @@ public class Firing_Turret : FiringObject
     [SerializeField] float fireRate = 1;
     [SerializeField] EnemyFollow enemy;
     [SerializeField] float range = 10;
+    [SerializeField] float rotationSpeed = 10;
 
     float firingTimer = 0;
 
@@ -21,6 +22,11 @@ public class Firing_Turret : FiringObject
         if (pivot == null)
         {
             pivot = transform;
+        }
+
+        if (enemy != null)
+        {
+            enemy.UpdatedTarget += UpdateTarget;
         }
 
         if (target == null)
@@ -44,17 +50,22 @@ public class Firing_Turret : FiringObject
         }
     }
 
+    void UpdateTarget(CombatTarget t)
+    {
+        target = t;
+    }
+
     void ProcessFire(float delta)
     {
-        if (target == null) return;
-
-        if (InRange)
+        if (firingTimer > 0)
         {
-            pivot.LookAt(target.aimTarget.position - firingSource.position + pivot.position);
+            firingTimer -= delta;
         }
 
+        if (target == null || !InRange) return;
 
-        firingTimer -= delta;
+        Quaternion newRot = Quaternion.Slerp(pivot.rotation, Quaternion.LookRotation(target.transform.position - pivot.transform.position), Time.deltaTime * rotationSpeed);
+        pivot.rotation = newRot;
 
         if (firingTimer <= 0)
         {
