@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.Build;
 using UnityEngine;
@@ -14,9 +15,12 @@ public class EnemyFollow : MonoBehaviour
     [SerializeField] protected int attackDamage = 1;
     [SerializeField] public Animator animator;
     [SerializeField] bool autoTarget = false;
+    [SerializeField] float confusedTime = 2;
+    //[SerializeField] SteamDetector detection;
 
     public UnityEvent SawTarget;
     public Action<CombatTarget> UpdatedTarget;
+    Vector3 spawnPos;
 
     protected bool aggro = false;
 
@@ -26,14 +30,32 @@ public class EnemyFollow : MonoBehaviour
         if (target == null || autoTarget)
         {
             target = PlayerMovement.Instance.GetComponent<CombatTarget>();
-            UpdatedTarget?.Invoke(target);
         }
+        UpdatedTarget?.Invoke(target);
+        spawnPos = transform.position;
+        //detection.Detected += FindSteamContainer;
     }
 
     protected virtual void Update()
     {
         TargetAwareness();
     }
+
+    // public void FindSteamContainer(SteamContainer steam)
+    // {
+    //     if (steam.TryGetComponent<CombatTarget>(out CombatTarget t))
+    //     {
+    //         float targetDistance = Vector3.Distance(transform.position, target.transform.position);
+    //         float newDistance = Vector3.Distance(transform.position, t.transform.position);
+
+    //         if (targetDistance > newDistance)
+    //         {
+    //             this.target = t;
+    //             UpdatedTarget?.Invoke(t);
+    //         }
+            
+    //     }
+    // }
 
     protected void TargetAwareness()
     {
@@ -49,9 +71,13 @@ public class EnemyFollow : MonoBehaviour
                 ProcessAttack();
             }
 
-            else
+            else if (distance < detectionRange)
             {
                 TrackTarget();
+            }
+            else
+            {
+                StartCoroutine(StopFollowingPlayer());
             }
         }
         else if (distance < detectionRange)
@@ -73,6 +99,16 @@ public class EnemyFollow : MonoBehaviour
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, nav.stoppingDistance);
+        }
+    }
+
+    IEnumerator StopFollowingPlayer()
+    {
+        aggro = false;
+        yield return new WaitForSeconds(confusedTime);
+        if (nav != null)
+        {
+            nav.SetDestination(spawnPos);
         }
     }
 

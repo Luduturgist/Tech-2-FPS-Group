@@ -4,6 +4,7 @@ using UnityEngine;
 public class DamageOnTrigger : MonoBehaviour
 {
     [SerializeField] int damage = 1;
+    //[SerializeField] float 
 
     void OnTriggerEnter(Collider other)
     {

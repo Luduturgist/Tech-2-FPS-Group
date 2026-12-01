@@ -11,7 +11,6 @@ public class SteamDetector : MonoBehaviour
     protected bool triggered = false;
     public Action<SteamContainer> Detected;
 
-
     private void Update()
     {
         if (triggered) return;

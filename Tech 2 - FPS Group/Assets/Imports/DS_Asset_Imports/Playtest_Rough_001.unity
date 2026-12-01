@@ -282,6 +282,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+<<<<<<< Updated upstream
     - target: {fileID: 3498720355729857032, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: maxSteam
       value: 500
@@ -298,6 +299,8 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+=======
+>>>>>>> Stashed changes
     - target: {fileID: 8279240453665490447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_Name
       value: Game Packet
@@ -508,8 +511,12 @@ MonoBehaviour:
   roomParent: {fileID: 1820528378}
   doorPrefab: {fileID: 2642835235733193682, guid: 3bd02d59c6787d64dae7975341adf3bf, type: 3}
   doorParent: {fileID: 1559077101}
+<<<<<<< Updated upstream
   startingRoom: {fileID: 3946876229336846588, guid: 150c27e4749235149b840d96ded1db64, type: 3}
   player: {fileID: 449300970}
+=======
+  startingRoom: {fileID: 3946876229336846588, guid: 191419796ffbd1943a03b4c1853597bb, type: 3}
+>>>>>>> Stashed changes
 --- !u!1 &1559077100
 GameObject:
   m_ObjectHideFlags: 0

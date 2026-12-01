@@ -90,6 +90,7 @@ public class RoomGenerator : MonoBehaviour
         }
         
         Room_Spawn spawnRoom = spawn.contents.GetComponent<Room_Spawn>();
+<<<<<<< Updated upstream
         if (player == null)
         {
             PlayerMovement.Instance.GetComponent<Rigidbody>().position = spawnRoom.playerSpawn.position;
@@ -98,6 +99,10 @@ public class RoomGenerator : MonoBehaviour
         {
             player.GetComponent<Rigidbody>().position = spawnRoom.playerSpawn.position;
         }
+=======
+        PlayerMovement.Instance.rb.position = spawnRoom.playerSpawn.position;
+        Debug.Log("Defining player pos");
+>>>>>>> Stashed changes
         //Debug.Log(PlayerMovement.Instance.transform.position + " " + spawn.transform.position);
         PlayerMovement.Instance.transform.rotation = spawnRoom.playerSpawn.rotation;
         //Transform catpos = spawnRoom.RandomCatSpawn();

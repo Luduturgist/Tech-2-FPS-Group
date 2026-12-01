@@ -2059,6 +2059,10 @@ PrefabInstance:
       propertyPath: healInterval
       value: 0.8
       objectReference: {fileID: 0}
+    - target: {fileID: 7011408382320978178, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
+      propertyPath: heldDrainMultiplier
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 7076030291046564886, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: 'cracks.Array.data[0]'
       value: 

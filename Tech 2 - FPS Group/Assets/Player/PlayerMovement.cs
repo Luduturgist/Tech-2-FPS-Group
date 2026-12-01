@@ -74,6 +74,7 @@ public class PlayerMovement : Movement
     {
         Instance = this;
         lastScene = SceneManager.GetActiveScene().buildIndex;
+        Debug.Log("Player Singleton");
 
         bodyPivot = rootPivot;              // Movement reads move direction from this (was `transform`)
         yaw = rootPivot.localEulerAngles.y;

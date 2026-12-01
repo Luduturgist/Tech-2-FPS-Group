@@ -5053,12 +5053,14 @@ MonoBehaviour:
   target: {fileID: 0}
   attackDamage: 3
   animator: {fileID: 6315350178832988389}
+  autoTarget: 1
+  confusedTime: 2
+  detection: {fileID: 0}
   SawTarget:
     m_PersistentCalls:
       m_Calls: []
   explosionDelay: 1.2
   explosionRadius: 3.24
-  autoTarget: 1
   explosionMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -5100,6 +5102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 677c68faa8982744a80971ac63bf8040, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Target_Enemy
+  aimTarget: {fileID: 0}
   DamageEvent:
     m_PersistentCalls:
       m_Calls: []
