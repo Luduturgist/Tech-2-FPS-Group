@@ -9,7 +9,7 @@ using UnityEngine.Events;
 public class EnemyFollow : MonoBehaviour
 {
     [Header("Enemy")]
-    [SerializeField] protected float detectionRange = 10;
+    [SerializeField] public float detectionRange = 10;
     [SerializeField] protected NavMeshAgent nav;
     [SerializeField] public CombatTarget target;
     [SerializeField] protected int attackDamage = 1;

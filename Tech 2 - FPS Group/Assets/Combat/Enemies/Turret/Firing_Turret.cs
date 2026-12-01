@@ -27,6 +27,7 @@ public class Firing_Turret : FiringObject
         if (enemy != null)
         {
             enemy.UpdatedTarget += UpdateTarget;
+            range = enemy.detectionRange;
         }
 
         if (target == null)
