@@ -64,6 +64,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: _BigLamp_1_on
       objectReference: {fileID: 0}
+    - target: {fileID: 4103162560995993391, guid: b0553032347ca5c48940007165d7eac1, type: 3}
+      propertyPath: m_Range
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4103162560995993391, guid: b0553032347ca5c48940007165d7eac1, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4103162560995993391, guid: b0553032347ca5c48940007165d7eac1, type: 3}
+      propertyPath: m_Color.g
+      value: 0.85797274
+      objectReference: {fileID: 0}
+    - target: {fileID: 4103162560995993391, guid: b0553032347ca5c48940007165d7eac1, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4103162560995993391, guid: b0553032347ca5c48940007165d7eac1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4103162560995993391, guid: b0553032347ca5c48940007165d7eac1, type: 3}
+      propertyPath: m_Intensity
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
