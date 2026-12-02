@@ -90,7 +90,7 @@ public class RoomGenerator : MonoBehaviour
         
         Room_Spawn spawnRoom = spawn.contents.GetComponent<Room_Spawn>();
         PlayerMovement.Instance.rb.position = spawnRoom.playerSpawn.position;
-        Debug.Log("Defining player pos");
+        //Debug.Log("Defining player pos");
         //Transform catpos = spawnRoom.RandomCatSpawn();
         //CatMovement.ResetCat(catpos.position, true);
 

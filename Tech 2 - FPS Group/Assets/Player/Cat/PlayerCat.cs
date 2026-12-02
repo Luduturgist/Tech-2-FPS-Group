@@ -31,7 +31,8 @@ public class PlayerCat : MonoBehaviour
             if (holdingCat && playerHealth.damaged)
             {
                 healTimer -= Time.deltaTime;
-                if (healTimer <= 0 && steam.steamAmount > 0)
+                if (healTimer <= 0)
+                //if (healTimer <= 0 && steam.steamAmount > 0)
                 {
                     healTimer += healInterval;
                     HealPlayer();

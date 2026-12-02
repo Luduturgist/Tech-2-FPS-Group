@@ -641,9 +641,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 142c8823f96ce2141829cfc7c637951c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFire
-  projectile: {fileID: 11400000, guid: 60e5c1c1a74bd2f4b8058803a7920242, type: 2}
+  projectile: {fileID: 11400000, guid: e149babb531858a4e86383c84aaf4247, type: 2}
   firingSource: {fileID: 5057839370613638081}
   muzzlePos: {fileID: 3262905407057401993}
+  weapon: {fileID: 0}
   maxAmmo: -1
   minFireInterval: 0.8
   maxFireInterval: 0.1
@@ -688,6 +689,7 @@ MonoBehaviour:
   input: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
   interactPrompt: {fileID: 0}
   castSource: {fileID: 5057839370613638081}
+  interactionReticle: {fileID: 0}
 --- !u!114 &7076030291046564886
 MonoBehaviour:
   m_ObjectHideFlags: 0

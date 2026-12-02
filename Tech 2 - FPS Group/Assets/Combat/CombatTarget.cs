@@ -23,4 +23,27 @@ abstract public class CombatTarget : MonoBehaviour
     }
 
     protected abstract void ProcessDamage(int damage);
+
+    public static bool CheckForTarget(GameObject other, out CombatTarget hit)
+    {
+        hit = null;
+        if (other == null)
+        {
+            return false;
+        }
+
+
+        CombatTarget target;
+
+        if (!other.TryGetComponent<CombatTarget>(out target))
+        {
+            if (!other.TryGetComponent<Collider>(out Collider collider) || collider.attachedRigidbody == null || !collider.attachedRigidbody.TryGetComponent<CombatTarget>(out target))
+            {
+                return false;
+            }
+        }
+
+        hit = target;
+        return true;
+    }
 }

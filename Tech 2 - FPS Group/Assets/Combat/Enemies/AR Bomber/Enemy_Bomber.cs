@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Runtime;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Enemy_Bomber : EnemyFollow
 {
@@ -19,7 +20,6 @@ public class Enemy_Bomber : EnemyFollow
     [SerializeField] Material friendly;
 
     float timer = -1;
-    CombatTarget selfTarget;
 
     public static int overrides;
     static Action FriendlyReset;
@@ -37,11 +37,6 @@ public class Enemy_Bomber : EnemyFollow
     {
         FriendlyReset -= OverrideEvent;
         SawTarget.RemoveListener(TriggerAggro);
-    }
-
-    private void Start()
-    {
-        selfTarget = GetComponent<CombatTarget>();
     }
 
     public override void TriggerAggro()

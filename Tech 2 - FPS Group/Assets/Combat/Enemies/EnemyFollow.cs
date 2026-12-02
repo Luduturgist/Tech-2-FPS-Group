@@ -10,23 +10,34 @@ public class EnemyFollow : MonoBehaviour
 {
     [Header("Enemy")]
     [SerializeField] public float detectionRange = 10;
-    [SerializeField] protected NavMeshAgent nav;
-    [SerializeField] public CombatTarget target;
+    [NonSerialized] public CombatTarget target;
     [SerializeField] protected int attackDamage = 1;
-    [SerializeField] public Animator animator;
+    [NonSerialized] public Animator animator;
     [SerializeField] bool autoTarget = false;
     [SerializeField] float confusedTime = 2;
+    [SerializeField] public int damage = 1;
     //[SerializeField] SteamDetector detection;
 
     public UnityEvent SawTarget;
     public Action<CombatTarget> UpdatedTarget;
     Vector3 spawnPos;
+    public NavMeshAgent nav;
+    protected CombatTarget selfTarget;
 
     protected bool aggro = false;
 
     private void Start()
     {
         nav = GetComponent<NavMeshAgent>();
+        selfTarget = GetComponent<CombatTarget>();
+        if (nav != null)
+        {
+            NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 10, NavMesh.AllAreas);
+            nav.Warp(hit.position);
+            nav.enabled = true;
+        }
+        animator = GetComponent<Animator>();
+        target = GetComponent<CombatTarget>();
         if (target == null || autoTarget)
         {
             target = PlayerMovement.Instance.GetComponent<CombatTarget>();
@@ -53,9 +64,14 @@ public class EnemyFollow : MonoBehaviour
     //             this.target = t;
     //             UpdatedTarget?.Invoke(t);
     //         }
-            
+
     //     }
     // }
+
+    public void AnimationPlayerDamage()
+    {
+        PlayerMovement.Instance.GetComponent<CombatTarget>().TakeDamage(damage);
+    }
 
     protected void TargetAwareness()
     {
@@ -106,17 +122,16 @@ public class EnemyFollow : MonoBehaviour
     {
         aggro = false;
         yield return new WaitForSeconds(confusedTime);
-        if (nav != null)
-        {
-            nav.SetDestination(spawnPos);
-        }
     }
 
     public virtual void TriggerAggro()
     {
         aggro = true;
         //AlertNearbyEnemies();
-        RoomShell.CurrentRoom.contents.LockDoors();
+        if (RoomShell.CurrentRoom != null)
+        {
+            RoomShell.CurrentRoom.contents.LockDoors();
+        }
     }
 
     protected virtual void TrackTarget()
@@ -126,8 +141,11 @@ public class EnemyFollow : MonoBehaviour
 
     public virtual void EnemyDeath()
     {
-        RoomShell.CurrentRoom.contents.LockDoors(false);
-        Destroy(gameObject);
+        if (RoomShell.CurrentRoom != null)
+        {
+            RoomShell.CurrentRoom.contents.LockDoors(false);
+        }
+            Destroy(gameObject);
     }
 
     public void SetTarget(CombatTarget t)

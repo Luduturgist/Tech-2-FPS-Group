@@ -517,9 +517,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cfa7e6ef39599a4da6594b207946952, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Firing_Turret
-  projectile: {fileID: 11400000, guid: e149babb531858a4e86383c84aaf4247, type: 2}
+  projectile: {fileID: 11400000, guid: f00ac1fe14594684b9f560846d4b69a8, type: 2}
   firingSource: {fileID: 6321107067601652639}
   muzzlePos: {fileID: 6321107067601652639}
+  weapon: {fileID: 0}
   pivot: {fileID: 7929923274715250005}
   target: {fileID: 0}
   fireRate: 1

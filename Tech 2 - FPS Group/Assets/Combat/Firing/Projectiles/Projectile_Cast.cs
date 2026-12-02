@@ -34,14 +34,16 @@ public class Projectile_Cast : ProjectileBehavior
             damageHit.TakeDamage(damage);
         }
 
-        Vector3 reflectDir = Vector3.Reflect(source.forward, hit.normal);
+        //Vector3 reflectDir = Vector3.Reflect(source.forward, hit.normal);
 
-        Quaternion rot = Quaternion.LookRotation(reflectDir, hit.normal);
+        //Quaternion rot = Quaternion.LookRotation(reflectDir, hit.normal);
 
         // Quaternion rot = Quaternion.FromToRotation(hit.collider.transform.up, Vector3.Reflect(source.forward, hit.normal));
         // //Vector3 newRot = ;
 
-        firingObject.ShowImpact(hit.point, rot);
+        Quaternion reflected = ReflectImpact(hit.normal, source.forward);
+
+        firingObject.ShowImpact(hit.point, reflected);
         //Debug.Log(hit.normal);
     }
 }

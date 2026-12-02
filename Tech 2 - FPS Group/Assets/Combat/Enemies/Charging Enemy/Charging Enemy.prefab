@@ -206,14 +206,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyFollow
   detectionRange: 10
-  nav: {fileID: 1974475732812363071}
-  target: {fileID: 8912456674289531751}
   attackDamage: 1
-  animator: {fileID: 4074260868104125091}
   autoTarget: 1
+  confusedTime: 2
+  damage: 1
   SawTarget:
     m_PersistentCalls:
       m_Calls: []
+  nav: {fileID: 1974475732812363071}
 --- !u!195 &1974475732812363071
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -221,7 +221,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4028207523338902269}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 25

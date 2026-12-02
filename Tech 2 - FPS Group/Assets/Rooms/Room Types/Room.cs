@@ -147,7 +147,7 @@ public class Room : MonoBehaviour
             for (int w = 0; w < boxContents.Length; w++)
             {
                 count += boxContents[w].weight;
-                if (count >= rand)
+                if (count >= rand && boxContents[w].maxInstances > 0)
                 {
                     boxContents[w].maxInstances--;
                     boxes[i].DefineBoxContents(boxContents[w].prefab);

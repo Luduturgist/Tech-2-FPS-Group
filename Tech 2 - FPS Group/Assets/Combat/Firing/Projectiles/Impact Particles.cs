@@ -1,60 +1,41 @@
 using System;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
-public class ImpactParticles : MonoBehaviour
+public class CombatParticles : MonoBehaviour
 {
-    public Action<CombatTarget> Impacted;
-    ParticleSystem particles;
+    public Action<CombatTarget, Vector3, Vector3, Vector3> Impacted;
+    [NonSerialized] public ParticleSystem particles;
 
     private void Start()
     {
         particles = GetComponent<ParticleSystem>();
     }
-
-    private void OnParticleTrigger()
+    private void OnParticleCollision(GameObject other)
     {
-        List<ParticleSystem.Particle> impactedParticles = new List<ParticleSystem.Particle>();
+        List<ParticleCollisionEvent> collisionEvents = new List<ParticleCollisionEvent>();
 
-        int numEnter = particles.GetTriggerParticles(
-            ParticleSystemTriggerEventType.Enter,
-            impactedParticles,
-            out ParticleSystem.ColliderData colliderData
-        );
 
-        CombatTarget target;
+        int numCollisionEvents = particles.GetCollisionEvents(other, collisionEvents);
 
-        for (int i = 0; i < numEnter; i++)
+        for (int i = 0; i < numCollisionEvents; i++)
         {
-            int colliderCount = colliderData.GetColliderCount(i);
+            //Vector3 impactPoint = collisionEvents[i].intersection; // Exact world hit position
+            //Vector3 surfaceNormal = collisionEvents[i].normal;     // Surface direction at impact
+            //Vector3 hitVelocity = collisionEvents[i].velocity;     // Particle velocity on hit
 
-            for (int j = 0; j < colliderCount; j++)
+            // Example: spawn a decal or hit spark at the exact impact point
+            // Instantiate(hitVfxPrefab, impactPoint, Quaternion.LookRotation(surfaceNormal));
+
+            if (CombatTarget.CheckForTarget(other, out CombatTarget target))
             {
-                Component hitCollider = colliderData.GetCollider(i, j);
-                Debug.Log($"Particle {i} hit: {hitCollider.gameObject.name}");
-
-                if (CheckForTarget(hitCollider.gameObject, out target))
-                {
-                    Impacted?.Invoke(target);
-                }
-            }
-        }
-    }
-
-        bool CheckForTarget(GameObject other, out CombatTarget hit)
-    {
-        CombatTarget target;
-
-        if (!other.TryGetComponent<CombatTarget>(out target))
-        {
-            if (!other.TryGetComponent<Collider>(out Collider collider) || !collider.attachedRigidbody.TryGetComponent<CombatTarget>(out target))
-            {
-                    hit = null;
-                return false;
+                Impacted?.Invoke(target, collisionEvents[i].intersection, collisionEvents[i].normal, collisionEvents[i].velocity.normalized);
             }
         }
 
-        hit = target;
-        return true;
+        
     }
+
+    
 }

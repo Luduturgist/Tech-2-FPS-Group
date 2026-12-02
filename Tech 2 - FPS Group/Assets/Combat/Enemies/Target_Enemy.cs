@@ -14,6 +14,10 @@ public class Target_Enemy : CombatTarget
         base.Start();
         health = maxHealth;
         enemy = GetComponent<EnemyFollow>();
+        if (dropPos == null)
+        {
+            dropPos = transform;
+        }
     }
 
     protected override void ProcessDamage(int damage)

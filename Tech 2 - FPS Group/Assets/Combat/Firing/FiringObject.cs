@@ -7,7 +7,7 @@ using static UnityEngine.ParticleSystem;
 public class FiringObject : MonoBehaviour
 {
     public ProjectileBehavior projectile;
-    [SerializeField] protected Transform firingSource;
+    [SerializeField] public Transform firingSource;
     [SerializeField] public Transform muzzlePos;
     [SerializeField] GameObject weapon;
 
@@ -61,6 +61,7 @@ public class FiringObject : MonoBehaviour
     {
         if (projectile != null && !init)
         {
+            projectile.Dismantle();
             Destroy(projectile);
         }
 
@@ -107,10 +108,10 @@ public class FiringObject : MonoBehaviour
 
         ClearImpactPool();
 
-        if (projectile.weapon != null)
-        {
-            weaponObj = Instantiate(projectile.weapon);
-        }
+        //if (projectile.weapon != null)
+        //{
+        //    weaponObj = Instantiate(projectile.weapon);
+        //}
         
         projectile.Ready();
     }
