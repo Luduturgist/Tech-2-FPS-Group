@@ -395,6 +395,7 @@ MonoBehaviour:
   nav: {fileID: 8991824215454041898}
   attackCentre: {fileID: 8951762981017389501}
   showAttackGizmo: 0
+  attackingRotationSpeed: 5
 --- !u!195 &8991824215454041898
 NavMeshAgent:
   m_ObjectHideFlags: 0

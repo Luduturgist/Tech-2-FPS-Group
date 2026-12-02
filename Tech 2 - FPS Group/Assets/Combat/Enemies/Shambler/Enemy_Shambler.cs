@@ -5,6 +5,7 @@ public class Enemy_Shambler : EnemyFollow
     [Header("Shambler")]
     [SerializeField] Transform attackCentre;
     [SerializeField] bool showAttackGizmo = false;
+    [SerializeField] float attackingRotationSpeed = 1;
 
     protected void OnDrawGizmos()
     {
@@ -35,9 +36,14 @@ public class Enemy_Shambler : EnemyFollow
     protected override void ProcessAttack()
     {
         animator.SetBool("Attacking", true);
+        Vector3 targetPos = target.transform.position;
+        targetPos.y = transform.position.y;
+        Vector3 targetRot = targetPos - transform.position;
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(targetRot.normalized), attackingRotationSpeed * Time.deltaTime);
     }
     protected override void TrackTarget()
     {
         animator.SetBool("Attacking", false);
+        nav.SetDestination(target.transform.position);
     }
 }
