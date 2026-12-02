@@ -4,8 +4,9 @@ public class Interact_Vehicle : Interactable
 {
     Movement_Vehicle movement;
 
-    void Start()
+    protected override void Start()
     {
+        base.Start();
         movement = GetComponent<Movement_Vehicle>();
     }
 

@@ -9,10 +9,12 @@ public class FiringObject : MonoBehaviour
     public ProjectileBehavior projectile;
     [SerializeField] protected Transform firingSource;
     [SerializeField] public Transform muzzlePos;
+    [SerializeField] GameObject weapon;
 
     ParticleSystem muzzleFlash;
     GameObject impactPrefab;
     List<PooledParticle> impactPool;
+    [NonSerialized] public GameObject weaponObj;
 
     protected virtual void Start()
     {
@@ -104,6 +106,13 @@ public class FiringObject : MonoBehaviour
         }
 
         ClearImpactPool();
+
+        if (projectile.weapon != null)
+        {
+            weaponObj = Instantiate(projectile.weapon);
+        }
+        
+        projectile.Ready();
     }
 
     public void ShowImpact(Vector3 pos, Quaternion rot)

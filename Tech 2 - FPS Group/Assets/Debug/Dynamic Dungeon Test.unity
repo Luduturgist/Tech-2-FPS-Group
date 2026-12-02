@@ -193,14 +193,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 235105697782177853, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1107367760204167412, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: maxSprintMultiplier
-      value: 2.5
-      objectReference: {fileID: 0}
     - target: {fileID: 2051010979915786845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -240,14 +232,6 @@ PrefabInstance:
     - target: {fileID: 2051010979915786845, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3498720355729857032, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: depletedDamageInterval
-      value: 1.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3677396680554695476, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
-      propertyPath: healInterval
-      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 8279240453665490447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_Name

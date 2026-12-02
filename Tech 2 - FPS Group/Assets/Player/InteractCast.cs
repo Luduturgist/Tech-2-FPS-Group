@@ -12,6 +12,7 @@ public class InteractCast : MonoBehaviour
 
     [SerializeField] TMP_Text interactPrompt;
     [SerializeField] Transform castSource;
+    [SerializeField] Image interactionReticle;
 
     Interactable focus;
 
@@ -56,19 +57,25 @@ public class InteractCast : MonoBehaviour
 
         if (inter != null)
         {
+
             inter.Focus(this);
             if (inter.available)
             {
                 interactPrompt.gameObject.SetActive(true);
+                interactionReticle.gameObject.SetActive(true);
+                interactionReticle.transform.position = CameraManager.GetScreenPos(inter.reticlePos.position);
+                interactPrompt.text = inter.interactionText;
             }
             else
             {
                 interactPrompt.gameObject.SetActive(false);
+                interactionReticle.gameObject.SetActive(false);
             }
         }
         else
         {
             interactPrompt.gameObject.SetActive(false);
+            interactionReticle.gameObject.SetActive(false);
         }
     }
 

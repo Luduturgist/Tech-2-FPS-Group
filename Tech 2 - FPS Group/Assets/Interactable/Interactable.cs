@@ -8,9 +8,19 @@ public abstract class Interactable : MonoBehaviour
     public bool available = true;
     [SerializeField] bool destroyOnInteract;
     public UnityEvent triggered;
+    public Transform reticlePos;
+    public String interactionText = "E to Interact";
 
 
     protected InteractCast focused;
+
+    protected virtual void Start()
+    {
+        if (reticlePos == null)
+        {
+            reticlePos = transform;
+        }
+    }
 
     public void Interact()
     {

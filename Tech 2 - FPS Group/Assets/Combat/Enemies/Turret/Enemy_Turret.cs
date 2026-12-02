@@ -5,8 +5,9 @@ public class Enemy_Turret : EnemyFollow
 {
     [SerializeField] Firing_Turret turret;
 
-    protected override void ProcessAttack()
+    protected override void Update()
     {
-        turret.active = true;
+        base.Update();
+        turret.active = aggro;
     }
 }

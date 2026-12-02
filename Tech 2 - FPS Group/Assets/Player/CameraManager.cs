@@ -5,7 +5,8 @@ public class CameraManager : MonoBehaviour
 {
     public static CameraManager Instance;
     [SerializeField] Transform target;
-    [SerializeField] CinemachineCamera cam;
+    [SerializeField] CinemachineCamera CMCam;
+    [SerializeField] Camera cam;
     
     private void Start()
     {
@@ -15,6 +16,11 @@ public class CameraManager : MonoBehaviour
 
     public void AssignCamera(Transform newParent)
     {
-        cam.Follow = newParent;
+        CMCam.Follow = newParent;
+    }
+
+    public static Vector3 GetScreenPos(Vector3 worldPosition)
+    {
+        return Instance.cam.WorldToScreenPoint(worldPosition);
     }
 }

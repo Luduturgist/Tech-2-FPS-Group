@@ -6,6 +6,7 @@ public class Interact_Cat : Interactable
 
     protected override void ProcessInteraction()
     {
+        base.Start();
         catMovement.PickupCat();
         PlayerCat.PlayerHeldCat.PickupCat();
         triggered.RemoveAllListeners();

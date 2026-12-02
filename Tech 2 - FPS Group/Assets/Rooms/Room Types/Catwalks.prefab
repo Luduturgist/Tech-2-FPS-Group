@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 5b2405240190a6540850fe53b225a74f, type: 2}
+  - {fileID: 2100000, guid: 2f74a5dbd2997404d9cb90c40da28967, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -646,7 +646,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 5b2405240190a6540850fe53b225a74f, type: 2}
+  - {fileID: 2100000, guid: 2f74a5dbd2997404d9cb90c40da28967, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1113,7 +1113,8 @@ PrefabInstance:
       value: Catwalks
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4881765985262406930, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7851510969981230694, guid: 23d4e87fd93977547b54fa0c5fa1e960, type: 3}
       insertIndex: 1

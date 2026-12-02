@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 70413444674160312}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 2.6208599, y: 0.86863005, z: -3.65428}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -323,7 +323,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 8188060508094549133}
-  cam: {fileID: 5312824269380332903}
+  CMCam: {fileID: 5312824269380332903}
+  cam: {fileID: 3986823407769208912}
 --- !u!1 &4622192785014795246
 GameObject:
   m_ObjectHideFlags: 0

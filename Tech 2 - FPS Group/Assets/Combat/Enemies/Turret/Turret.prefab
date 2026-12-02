@@ -525,7 +525,7 @@ MonoBehaviour:
   fireRate: 1
   enemy: {fileID: 0}
   range: 10
-  rotationSpeed: 4
+  rotationSpeed: 6
   active: 0
 --- !u!54 &6157758046528986931
 Rigidbody:
@@ -591,6 +591,7 @@ MonoBehaviour:
   attackDamage: 1
   animator: {fileID: 5124960862481428710}
   autoTarget: 0
+  confusedTime: 2
   SawTarget:
     m_PersistentCalls:
       m_Calls: []
