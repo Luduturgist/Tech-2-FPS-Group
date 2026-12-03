@@ -46,7 +46,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87f86b9cf69e8f84897826a7d2d134ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room_Elevator
-  doors: []
   arena: 0
   boxes: []
   boxContents: []
@@ -55,6 +54,11 @@ MonoBehaviour:
   elevatorTopHeight: {fileID: 6928074598828107703}
   elevatorCage: {fileID: 8658604275379846153}
   elevatorSpeed: 1
+  sunlight: {fileID: 0}
+  topsideSky: {r: 0, g: 0, b: 0, a: 0}
+  topsideEquator: {r: 0, g: 0, b: 0, a: 0}
+  topsideGround: {r: 0, g: 0, b: 0, a: 0}
+  topsideEnemies: []
 --- !u!1 &712309804551238934
 GameObject:
   m_ObjectHideFlags: 0
@@ -533,6 +537,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 5783930840718819725}
   - {fileID: 3620555385915133411}
   - {fileID: 5624991572376819361}
   - {fileID: 5662741657832177473}
@@ -559,11 +564,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d8e6c8d34d198045905577d7f0493ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  doors: []
   arena: 1
   boxes: []
   boxContents: []
-  vent: {fileID: 0}
+  vent: {fileID: 2634486248157105827}
 --- !u!1 &2629259102942890964
 GameObject:
   m_ObjectHideFlags: 0
@@ -3112,6 +3116,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  reticlePos: {fileID: 0}
+  interactionText: E to Interact
 --- !u!1 &5777357968248462561
 GameObject:
   m_ObjectHideFlags: 0
@@ -4195,6 +4201,83 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1471113469971755993, guid: 80decea2e20c40f4cb7b0dcb07d16018, type: 3}
   m_PrefabInstance: {fileID: 2762037087936724538}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3866785345451093779
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3746349968365468413}
+    m_Modifications:
+    - target: {fileID: 3313128097508255018, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c4d68b90e56088c4cb124e01e4692114, type: 2}
+    - target: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.83
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.000070720904
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 179.992
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9216232127679899996, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+      propertyPath: m_Name
+      value: Vent
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+--- !u!114 &2634486248157105827 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1235683394118099376, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+  m_PrefabInstance: {fileID: 3866785345451093779}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc84229fbb17f0d44a4dc048e8187687, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interact_Vent
+--- !u!4 &5783930840718819725 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7344582353101303454, guid: 89410b7d21394ca43b3fac1652117ff5, type: 3}
+  m_PrefabInstance: {fileID: 3866785345451093779}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6513768430378902904
 PrefabInstance:

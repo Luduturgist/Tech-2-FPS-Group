@@ -79,9 +79,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1264732881505311741, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: steamThreshold
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4055441744832113307, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: m_Name
       value: Box 2 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: available
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: destroyOnInteract
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
@@ -180,9 +192,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1264732881505311741, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: steamThreshold
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4055441744832113307, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: m_Name
       value: Box 2 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: available
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: destroyOnInteract
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
@@ -389,6 +413,9 @@ MonoBehaviour:
   - prefab: {fileID: 193434301097398813, guid: 0167ebc89a7c81c498f8b9606906ce29, type: 3}
     weight: 1
     maxInstances: 1
+  - prefab: {fileID: 6598258091626692678, guid: 7f4c6216da359c9479e5a6c516c8ed5c, type: 3}
+    weight: 1
+    maxInstances: 1
   vent: {fileID: 5236061058021802202}
   catSpawn: []
   playerSpawn: {fileID: 3612446140931579452}
@@ -451,9 +478,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1264732881505311741, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: steamThreshold
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4055441744832113307, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: m_Name
       value: Box 2 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: available
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: destroyOnInteract
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
@@ -552,9 +591,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1264732881505311741, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: steamThreshold
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4055441744832113307, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: m_Name
       value: Box 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: available
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: destroyOnInteract
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
@@ -653,9 +704,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1264732881505311741, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: steamThreshold
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4055441744832113307, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: m_Name
       value: Box 2 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: available
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: destroyOnInteract
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8612244378155071669, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size

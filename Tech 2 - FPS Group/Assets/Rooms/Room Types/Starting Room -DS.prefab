@@ -806,6 +806,21 @@ MonoBehaviour:
   - prefab: {fileID: 193434301097398813, guid: 0167ebc89a7c81c498f8b9606906ce29, type: 3}
     weight: 1
     maxInstances: 1
+  - prefab: {fileID: 1849397092863794668, guid: 966a6c291a88c5649a9245efc9e30c2c, type: 3}
+    weight: 1
+    maxInstances: 1
+  - prefab: {fileID: 4028207523338902269, guid: 5e9964cc32168ca44ac1482a5fd8a776, type: 3}
+    weight: 1
+    maxInstances: 1
+  - prefab: {fileID: 7887424761773610241, guid: 2fcb2a8578f992e4dbeeeab2abff6665, type: 3}
+    weight: 1
+    maxInstances: 1
+  - prefab: {fileID: 9040073988400216214, guid: 139c77756de691d41abd4eeffd0665d6, type: 3}
+    weight: 1
+    maxInstances: 1
+  - prefab: {fileID: 6598258091626692678, guid: 7f4c6216da359c9479e5a6c516c8ed5c, type: 3}
+    weight: 1
+    maxInstances: 1
   vent: {fileID: 5236061058021802202}
   catSpawn: []
   playerSpawn: {fileID: 3612446140931579452}
@@ -1092,6 +1107,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2678193780587891589}
     m_Modifications:
+    - target: {fileID: 347696477776423431, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: destroyOnInteract
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 347696477776423431, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 347696477776423431, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
+      propertyPath: triggered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 895880506017586993, guid: 87d16c824fe7713439c38c39072cb6f1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 9.08
