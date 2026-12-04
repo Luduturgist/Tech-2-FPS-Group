@@ -854,7 +854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGui
   steamBar: {fileID: 995206882837825249}
-  steamContainer: {fileID: 3498720355729857032}
+  steamContainer: {fileID: 0}
 --- !u!1 &3591587026287309841
 GameObject:
   m_ObjectHideFlags: 0
@@ -1247,12 +1247,12 @@ GameObject:
   - component: {fileID: 3097154462676386006}
   - component: {fileID: 566526446225773173}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Ammo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7213961084565236823
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2043,18 +2043,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2051010979915786845}
     m_Modifications:
-    - target: {fileID: 735061710446694982, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: dimThreshold
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 735061710446694982, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: dimMultiplier
-      value: 0.05
-      objectReference: {fileID: 0}
-    - target: {fileID: 735061710446694982, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: cutoffThreshold
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 798145277933916685, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2095,62 +2083,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1773339024562519425, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: steam
-      value: 
-      objectReference: {fileID: 3498720355729857032}
     - target: {fileID: 2838743305069744880, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: ammoText
       value: 
       objectReference: {fileID: 6253394636832265149}
-    - target: {fileID: 4606622223222669166, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: m_Intensity
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4993345830180840348, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.492
-      objectReference: {fileID: 0}
-    - target: {fileID: 4993345830180840348, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.604
-      objectReference: {fileID: 0}
-    - target: {fileID: 4993345830180840348, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.667
-      objectReference: {fileID: 0}
     - target: {fileID: 5993963337216425379, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: followUI
       value: 
       objectReference: {fileID: 3788776007665954922}
     - target: {fileID: 6708977058722716354, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: maxSpeed
-      value: 6.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6708977058722716354, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: blackScreen
       value: 
       objectReference: {fileID: 6533981076989005165}
-    - target: {fileID: 6708977058722716354, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: maxSprintMultiplier
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6783512538209474808, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: m_Intensity
-      value: 0.29
-      objectReference: {fileID: 0}
     - target: {fileID: 7011408382320978178, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: steamBar
       value: 
       objectReference: {fileID: 4742510038358505304}
-    - target: {fileID: 7011408382320978178, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: healInterval
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 7011408382320978178, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: heldDrainMultiplier
-      value: 0.4
-      objectReference: {fileID: 0}
     - target: {fileID: 7076030291046564886, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: 'cracks.Array.data[0]'
       value: 
@@ -2163,22 +2111,6 @@ PrefabInstance:
       propertyPath: 'cracks.Array.data[2]'
       value: 
       objectReference: {fileID: 9169879101906613852}
-    - target: {fileID: 7118160946973718590, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: startingSteam
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7118160946973718590, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: drainSpeed_Base
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7118160946973718590, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: drainSpeed_Damaged
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7118160946973718590, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-      propertyPath: depletedDamageInterval
-      value: 1.2
-      objectReference: {fileID: 0}
     - target: {fileID: 8970353843954766747, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2191,23 +2123,11 @@ PrefabInstance:
       propertyPath: interactionReticle
       value: 
       objectReference: {fileID: 4346753567424918313}
-    m_RemovedComponents:
-    - {fileID: 0}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
---- !u!114 &3498720355729857032 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7118160946973718590, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}
-  m_PrefabInstance: {fileID: 5928208301439967798}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 46d1445b8c5e4dc48901b879f717ac98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SteamContainter
 --- !u!4 &6437525047143952443 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 798145277933916685, guid: 8b085bd54eecfbb43ba080954c66d9cd, type: 3}

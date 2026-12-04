@@ -10,7 +10,7 @@ public class PlayerCat : MonoBehaviour
 
     [Header("Refernences")]
     [SerializeField] GameObject steamBar;
-    [SerializeField] SteamContainer steam;
+    [SerializeField] Steam_Player steam;
     [SerializeField] GameObject catMesh;
     [SerializeField] Target_Player playerHealth;
 

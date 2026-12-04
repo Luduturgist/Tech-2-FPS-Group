@@ -10,12 +10,12 @@ public class Interact_SecurityTerminal : Interactable
 
     protected override void ProcessInteraction()
     {
-        if (SteamContainer.PlayerSteam.steamAmount >= steamThreshold)
+        if (Steam_Player.PlayerSteam.steamAmount >= steamThreshold)
         {
             Enemy_Bomber.FriendlyOverride();
             available = false;
             indicator.material = friendly;
-            SteamContainer.PlayerSteam.DrainSteam(steamThreshold);
+            Steam_Player.PlayerSteam.DrainSteam(steamThreshold);
         }
     }
 }

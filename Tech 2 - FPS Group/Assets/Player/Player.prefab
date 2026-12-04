@@ -366,7 +366,7 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 1, g: 0.85361415, b: 0.60784316, a: 1}
-  m_Intensity: 5
+  m_Intensity: 6
   m_Range: 25.216597
   m_SpotAngle: 70.45706
   m_InnerSpotAngle: 43.040123
@@ -461,11 +461,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55a856894d697294784e972df6058c65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteamFlashlight
-  steam: {fileID: 7118160946973718590}
+  steam: {fileID: 0}
   flashlight: {fileID: 4606622223222669166}
-  dimThreshold: 10
-  dimMultiplier: 0.4
-  cutoffThreshold: 4
+  dimThreshold: 4
+  dimMultiplier: 0.05
+  cutoffThreshold: 2
 --- !u!1 &7020883987026704161
 GameObject:
   m_ObjectHideFlags: 0
@@ -540,9 +540,9 @@ GameObject:
   - component: {fileID: 6794802960480606739}
   - component: {fileID: 6708977058722716354}
   - component: {fileID: 2838743305069744880}
-  - component: {fileID: 7118160946973718590}
   - component: {fileID: 9065806770121724886}
   - component: {fileID: 7076030291046564886}
+  - component: {fileID: 3948235804916308035}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -608,13 +608,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   rb: {fileID: 6794802960480606739}
-  maxSpeed: 4.5
+  maxSpeed: 6.2
   accelSpeed: 40
   decelSpeed: 60
   reader: {fileID: 11400000, guid: a31505d5202e5d44294b1c516c503d8d, type: 2}
   rootPivot: {fileID: 7908575208667038316}
   headPivot: {fileID: 5057839370613638081}
-  steam: {fileID: 7118160946973718590}
+  steam: {fileID: 3948235804916308035}
   blackScreen: {fileID: 0}
   mouseSensitivity: {x: 0.06, y: 0.06}
   controllerSensitivity: {x: 200, y: 150}
@@ -626,7 +626,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   minSprintMultiplier: 1.5
-  maxSprintMultiplier: 3
+  maxSprintMultiplier: 2.5
   sprintSteamThreshold: 5
   deathFloor: -40
 --- !u!114 &2838743305069744880
@@ -653,23 +653,6 @@ MonoBehaviour:
   movement: {fileID: 6708977058722716354}
   ammoText: {fileID: 0}
   heldCat: {fileID: 7011408382320978178}
---- !u!114 &7118160946973718590
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8970353843954766747}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 46d1445b8c5e4dc48901b879f717ac98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SteamContainter
-  maxSteam: 10
-  startingSteam: -1
-  drainSpeed_Base: 0.3
-  drainSpeed_Damaged: 0.3
-  depletedDamageInterval: 1
 --- !u!114 &9065806770121724886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -709,11 +692,28 @@ MonoBehaviour:
   maxHealth: 10
   crackInterval: 2
   cat: {fileID: 7011408382320978178}
-  steam: {fileID: 7118160946973718590}
+  steam: {fileID: 3948235804916308035}
   cracks:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+--- !u!114 &3948235804916308035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8970353843954766747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9af9dcbd9610eab47885bb510bcd92c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam_Player
+  maxSteam: 100
+  startingSteam: -1
+  drainSpeed_Base: 0.3
+  drainSpeed_Damaged: 0.2
+  depletedDamageInterval: 1.2
 --- !u!1001 &1599345948114962191
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -766,6 +766,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -12.262
       objectReference: {fileID: 0}
+    - target: {fileID: 5193182654366228471, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: m_Intensity
+      value: 0.29
+      objectReference: {fileID: 0}
     - target: {fileID: 6015095209002607763, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -780,15 +784,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6015095209002607763, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.492
       objectReference: {fileID: 0}
     - target: {fileID: 6015095209002607763, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.604
       objectReference: {fileID: 0}
     - target: {fileID: 6015095209002607763, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.667
       objectReference: {fileID: 0}
     - target: {fileID: 6015095209002607763, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -807,17 +811,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8610744413278858765, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
-      propertyPath: steam
-      value: 
-      objectReference: {fileID: 7118160946973718590}
-    - target: {fileID: 8610744413278858765, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: healInterval
-      value: 0.4
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 8610744413278858765, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
       propertyPath: playerHealth
       value: 
       objectReference: {fileID: 7076030291046564886}
+    - target: {fileID: 8610744413278858765, guid: c99120bd1bdce8448a2675668bfe77f1, type: 3}
+      propertyPath: heldDrainMultiplier
+      value: 0.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

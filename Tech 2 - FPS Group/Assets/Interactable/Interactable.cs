@@ -10,6 +10,8 @@ public abstract class Interactable : MonoBehaviour
     public UnityEvent triggered;
     public Transform reticlePos;
     public String interactionText = "E to Interact";
+    public String disabledText;
+    public bool showDisabledText = false;
 
 
     protected InteractCast focused;

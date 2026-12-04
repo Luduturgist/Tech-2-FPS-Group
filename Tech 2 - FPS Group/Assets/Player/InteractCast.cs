@@ -66,6 +66,13 @@ public class InteractCast : MonoBehaviour
                 interactionReticle.transform.position = CameraManager.GetScreenPos(inter.reticlePos.position);
                 interactPrompt.text = inter.interactionText;
             }
+            else if (inter.showDisabledText)
+            {
+                interactPrompt.gameObject.SetActive(true);
+                interactionReticle.gameObject.SetActive(true);
+                interactionReticle.transform.position = CameraManager.GetScreenPos(inter.reticlePos.position);
+                interactPrompt.text = inter.disabledText;
+            }
             else
             {
                 interactPrompt.gameObject.SetActive(false);

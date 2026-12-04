@@ -11,7 +11,7 @@ public class SafeRoomTerminal : Interactable
     protected override void ProcessInteraction()
     {
         parentRoom.ReleaseLockdown();
-        SteamContainer.PlayerSteam.RefillSteam(refill);
+        Steam_Player.PlayerSteam.RefillSteam(refill);
         available = false;
         particles.Stop();
     }

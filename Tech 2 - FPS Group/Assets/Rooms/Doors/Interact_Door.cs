@@ -22,15 +22,18 @@ public class Interact_Door : Interactable
     [SerializeField] GameObject sealedGO;
     [SerializeField] Material openedMat;
     [SerializeField] MeshRenderer signalMesh;
+    [SerializeField] GameObject unavailableGO;
+    [SerializeField] GameObject recentGO;
 
     [NonSerialized] public RoomShell roomA;
     [NonSerialized] public RoomShell roomB;
 
-    [SerializeField] RoomIndicators IndicatorA;
-    [SerializeField] RoomIndicators IndicatorB;
+    //[SerializeField] RoomIndicators IndicatorA;
+    //[SerializeField] RoomIndicators IndicatorB;
 
     public bool IsEdge => roomB == null;
     public RoomShell GetOtherRoom(RoomShell from) => from == roomA ? roomB : roomA;
+    static Action NewDoor;
 
 
     bool open = false;
@@ -56,14 +59,23 @@ public class Interact_Door : Interactable
         }
     }
 
+    void ResetDoor()
+    {
+        recentGO.SetActive(false);
+    }
+
     public void DoorInit()
     {
+        NewDoor += ResetDoor;
         //available = !locked;
         SealDoor(true);
         unlockFX.SetActive(!locked && !IsEdge);
         //Debug.Log(!IsEdge);
         available = !locked && !IsEdge;
         hazardFX.SetActive(hazards > 0);
+        showDisabledText = !IsEdge;
+        unavailableGO.SetActive(IsEdge);
+        recentGO.SetActive(false);
 
         //gameObject.SetActive(!disableIfEdge || !IsEdge);
     }
@@ -107,7 +119,7 @@ public class Interact_Door : Interactable
 
     public void OpenDoor()
     {
-        if (hazards > 0 && !SteamContainer.PlayerSteam.DrainSteam(steamCost)) return;
+        if (hazards > 0 && !Steam_Player.PlayerSteam.DrainSteam(steamCost)) return;
 
         closedGO.SetActive(false);
         sealedGO.SetActive(false);
@@ -123,6 +135,9 @@ public class Interact_Door : Interactable
             roomA.gameObject.SetActive(true);
             roomB.gameObject.SetActive(true);
         }
+
+        NewDoor.Invoke();
+        recentGO.SetActive(true);
     }
 
     IEnumerator DelayClose()

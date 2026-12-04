@@ -76,7 +76,7 @@ public class Interact_Box : Interactable
         {
             if (spawnPrefab != null)
             {
-                OpenBox(SteamContainer.PlayerSteam);
+                OpenBox(Steam_Player.PlayerSteam);
             }
         }
         else if (catDen.hidingCat)

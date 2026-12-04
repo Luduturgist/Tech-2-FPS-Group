@@ -12,7 +12,7 @@ public class Target_Player : CombatTarget
 
     [Header("References")]
     [SerializeField] PlayerCat cat;
-    [SerializeField] SteamContainer steam;
+    [SerializeField] Steam_Player steam;
     [SerializeField] Image[] cracks;
 
     // [SerializeField] AnimationCurve drainCurve;
