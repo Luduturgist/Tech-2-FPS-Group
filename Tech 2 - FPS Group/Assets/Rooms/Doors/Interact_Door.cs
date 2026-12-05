@@ -59,6 +59,11 @@ public class Interact_Door : Interactable
         }
     }
 
+    private void OnDestroy()
+    {
+        NewDoor -= ResetDoor;
+    }
+
     void ResetDoor()
     {
         recentGO.SetActive(false);
@@ -126,6 +131,7 @@ public class Interact_Door : Interactable
         openGO.SetActive(true);
         open = true;
         available = false;
+        showDisabledText = false;
         animator.SetBool("Open", true);
 
         
@@ -167,6 +173,7 @@ public class Interact_Door : Interactable
     {
         sealedGO.SetActive(true);
         available = !locked;
+        showDisabledText = !IsEdge;
 
         if (!roomA || !roomB || init) return;
 

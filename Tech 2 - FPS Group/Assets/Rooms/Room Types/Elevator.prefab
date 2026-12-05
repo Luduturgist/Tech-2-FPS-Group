@@ -2182,6 +2182,8 @@ MonoBehaviour:
         m_CallState: 2
   reticlePos: {fileID: 0}
   interactionText: E to Interact
+  disabledText: 
+  showDisabledText: 0
 --- !u!1 &6174036485560290601
 GameObject:
   m_ObjectHideFlags: 0
@@ -2832,7 +2834,7 @@ Transform:
   m_GameObject: {fileID: 8488747241969927302}
   serializedVersion: 2
   m_LocalRotation: {x: 0.73636574, y: -0.21871193, z: 0.5759728, w: 0.27961767}
-  m_LocalPosition: {x: -0.14286, y: 0.9284, z: -0.35893}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

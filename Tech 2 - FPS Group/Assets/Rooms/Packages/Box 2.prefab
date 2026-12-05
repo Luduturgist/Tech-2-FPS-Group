@@ -649,6 +649,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.245
       objectReference: {fileID: 0}
+    - target: {fileID: 3943225961548682715, guid: 01ecebd071c97204681561036244e44f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.145
+      objectReference: {fileID: 0}
+    - target: {fileID: 3943225961548682715, guid: 01ecebd071c97204681561036244e44f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.154
+      objectReference: {fileID: 0}
     - target: {fileID: 5242470891552581953, guid: 01ecebd071c97204681561036244e44f, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -676,6 +684,14 @@ PrefabInstance:
     - target: {fileID: 6618255251543898515, guid: 01ecebd071c97204681561036244e44f, type: 3}
       propertyPath: available
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618255251543898515, guid: 01ecebd071c97204681561036244e44f, type: 3}
+      propertyPath: disabledText
+      value: Not Holding Cat
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618255251543898515, guid: 01ecebd071c97204681561036244e44f, type: 3}
+      propertyPath: interactionText
+      value: Open Box
       objectReference: {fileID: 0}
     - target: {fileID: 7263468881253853948, guid: 01ecebd071c97204681561036244e44f, type: 3}
       propertyPath: m_LocalPosition.y

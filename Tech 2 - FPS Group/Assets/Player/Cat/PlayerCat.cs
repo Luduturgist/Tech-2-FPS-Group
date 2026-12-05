@@ -1,4 +1,4 @@
-using Unity.VisualScripting;
+using System;
 using UnityEngine;
 
 public class PlayerCat : MonoBehaviour
@@ -9,7 +9,7 @@ public class PlayerCat : MonoBehaviour
     [SerializeField] float heldDrainMultiplier = 1;
 
     [Header("Refernences")]
-    [SerializeField] GameObject steamBar;
+    [SerializeField] PlayerGui gui;
     [SerializeField] Steam_Player steam;
     [SerializeField] GameObject catMesh;
     [SerializeField] Target_Player playerHealth;
@@ -17,6 +17,8 @@ public class PlayerCat : MonoBehaviour
     public static PlayerCat PlayerHeldCat;
     public bool holdingCat { get; private set; }
     float healTimer = 0;
+    public static Action CatPickedUp;
+    public static Action CatDropped;
 
     private void Start()
     {
@@ -54,20 +56,23 @@ public class PlayerCat : MonoBehaviour
     {
         UpdateCat(true);
         RoomShell.CurrentRoom.contents.LockDoors(false);
+        CatPickedUp?.Invoke();
     }
 
-    public void DropCat()
+    public void DropCat(bool ontoFloor = true)
     {
         UpdateCat(false);
-        CatMovement.ResetCat(PlayerMovement.Instance.transform.position);
+        if (ontoFloor) CatMovement.ResetCat(PlayerMovement.Instance.transform.position);
         RoomShell.CurrentRoom.contents.LockDoors();
+        CatDropped?.Invoke();
     }
 
     void UpdateCat(bool value)
     {
         catMesh.SetActive(value);
-        steamBar.SetActive(!value);
+        //steamBar.SetActive(!value);
         holdingCat = value;
+        gui.UpdateSteamUI();
         healTimer = value ? healInterval : 0;
         steam.catMultiplier = value ? heldDrainMultiplier : 1;
     }

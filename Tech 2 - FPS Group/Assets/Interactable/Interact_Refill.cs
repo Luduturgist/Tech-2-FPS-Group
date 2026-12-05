@@ -6,6 +6,22 @@ public class Interact_Refill : Interactable
 
     protected override void ProcessInteraction()
     {
-        PlayerMovement.Instance.GetComponent<SteamContainer>().RefillSteam(amount);
+        FillSteam(PlayerMovement.Instance.GetComponent<SteamContainer>());
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log(triggered);
+        if (other.TryGetComponent<SteamContainer>(out SteamContainer steam))
+        {
+            FillSteam(steam);
+        }
+    }
+
+    public void FillSteam(SteamContainer steam)
+    {
+        steam.RefillSteam(amount);
+
+        Destroy(gameObject);
     }
 }

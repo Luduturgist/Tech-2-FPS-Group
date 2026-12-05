@@ -11,8 +11,10 @@ public class InteractCast : MonoBehaviour
     [Space]
 
     [SerializeField] TMP_Text interactPrompt;
+    [SerializeField] TMP_Text unavailablePrompt;
     [SerializeField] Transform castSource;
     [SerializeField] Image interactionReticle;
+    [SerializeField] Image unavailableReticle;
 
     Interactable focus;
 
@@ -63,26 +65,34 @@ public class InteractCast : MonoBehaviour
             {
                 interactPrompt.gameObject.SetActive(true);
                 interactionReticle.gameObject.SetActive(true);
+                unavailablePrompt.gameObject.SetActive(false);
+                unavailableReticle.gameObject.SetActive(false);
                 interactionReticle.transform.position = CameraManager.GetScreenPos(inter.reticlePos.position);
                 interactPrompt.text = inter.interactionText;
             }
             else if (inter.showDisabledText)
             {
-                interactPrompt.gameObject.SetActive(true);
-                interactionReticle.gameObject.SetActive(true);
-                interactionReticle.transform.position = CameraManager.GetScreenPos(inter.reticlePos.position);
-                interactPrompt.text = inter.disabledText;
+                interactPrompt.gameObject.SetActive(false);
+                unavailablePrompt.gameObject.SetActive(true);
+                interactionReticle.gameObject.SetActive(false);
+                unavailableReticle.gameObject.SetActive(true);
+                unavailableReticle.transform.position = CameraManager.GetScreenPos(inter.reticlePos.position);
+                unavailablePrompt.text = inter.disabledText;
             }
             else
             {
                 interactPrompt.gameObject.SetActive(false);
                 interactionReticle.gameObject.SetActive(false);
+                unavailablePrompt.gameObject.SetActive(false);
+                unavailableReticle.gameObject.SetActive(false);
             }
         }
         else
         {
             interactPrompt.gameObject.SetActive(false);
             interactionReticle.gameObject.SetActive(false);
+            unavailablePrompt.gameObject.SetActive(false);
+            unavailableReticle.gameObject.SetActive(false);
         }
     }
 

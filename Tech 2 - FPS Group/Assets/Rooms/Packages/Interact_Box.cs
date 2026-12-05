@@ -1,6 +1,7 @@
 using UnityEngine.SceneManagement;
 using UnityEngine;
 using static Unity.VisualScripting.Member;
+using System.Xml.Serialization;
 
 public class Interact_Box : Interactable
 {
@@ -30,8 +31,8 @@ public class Interact_Box : Interactable
 
     void CatGet()
     {
-        emptyIndicator.SetActive(false);
-        fullIndicator.SetActive(true);
+        //emptyIndicator.SetActive(false);
+        //fullIndicator.SetActive(true);
         available = true;
     }
 
@@ -40,6 +41,7 @@ public class Interact_Box : Interactable
         if (prefab.TryGetComponent<CatMovement> (out CatMovement c))
         {
             CatSpawn();
+            interactionText = "Pick up cat";
             return;
         }
 
@@ -70,6 +72,7 @@ public class Interact_Box : Interactable
         }
     }
 
+
     protected override void ProcessInteraction()
     {
         if (!opened)
@@ -81,6 +84,7 @@ public class Interact_Box : Interactable
         }
         else if (catDen.hidingCat)
         {
+            showDisabledText = false;
             catDen.TakeCat();
             available = false;
             boxLidClosed.SetActive(true);
@@ -89,10 +93,22 @@ public class Interact_Box : Interactable
             fullIndicator.SetActive(false);
             opened = false;
         }
+        else if (PlayerCat.PlayerHeldCat.holdingCat)
+        {
+            PlayerCat.CatPickedUp -= PickupUpdate;
+            PlayerCat.CatDropped -= PickupUpdate;
+            catDen.StashCat();
+            PlayerCat.PlayerHeldCat.DropCat(false);
+            showDisabledText = false;
+            interactionText = "Pick up cat";
+            available = true;
+        }
     }
 
     public void OpenBox(SteamContainer source)
     {
+        showDisabledText = true;
+        interactionText = "Hide cat";
         emptyIndicator.SetActive(true);
         fullIndicator.SetActive(false);
         opened = true;
@@ -100,6 +116,7 @@ public class Interact_Box : Interactable
         boxLidClosed.SetActive(false);
         boxLidOpen.SetActive(true);
         catDen.denIsOpen = true;
+        disabledText = "Not Holding Cat";
 
         EnemyFollow enemy;
         if (spawnedObject.TryGetComponent<EnemyFollow>(out enemy))
@@ -109,5 +126,14 @@ public class Interact_Box : Interactable
             lookPos.y = transform.position.y;
             spawnedObject.transform.LookAt(lookPos);
         }
+
+        PlayerCat.CatPickedUp += PickupUpdate;
+        PlayerCat.CatDropped += PickupUpdate;
+        PickupUpdate();
+    }
+
+    void PickupUpdate()
+    {
+        available = PlayerCat.PlayerHeldCat.holdingCat;
     }
 }

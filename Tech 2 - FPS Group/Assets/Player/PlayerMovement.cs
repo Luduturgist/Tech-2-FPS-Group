@@ -125,7 +125,9 @@ public class PlayerMovement : Movement
             }
             else
             {
-                speedMult = Mathf.Lerp(minSprintMultiplier, maxSprintMultiplier, steamSprintMultiplier);
+                float sprintMult = Mathf.Lerp(minSprintMultiplier, maxSprintMultiplier, steamSprintMultiplier);
+                speedMult *= sprintMult;
+                accelMult *= sprintMult;
             }
         }
 

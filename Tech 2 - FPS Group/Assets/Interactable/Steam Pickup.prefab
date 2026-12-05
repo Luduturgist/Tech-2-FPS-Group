@@ -439,23 +439,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6f0092ba0e89104e9a8c579f2b0bac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact_Refill
-  triggered:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Interact_Door, Assembly-CSharp
-        m_MethodName: UnlockDoor
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   available: 1
   destroyOnInteract: 1
+  triggered:
+    m_PersistentCalls:
+      m_Calls: []
+  reticlePos: {fileID: 0}
+  interactionText: Grab Steam Container
+  disabledText: 
+  showDisabledText: 0
   amount: 4
 --- !u!114 &7744294276026191793
 MonoBehaviour:
