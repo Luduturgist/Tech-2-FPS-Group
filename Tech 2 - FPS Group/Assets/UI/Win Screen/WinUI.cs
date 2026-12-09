@@ -9,13 +9,24 @@ public class WinUI : MonoBehaviour
         Cursor.visible = true;
     }
 
-    public void MenuButton()
+    private void Start()
     {
-        SceneManager.LoadScene(0);
+        MenuMusic.SetMenuMusic(true);
+    }
+
+    public void RestartButton()
+    {
+        SceneManager.LoadScene(1);
+        MenuMusic.SetMenuMusic(false);
     }
 
     public void QuitButton()
     {
         Application.Quit();
+    }
+
+    public void OpenCredits()
+    {
+        SceneManager.LoadScene("Credits");
     }
 }

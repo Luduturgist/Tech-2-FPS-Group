@@ -9,26 +9,17 @@ EditorBuildSettings:
     path: Assets/UI/Main Menu/Main Menu.unity
     guid: 7c605a47df484c34f92bf2d77f9f756e
   - enabled: 1
-    path: Assets/Imports/DS_Asset_Imports/DS_Playtest_002.unity
-    guid: b61999d4e175da744aff2c9a8b4b804c
-  - enabled: 1
-    path: Assets/Debug/Dynamic Dungeon Test.unity
-    guid: db89c3bcfcb1b80468bebb1ac4cb550d
-  - enabled: 1
-    path: Assets/Debug/Static Dungeon Test.unity
-    guid: d9ae4ab4828505641adb1cf0b536131f
-  - enabled: 1
-    path: Assets/Debug/Hall Test.unity
-    guid: f0174c6e73c5ebc47a82e9b1c99562a5
-  - enabled: 1
-    path: Assets/Debug/Walking Scene.unity
-    guid: 28fb3925b42f32f4f8fcc8a7a7608d39
+    path: Assets/Final Scene.unity
+    guid: 0ccc89a2831cac149a29cd39285148e1
   - enabled: 1
     path: Assets/UI/Death Screen/Death Scene.unity
     guid: 1cfd5e02e06a2ea4ebdb48ab270a59fc
   - enabled: 1
     path: Assets/UI/Win Screen/Win Scene.unity
     guid: eb1496f6d642d884c91e6484886ee768
+  - enabled: 1
+    path: Assets/UI/Credits/Credits.unity
+    guid: 9dfdff41d2e55194ba1b2456a5bcaae9
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 9e7be553448fa2546aea5752021cbcf7, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -28,7 +28,7 @@ public class PlayerCat : MonoBehaviour
 
     private void Update()
     {
-        if (healTimer > 0)
+        if (healTimer > 0 && healInterval > 0)
         {
             if (holdingCat && playerHealth.damaged)
             {

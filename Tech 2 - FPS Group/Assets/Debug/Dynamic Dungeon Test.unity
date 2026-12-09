@@ -167,6 +167,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5244768287000527812, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5415437840589455334, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5457602871552108942, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8279240453665490447, guid: 2f2074853c2c1fb4288447330610c8be, type: 3}
       propertyPath: m_Name
       value: Game Packet

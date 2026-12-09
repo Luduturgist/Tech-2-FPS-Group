@@ -10,6 +10,11 @@ public class DeathUI : MonoBehaviour
         Cursor.visible = true;
     }
 
+    private void Start()
+    {
+        MenuMusic.SetMenuMusic(true);
+    }
+
     public void QuitButton()
     {
         Application.Quit();

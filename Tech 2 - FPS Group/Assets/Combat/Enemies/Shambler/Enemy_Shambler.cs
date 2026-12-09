@@ -13,7 +13,7 @@ public class Enemy_Shambler : EnemyFollow
         {
             Gizmos.color = Color.white;
             Gizmos.matrix = attackCentre.localToWorldMatrix;
-            Gizmos.DrawWireCube(Vector3.zero, attackCentre.lossyScale);
+            Gizmos.DrawWireCube(Vector3.zero, Vector3.one);
         }
     }
 
