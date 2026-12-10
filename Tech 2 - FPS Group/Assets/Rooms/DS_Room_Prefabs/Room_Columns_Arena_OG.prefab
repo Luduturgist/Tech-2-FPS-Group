@@ -415,7 +415,7 @@ MonoBehaviour:
   - prefab: {fileID: 4028207523338902269, guid: 5e9964cc32168ca44ac1482a5fd8a776, type: 3}
     weight: 1
     maxInstances: 3
-  - prefab: {fileID: 1849397092863794668, guid: 966a6c291a88c5649a9245efc9e30c2c, type: 3}
+  - prefab: {fileID: 1849397092863794668, guid: b8cc8a8c138cdbf419291375f2c144ad, type: 3}
     weight: 1
     maxInstances: 3
   - prefab: {fileID: 6598258091626692678, guid: 7f4c6216da359c9479e5a6c516c8ed5c, type: 3}
